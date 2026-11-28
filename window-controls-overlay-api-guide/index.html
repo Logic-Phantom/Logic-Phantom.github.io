@@ -1,0 +1,562 @@
+<!DOCTYPE html><html lang="ko"><head><meta charSet="utf-8"/><meta http-equiv="x-ua-compatible" content="ie=edge"/><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/><meta name="generator" content="Gatsby 5.14.0"/><meta name="theme-color" content="#426950"/><meta data-react-helmet="true" name="description" content="PWA 상단 타이틀 바를 내 맘대로 — “설치형 웹 앱(PWA)은 훌륭하지만, 화면 상단에 턱 하니 자리 잡은 딱딱하고 텅 빈 OS 타이틀 바를 보는 순간 웹이라는 티가 확 납니다.” Window Controls Overlay(WCO) API…"/><meta data-react-helmet="true" name="viewport" content="width=device-width, initial-scale=1.0"/><meta data-react-helmet="true" http-equiv="Content-Type" content="text/html;charset=UTF-8"/><meta data-react-helmet="true" property="og:type" content="article"/><meta data-react-helmet="true" property="og:title" content="🪟 Window Controls Overlay API 완벽 가이드: PWA 타이틀 바를 정복하고 데스크톱 네이티브 앱 완성하기"/><meta data-react-helmet="true" property="og:description" content="PWA 상단 타이틀 바를 내 맘대로 — “설치형 웹 앱(PWA)은 훌륭하지만, 화면 상단에 턱 하니 자리 잡은 딱딱하고 텅 빈 OS 타이틀 바를 보는 순간 웹이라는 티가 확 납니다.” Window Controls Overlay(WCO) API…"/><meta data-react-helmet="true" property="og:image" content="https://logic-phantom.github.io/static/17810afe730470040721e917cfa44a0e/window-controls-overlay-api-guide.png"/><meta data-react-helmet="true" property="og:url" content="https://logic-phantom.github.io/window-controls-overlay-api-guide/"/><meta data-react-helmet="true" property="og:site_name" content="Forest_LIM"/><meta data-react-helmet="true" property="og:locale" content="ko_KR"/><meta data-react-helmet="true" property="article:published_time" content="2026-11-29"/><meta data-react-helmet="true" name="twitter:card" content="summary_large_image"/><meta data-react-helmet="true" name="twitter:title" content="🪟 Window Controls Overlay API 완벽 가이드: PWA 타이틀 바를 정복하고 데스크톱 네이티브 앱 완성하기"/><meta data-react-helmet="true" name="twitter:description" content="PWA 상단 타이틀 바를 내 맘대로 — “설치형 웹 앱(PWA)은 훌륭하지만, 화면 상단에 턱 하니 자리 잡은 딱딱하고 텅 빈 OS 타이틀 바를 보는 순간 웹이라는 티가 확 납니다.” Window Controls Overlay(WCO) API…"/><meta data-react-helmet="true" name="twitter:image" content="https://logic-phantom.github.io/static/17810afe730470040721e917cfa44a0e/window-controls-overlay-api-guide.png"/><style data-href="/styles.9e907bc32054b7771552.css" data-identity="gatsby-global-css">code[class*=language-],pre[class*=language-]{word-wrap:normal;background:none;color:#ccc;font-family:Consolas,Monaco,Andale Mono,Ubuntu Mono,monospace;font-size:1em;-webkit-hyphens:none;hyphens:none;line-height:1.5;tab-size:4;text-align:left;white-space:pre;word-break:normal;word-spacing:normal}pre[class*=language-]{margin:.5em 0;overflow:auto;padding:1em}:not(pre)>code[class*=language-],pre[class*=language-]{background:#2d2d2d}:not(pre)>code[class*=language-]{border-radius:.3em;padding:.1em;white-space:normal}.token.block-comment,.token.cdata,.token.comment,.token.doctype,.token.prolog{color:#999}.token.punctuation{color:#ccc}.token.attr-name,.token.deleted,.token.namespace,.token.tag{color:#e2777a}.token.function-name{color:#6196cc}.token.boolean,.token.function,.token.number{color:#f08d49}.token.class-name,.token.constant,.token.property,.token.symbol{color:#f8c555}.token.atrule,.token.builtin,.token.important,.token.keyword,.token.selector{color:#cc99cd}.token.attr-value,.token.char,.token.regex,.token.string,.token.variable{color:#7ec699}.token.entity,.token.operator,.token.url{color:#67cdcc}.token.bold,.token.important{font-weight:700}.token.italic{font-style:italic}.token.entity{cursor:help}.token.inserted{color:green}</style><link rel="sitemap" type="application/xml" href="/sitemap-index.xml"/><link rel="alternate" type="application/rss+xml" title="Forest_LIM Tech Blog RSS" href="/rss.xml"/><link rel="canonical" href="https://logic-phantom.github.io/window-controls-overlay-api-guide/" data-baseprotocol="https:" data-basehost="logic-phantom.github.io"/><link rel="icon" href="/favicon-32x32.png" type="image/png"/><link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials"/><link rel="apple-touch-icon" sizes="192x192" href="/contents/forestLim.png"/><link rel="apple-touch-icon" sizes="512x512" href="/contents/forestLim.png"/><title data-react-helmet="true">🪟 Window Controls Overlay API 완벽 가이드: PWA 타이틀 바를 정복하고 데스크톱 네이티브 앱 완성하기</title><script data-react-helmet="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"🪟 Window Controls Overlay API 완벽 가이드: PWA 타이틀 바를 정복하고 데스크톱 네이티브 앱 완성하기","description":"PWA 상단 타이틀 바를 내 맘대로 — “설치형 웹 앱(PWA)은 훌륭하지만, 화면 상단에 턱 하니 자리 잡은 딱딱하고 텅 빈 OS 타이틀 바를 보는 순간 웹이라는 티가 확 납니다.” Window Controls Overlay(WCO) API…","datePublished":"2026-11-29","mainEntityOfPage":{"@type":"WebPage","@id":"https://logic-phantom.github.io/window-controls-overlay-api-guide/"},"url":"https://logic-phantom.github.io/window-controls-overlay-api-guide/","image":["https://logic-phantom.github.io/static/17810afe730470040721e917cfa44a0e/window-controls-overlay-api-guide.png"],"author":{"@type":"Person","name":"LIM","url":"https://github.com/Logic-Phantom"},"publisher":{"@type":"Organization","name":"Forest_LIM","url":"https://logic-phantom.github.io"},"inLanguage":"ko-KR","articleSection":["Web"]}</script><style>.gatsby-image-wrapper{position:relative;overflow:hidden}.gatsby-image-wrapper picture.object-fit-polyfill{position:static!important}.gatsby-image-wrapper img{bottom:0;height:100%;left:0;margin:0;max-width:none;padding:0;position:absolute;right:0;top:0;width:100%;object-fit:cover}.gatsby-image-wrapper [data-main-image]{opacity:0;transform:translateZ(0);transition:opacity .25s linear;will-change:opacity}.gatsby-image-wrapper-constrained{display:inline-block;vertical-align:top}</style><noscript><style>.gatsby-image-wrapper noscript [data-main-image]{opacity:1!important}.gatsby-image-wrapper [data-placeholder-image]{opacity:0!important}</style></noscript><script type="module">const e="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;e&&document.body.addEventListener("load",(function(e){const t=e.target;if(void 0===t.dataset.mainImage)return;if(void 0===t.dataset.gatsbyImageSsr)return;let a=null,n=t;for(;null===a&&n;)void 0!==n.parentNode.dataset.gatsbyImageWrapper&&(a=n.parentNode),n=n.parentNode;const o=a.querySelector("[data-placeholder-image]"),r=new Image;r.src=t.currentSrc,r.decode().catch((()=>{})).then((()=>{t.style.opacity=1,o&&(o.style.opacity=0,o.style.transition="opacity 500ms linear")}))}),!0);</script><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-G3TV9FFKB2"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G3TV9FFKB2',{send_page_view:false});</script><script id="goatcounter-js" async="" src="https://gc.zgo.at/count.js" data-goatcounter="https://forestlim.goatcounter.com/count" data-goatcounter-settings="{&quot;no_onload&quot;: true}"></script></head><body><div id="___gatsby"><div style="outline:none" tabindex="-1" id="gatsby-focus-wrapper"><style data-emotion="css zyllbl">.css-zyllbl{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;height:100vh;}</style><div class="css-zyllbl e1strnqo0"><style data-emotion="css-global 161vzhh">@import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap');*{padding:0;margin:0;box-sizing:border-box;font-family:'Nanum Myeongjo',serif;}html,body,#___gatsby{height:100%;}body{word-break:keep-all;overflow-wrap:anywhere;}a,a:hover{color:inherit;-webkit-text-decoration:none;text-decoration:none;cursor:pointer;}</style><style data-emotion="css 16cz9yp">.css-16cz9yp{position:relative;width:100%;height:400px;}@media (max-width: 768px){.css-16cz9yp{height:300px;}}</style><div class="css-16cz9yp e1opi4mu1"><style data-emotion="css 1bjn9yo">.css-1bjn9yo{z-index:-1;width:100%;height:400px;object-fit:cover;-webkit-filter:brightness(0.25);filter:brightness(0.25);}@media (max-width: 768px){.css-1bjn9yo{height:300px;}}</style><div data-gatsby-image-wrapper="" style="position:absolute" class="gatsby-image-wrapper gatsby-image-wrapper-constrained css-1bjn9yo e1opi4mu0"><div style="max-width:1536px;display:block"><img alt="" role="presentation" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,%3Csvg%20height=&#x27;1024&#x27;%20width=&#x27;1536&#x27;%20xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%20version=&#x27;1.1&#x27;%3E%3C/svg%3E" style="max-width:100%;display:block;position:static"/></div><img aria-hidden="true" data-placeholder-image="" style="opacity:1;transition:opacity 500ms linear" decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAANCAIAAAAmMtkJAAAACXBIWXMAAAsTAAALEwEAmpwYAAACNElEQVR42p1S/UsTYRy/v6sfQkgIpt7uton0QliOCnIYgf1iWtvuuXOrOXE6Nn/ZEorUli4iKFgvUyLvde7NqbtNmTfNVdh0RBdjfe+OkvohqIcPD3fP8315vp/PBzNT/L+CRAKAQAJm/BMAJPw1hyMRpEEkZxsVARb6Z3KXizWAu1ji9zRcq8sTtNThEkxO3owkyCRpvTPJpE4NzJ/s9bXZA219Eycu+NpvvsApEXdzx49kUv1BYfa1HF8uD0dXrYwEh7ibx3BKsFDve1CyBy11U0mbO3nGy5/zpWyMNoXRcyiSqh8etVrNZvPb18bR5GIWDuEKO32bHX6wcf9VNZpQIomq90l56vn2w7eKI5xrv7ViYcRuhpc29r6rqlBQCkq9un9QKFWvBCQzErEOJ9cfylGzMpor3o3Jnpjsj5e8MXlgOucIQQfx4rhUrnzY2j1YyW9L6ztbyqfq7v5QNNNJiZjJyV0Ppyfja/6FTXquOBhZ88fLY4sl16NNz+OibRTo4dlspVZvyJWPzxLsl8NG7XPdPs6baQnrdAu995YHgy/Pet7hboHQ6OVgHlACAApB0MhMWtmrqaragtVUQ0/zBBKBM6zLxZ0fS18Lr/cFMo5w/vJUFqa9GsxemsjYAxngXGOblm5Mp+bfyAtLpZGZVSDCQotQF9PF4K0MRBhW0XqCjLqNjnUGeWFA0x0WpyRSf5TGNgTBYFZGJHTpIFTb9Y8/HaYXBYcZjoQd++XV/zD5Dxak1JorMgMbAAAAAElFTkSuQmCC" alt=""/><picture><source type="image/webp" data-srcset="/static/17810afe730470040721e917cfa44a0e/b642b/window-controls-overlay-api-guide.webp 384w,/static/17810afe730470040721e917cfa44a0e/c9564/window-controls-overlay-api-guide.webp 768w,/static/17810afe730470040721e917cfa44a0e/18b4b/window-controls-overlay-api-guide.webp 1536w" sizes="(min-width: 1536px) 1536px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 1536px) 1536px, 100vw" decoding="async" loading="lazy" data-src="/static/17810afe730470040721e917cfa44a0e/4d776/window-controls-overlay-api-guide.png" data-srcset="/static/17810afe730470040721e917cfa44a0e/4a410/window-controls-overlay-api-guide.png 384w,/static/17810afe730470040721e917cfa44a0e/f5189/window-controls-overlay-api-guide.png 768w,/static/17810afe730470040721e917cfa44a0e/4d776/window-controls-overlay-api-guide.png 1536w" alt="thumbnail"/></picture><noscript><picture><source type="image/webp" srcSet="/static/17810afe730470040721e917cfa44a0e/b642b/window-controls-overlay-api-guide.webp 384w,/static/17810afe730470040721e917cfa44a0e/c9564/window-controls-overlay-api-guide.webp 768w,/static/17810afe730470040721e917cfa44a0e/18b4b/window-controls-overlay-api-guide.webp 1536w" sizes="(min-width: 1536px) 1536px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 1536px) 1536px, 100vw" decoding="async" loading="lazy" src="/static/17810afe730470040721e917cfa44a0e/4d776/window-controls-overlay-api-guide.png" srcSet="/static/17810afe730470040721e917cfa44a0e/4a410/window-controls-overlay-api-guide.png 384w,/static/17810afe730470040721e917cfa44a0e/f5189/window-controls-overlay-api-guide.png 768w,/static/17810afe730470040721e917cfa44a0e/4d776/window-controls-overlay-api-guide.png 1536w" alt="thumbnail"/></picture></noscript><script type="module">const t="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;if(t){const t=document.querySelectorAll("img[data-main-image]");for(let e of t){e.dataset.src&&(e.setAttribute("src",e.dataset.src),e.removeAttribute("data-src")),e.dataset.srcset&&(e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset"));const t=e.parentNode.querySelectorAll("source[data-srcset]");for(let e of t)e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset");e.complete&&(e.style.opacity=1,e.parentNode.parentNode.querySelector("[data-placeholder-image]").style.opacity=0)}}</script></div><style data-emotion="css 2n2iqy">.css-2n2iqy{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;width:100%;max-width:808px;padding-left:20px;padding-right:20px;height:100%;margin:0 auto;padding-top:60px;padding-bottom:60px;color:#ffffff;}@media (max-width: 768px){.css-2n2iqy{width:100%;padding:40px 20px;}}</style><div class="css-2n2iqy e1st1jau4"><style data-emotion="css gywgo7">.css-gywgo7{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffffff;color:#000000;font-size:22px;cursor:pointer;box-shadow:0 0 10px rgba(0, 0, 0, 0.3);}@media (max-width: 768px){.css-gywgo7{width:30px;height:30px;font-size:18px;}}</style><div class="css-gywgo7 e1st1jau3"><style data-emotion="css 1ij64l8">.css-1ij64l8{display:inline-block;width:12px;height:12px;border-left:2px solid #000000;border-bottom:2px solid #000000;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg);}</style><span class="css-1ij64l8 e1st1jau2"></span></div><style data-emotion="css gn4qtp">.css-gn4qtp{display:-webkit-box;overflow:hidden;overflow-wrap:break-word;margin-top:auto;text-overflow:ellipsis;white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:45px;font-weight:800;}@media (max-width: 768px){.css-gn4qtp{font-size:30px;}}</style><div class="css-gn4qtp e1st1jau1">🪟 Window Controls Overlay API 완벽 가이드: PWA 타이틀 바를 정복하고 데스크톱 네이티브 앱 완성하기</div><style data-emotion="css 3gcnt2">.css-3gcnt2{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;margin-top:10px;font-size:18px;font-weight:700;}@media (max-width: 768px){.css-3gcnt2{-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-align-items:flex-start;-webkit-box-align:flex-start;-ms-flex-align:flex-start;align-items:flex-start;font-size:15px;font-weight:400;}}</style><div class="css-3gcnt2 e1st1jau0"><div>Web</div><div>2026.11.29.</div></div></div></div><style data-emotion="css u50mwi">.css-u50mwi{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;width:100%;max-width:808px;padding-left:20px;padding-right:20px;margin:0 auto;padding-top:200px;line-height:1.8;font-size:16px;font-weight:400;}.css-u50mwi p{padding:3px 0;}.css-u50mwi h1,.css-u50mwi h2,.css-u50mwi h3{font-weight:800;margin-bottom:30px;}.css-u50mwi *+h1,.css-u50mwi *+h2,.css-u50mwi *+h3{margin-top:80px;}.css-u50mwi hr+h1,.css-u50mwi hr+h2,.css-u50mwi hr+h3{margin-top:0;}.css-u50mwi h1{font-size:30px;}.css-u50mwi h2{font-size:25px;}.css-u50mwi h3{font-size:20px;}.css-u50mwi blockquote{margin:30px 0;padding:5px 15px;border-left:2px solid #000000;font-weight:800;}.css-u50mwi ol,.css-u50mwi ul{margin-left:20px;padding:30px 0;}.css-u50mwi hr{border:1px solid #000000;margin:100px 0;}.css-u50mwi a{color:#4263eb;-webkit-text-decoration:underline;text-decoration:underline;}.css-u50mwi pre[class*='language-']{margin:30px 0;padding:15px;font-size:15px;}.css-u50mwi pre[class*='language-']::-webkit-scrollbar-thumb{background:rgba(255, 255, 255, 0.5);border-radius:3px;}.css-u50mwi code[class*='language-'],.css-u50mwi pre[class*='language-']{tab-size:2;}@media (max-width: 768px){.css-u50mwi{width:100%;padding:140px 20px 0 20px;line-height:1.6;font-size:14px;}.css-u50mwi h1{font-size:23px;}.css-u50mwi h2{font-size:20px;}.css-u50mwi h3{font-size:17px;}.css-u50mwi img{width:100%;}.css-u50mwi hr{margin:50px 0;}}</style><div class="css-u50mwi e1ijh0y10"><h1>🪟 Window Controls Overlay API 완벽 가이드: PWA 타이틀 바를 정복하고 데스크톱 네이티브 앱 완성하기</h1>
+<blockquote>
+<p>“설치형 웹 앱(PWA)은 훌륭하지만, 화면 상단에 턱 하니 자리 잡은 딱딱하고 텅 빈 OS 타이틀 바를 보는 순간 웹이라는 티가 확 납니다.”
+Window Controls Overlay(WCO) API를 활용하면 운영체제의 최소화·최대화·닫기 버튼만 남기고 상단 전체 영역을 웹 DOM으로 채워 Visual Studio Code, Slack, Spotify 같은 완벽한 데스크톱 네이티브 UX를 구현할 수 있습니다.</p>
+</blockquote>
+<hr>
+<h2>📌 목차</h2>
+<ol>
+<li>🪟 Window Controls Overlay(WCO)의 등장 배경과 필요성</li>
+<li>🔍 기존 PWA 창 vs WCO 아키텍처 구조 비교</li>
+<li>📄 웹 앱 매니페스트(Web App Manifest) 선언과 활성화</li>
+<li>🎨 CSS 환경 변수를 활용한 타이틀 바 영역 레이아웃 (<code class="language-text">env()</code>)</li>
+<li>🖱️ 창 드래그와 클릭 인터랙션 제어 (<code class="language-text">app-region</code>)</li>
+<li>⚙️ JavaScript <code class="language-text">navigator.windowControlsOverlay</code> API 인터페이스</li>
+<li>🔄 <code class="language-text">geometrychange</code> 이벤트를 이용한 반응형 동적 리사이징</li>
+<li>💻 실전 프로젝트: 네이티브 스타일 커스텀 헤더 컴포넌트 구현</li>
+<li>📱 플랫폼별 차이점: Windows, macOS, Linux, ChromeOS</li>
+<li>⚠️ 실무 개발 시 반드시 주의해야 할 함정 5가지</li>
+<li>🚫 WCO API를 적용하면 안 되는 안티패턴과 서비스 유형</li>
+<li>🧾 정리 및 핵심 요약</li>
+<li>📚 공식 문서 및 참고 자료</li>
+</ol>
+<hr>
+<h2>🪟 1. Window Controls Overlay(WCO)의 등장 배경과 필요성</h2>
+<p>프로그레시브 웹 앱(Progressive Web App, PWA)은 오프라인 캐싱, 서비스 워커 백그라운드 동기화, 푸시 알림 등을 통해 네이티브 앱과의 기능적 격차를 거의 없앴습니다. 그러나 데스크톱(Windows, macOS, Linux) 환경에 PWA를 설치했을 때 사용자 경험을 저해하는 결정적인 시각적 장벽이 하나 있었습니다.</p>
+<p>바로 **운영체제 기본 타이틀 바(Title Bar)**입니다.</p>
+<p>기존 데스크톱 PWA는 브라우저 창 프레임이 제거되는 대신, OS 고유의 단색 타이틀 바가 상단에 30~40px 높이로 강제 고정되었습니다. 이 공간에는 앱 이름과 최소화/최대화/닫기 캡션 버튼만 존재할 뿐, 웹 개발자가 커스텀 UI를 넣을 수 없었습니다.</p>
+<p>반면 Electron 등으로 제작된 VS Code, Discord, Slack, Spotify 같은 모던 데스크톱 앱들은 타이틀 바 영역에 검색창(Command Palette), 프로필 아바타, 탭 바, 브레드크럼, 동기화 상태 표시기 등을 배치하여 화면 상단 공간을 극한으로 활용합니다.</p>
+<p><code class="language-text">Window Controls Overlay API</code>는 이러한 한계를 극복하기 위해 W3C와 웹 브라우저(Chromium 기반 브라우저 주도)가 표준화한 웹 표준 기술입니다. 최소화·최대화·닫기 창 제어 버튼(Window Controls)을 웹 뷰 위의 작은 ‘오버레이’로 유지하고, 나머지 상단 전체 영역을 웹 애플리케이션의 렌더링 캔버스로 개방합니다.</p>
+<hr>
+<h2>🔍 2. 기존 PWA 창 vs WCO 아키텍처 구조 비교</h2>
+<p><span
+      class="gatsby-resp-image-wrapper"
+      style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 768px; "
+    >
+      <a
+    class="gatsby-resp-image-link"
+    href="/static/94d70cb11a4a80cbad5bd0fe53528ae6/bbbf7/window-controls-overlay-api-guide-1.png"
+    style="display: block"
+    target="_blank"
+    rel="noopener"
+  >
+    <span
+    class="gatsby-resp-image-background-image"
+    style="padding-bottom: 50%; position: relative; bottom: 0; left: 0; background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAKCAIAAAA7N+mxAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB1klEQVR42j2S227UMBCG97ERj1DEEyBAiDsukJBAQlxARYEWpKpqd9lsNicnTpyDHZ8d57iLW2CtkTWy5pt/PDOr4/9jbJ+gJq9bhFlWEip0hnBDOGUKE46JaKlsMLf9eEJWh2UZhZyllEWZbvdFCDI/ykOAIUJ5ldXYL4q7FKxTsIXZbZIA0pBO0k7Nh2U1a91JY4QWYWxi0GWFDqKuxoMdF6n4aLHW+7b0SOG3yDmbGnoNop3lvVktxjAqYdX6oPQSdLdPd0kRwaaq6aKMg1HD9hHyw3wX5F6Q/w4ggA2RRgwPsGDKwUFS+HG+DbIQlGFaYcwP+h6uqYAlCQBa+6m7ndWYtyeYU5Ui7GCH7SIYpaWLaBrmYOGUCY+zOoaVF8LgPi9yuYj75j9lrkumMyLSmkYFATXLqXK9dWWLe2UJc1LVHFW0KClyVjGqHpQnKXs70o0Xnz2Bz57nL146p3z/wQ7zzAXptWvcm+33x+evn169O7t8++jLq1956B6pVavDNI1S2QLhi2/4xxW+/Im/XrDNVhHWS81t10h+XUQfg+vzZP05vv0U3gBec2uGeVr9HffheJTDRLRlppf9xLQlXLk9EdIwrqQ0ne6N6Ts9DP10WpI/hEkg61mKo0cAAAAASUVORK5CYII='); background-size: cover; display: block;"
+  ></span>
+  <picture>
+          <source
+              srcset="/static/94d70cb11a4a80cbad5bd0fe53528ae6/a59e9/window-controls-overlay-api-guide-1.webp 192w,
+/static/94d70cb11a4a80cbad5bd0fe53528ae6/0ca9f/window-controls-overlay-api-guide-1.webp 384w,
+/static/94d70cb11a4a80cbad5bd0fe53528ae6/dc9b9/window-controls-overlay-api-guide-1.webp 768w,
+/static/94d70cb11a4a80cbad5bd0fe53528ae6/e2c2f/window-controls-overlay-api-guide-1.webp 1152w,
+/static/94d70cb11a4a80cbad5bd0fe53528ae6/94b1e/window-controls-overlay-api-guide-1.webp 1280w"
+              sizes="(max-width: 768px) 100vw, 768px"
+              type="image/webp"
+            />
+          <source
+            srcset="/static/94d70cb11a4a80cbad5bd0fe53528ae6/3b721/window-controls-overlay-api-guide-1.png 192w,
+/static/94d70cb11a4a80cbad5bd0fe53528ae6/66595/window-controls-overlay-api-guide-1.png 384w,
+/static/94d70cb11a4a80cbad5bd0fe53528ae6/fe486/window-controls-overlay-api-guide-1.png 768w,
+/static/94d70cb11a4a80cbad5bd0fe53528ae6/d2d74/window-controls-overlay-api-guide-1.png 1152w,
+/static/94d70cb11a4a80cbad5bd0fe53528ae6/bbbf7/window-controls-overlay-api-guide-1.png 1280w"
+            sizes="(max-width: 768px) 100vw, 768px"
+            type="image/png"
+          />
+          <img
+            class="gatsby-resp-image-image"
+            src="/static/94d70cb11a4a80cbad5bd0fe53528ae6/fe486/window-controls-overlay-api-guide-1.png"
+            alt="기존 PWA 창과 Window Controls Overlay 적용 창의 레이아웃 비교"
+            title=""
+            loading="lazy"
+            decoding="async"
+            style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;"
+          />
+        </picture>
+  </a>
+    </span></p>
+<p>기존 방식과 Window Controls Overlay 방식의 구조적 차이를 표로 비교하면 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">비교 항목</th>
+<th align="left">기존 데스크톱 PWA (<code class="language-text">standalone</code>)</th>
+<th align="left">WCO 적용 PWA (<code class="language-text">window-controls-overlay</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>타이틀 바 영역</strong></td>
+<td align="left">브라우저/OS 소유 영역 (접근 불가)</td>
+<td align="left">웹 뷰 DOM 소유 영역 (자유로운 스타일링)</td>
+</tr>
+<tr>
+<td align="left"><strong>창 제어 버튼</strong></td>
+<td align="left">단색 타이틀 바의 우측(또는 좌측) 고정</td>
+<td align="left">웹 뷰 위에 투명 오버레이로 얹혀짐</td>
+</tr>
+<tr>
+<td align="left"><strong>화면 상단 공간 활용</strong></td>
+<td align="left">30~40px의 상단 공간이 완전히 낭비됨</td>
+<td align="left">검색바, 내비게이션, 사용자 탭 배치 가능</td>
+</tr>
+<tr>
+<td align="left"><strong>창 이동 (Drag)</strong></td>
+<td align="left">OS 타이틀 바 빈 공간을 잡고 드래그</td>
+<td align="left">CSS <code class="language-text">-webkit-app-region: drag</code>로 지정</td>
+</tr>
+<tr>
+<td align="left"><strong>테마 일체감</strong></td>
+<td align="left"><code class="language-text">theme_color</code>로 단색 채우기만 지원</td>
+<td align="left">CSS 그라데이션, 블러, 다크모드 완벽 일치</td>
+</tr>
+<tr>
+<td align="left"><strong>지원 브라우저</strong></td>
+<td align="left">데스크톱 Chromium 계열 브라우저 공통</td>
+<td align="left">Chrome 105+, Edge 105+, Opera 지원</td>
+</tr>
+</tbody>
+</table>
+<p>기존의 PWA는 단순히 웹 페이지를 크롬 프레임리스(frameless) 창 안에 가둬둔 느낌이었다면, WCO를 적용한 PWA는 창 프레임의 경계를 허물어 운영체제에 완전히 스며든 네이티브 앱의 외형을 완성합니다.</p>
+<hr>
+<h2>📄 3. 웹 앱 매니페스트(Web App Manifest) 선언과 활성화</h2>
+<p>WCO를 사용하기 위한 첫 번째 단계는 웹 앱의 <code class="language-text">manifest.json</code> 파일에 <code class="language-text">display_override</code> 속성을 추가하는 것입니다.</p>
+<div class="gatsby-highlight" data-language="json"><pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"Flow Workspace"</span><span class="token punctuation">,</span>
+  <span class="token property">"short_name"</span><span class="token operator">:</span> <span class="token string">"Flow"</span><span class="token punctuation">,</span>
+  <span class="token property">"start_url"</span><span class="token operator">:</span> <span class="token string">"/"</span><span class="token punctuation">,</span>
+  <span class="token property">"display"</span><span class="token operator">:</span> <span class="token string">"standalone"</span><span class="token punctuation">,</span>
+  <span class="token property">"display_override"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token string">"window-controls-overlay"</span><span class="token punctuation">,</span>
+    <span class="token string">"standalone"</span>
+  <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"theme_color"</span><span class="token operator">:</span> <span class="token string">"#1E3A5F"</span><span class="token punctuation">,</span>
+  <span class="token property">"background_color"</span><span class="token operator">:</span> <span class="token string">"#F9FBFE"</span><span class="token punctuation">,</span>
+  <span class="token property">"icons"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span>
+      <span class="token property">"src"</span><span class="token operator">:</span> <span class="token string">"/icons/icon-192.png"</span><span class="token punctuation">,</span>
+      <span class="token property">"sizes"</span><span class="token operator">:</span> <span class="token string">"192x192"</span><span class="token punctuation">,</span>
+      <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"image/png"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+      <span class="token property">"src"</span><span class="token operator">:</span> <span class="token string">"/icons/icon-512.png"</span><span class="token punctuation">,</span>
+      <span class="token property">"sizes"</span><span class="token operator">:</span> <span class="token string">"512x512"</span><span class="token punctuation">,</span>
+      <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"image/png"</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">]</span>
+<span class="token punctuation">}</span></code></pre></div>
+<h3>선언 시 주의사항</h3>
+<ol>
+<li><strong><code class="language-text">display_override</code> 우선순위</strong>: 브라우저는 <code class="language-text">display_override</code> 배열을 앞에서부터 검사합니다. WCO를 지원하는 환경(데스크톱 Chrome/Edge)에서는 <code class="language-text">window-controls-overlay</code>를 우선 채택하고, 지원하지 않는 환경(구형 브라우저 또는 모바일)에서는 fallback으로 <code class="language-text">display</code>에 정의된 <code class="language-text">standalone</code> 모드를 실행합니다.</li>
+<li><strong><code class="language-text">theme_color</code>의 역할</strong>: WCO가 활성화되더라도 캡션 버튼(최소화, 최대화, 닫기) 주변의 기본 배경색과 창 로딩 중의 배경 처리를 위해 <code class="language-text">theme_color</code>를 일치시켜 두어야 시각적 깜빡임이 발생하지 않습니다.</li>
+</ol>
+<hr>
+<h2>🎨 4. CSS 환경 변수를 활용한 타이틀 바 영역 레이아웃 (<code class="language-text">env()</code>)</h2>
+<p>Window Controls Overlay가 켜지면 웹 페이지의 뷰포트가 창의 맨 꼭대기(Y: 0)까지 확장됩니다. 이때 웹 요소가 OS 캡션 버튼 밑에 깔려 가려지거나 클릭되지 않는 문제를 방지하기 위해, 브라우저는 4가지 **CSS 환경 변수(Environment Variables)**를 제공합니다.</p>
+<div class="gatsby-highlight" data-language="css"><pre class="language-css"><code class="language-css"><span class="token comment">/* 브라우저가 자동으로 주입하는 4개의 환경 변수 */</span>
+<span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-width<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-height<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div>
+<p>각 변수의 의미는 다음과 같습니다.</p>
+<ul>
+<li><code class="language-text">titlebar-area-x</code>: 캡션 버튼과 겹치지 않고 안전하게 UI 요소를 놓을 수 있는 상단 바 영역의 시작 X 좌표</li>
+<li><code class="language-text">titlebar-area-y</code>: 상단 바 영역의 시작 Y 좌표 (대개 0)</li>
+<li><code class="language-text">titlebar-area-width</code>: 캡션 버튼을 제외한 사용 가능한 상단 바의 순수 너비</li>
+<li><code class="language-text">titlebar-area-height</code>: 타이틀 바의 전체 높이 (Windows 기준 보통 약 33px~40px)</li>
+</ul>
+<h3>표준 CSS 타이틀 바 레이아웃 코드</h3>
+<div class="gatsby-highlight" data-language="css"><pre class="language-css"><code class="language-css"><span class="token comment">/* 상단 커스텀 헤더 레이아웃 */</span>
+<span class="token selector">.custom-titlebar</span> <span class="token punctuation">{</span>
+  <span class="token property">position</span><span class="token punctuation">:</span> fixed<span class="token punctuation">;</span>
+  <span class="token property">top</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-y<span class="token punctuation">,</span> 0<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">left</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-x<span class="token punctuation">,</span> 0<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">width</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-width<span class="token punctuation">,</span> 100%<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">height</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-height<span class="token punctuation">,</span> 40px<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">display</span><span class="token punctuation">:</span> flex<span class="token punctuation">;</span>
+  <span class="token property">align-items</span><span class="token punctuation">:</span> center<span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> #1E3A5F<span class="token punctuation">;</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> #F9FBFE<span class="token punctuation">;</span>
+  <span class="token property">z-index</span><span class="token punctuation">:</span> 9999<span class="token punctuation">;</span>
+  <span class="token property">user-select</span><span class="token punctuation">:</span> none<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">/* 본문 콘텐츠는 타이틀 바 높이만큼 밀려 내려가도록 처리 */</span>
+<span class="token selector">.main-content</span> <span class="token punctuation">{</span>
+  <span class="token property">margin-top</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-height<span class="token punctuation">,</span> 0<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> 1rem<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre></div>
+<p><code class="language-text">env(titlebar-area-*, fallback)</code> 구조를 활용하면 일반 웹 브라우저 탭에서 페이지를 열었을 때는 fallback 값(0px 또는 100%)이 적용되어 일반적인 상단 헤더처럼 동작하고, 데스크톱 PWA 창으로 실행되었을 때만 타이틀 바 영역에 딱 맞춰지도록 우아한 하위 호환성을 보장할 수 있습니다.</p>
+<hr>
+<h2>🖱️ 5. 창 드래그와 클릭 인터랙션 제어 (<code class="language-text">app-region</code>)</h2>
+<p>타이틀 바 영역이 웹 DOM으로 넘어왔기 때문에 발생하는 심각한 문제가 있습니다. 사용자가 상단 바를 마우스로 잡고 창을 움직이려 할 때, 창이 드래그되지 않고 텍스트가 드래그되거나 아무런 반응이 없는 현상입니다.</p>
+<p>이를 제어하기 위해 CSS <code class="language-text">app-region</code> (WebKit 접두어 포함) 속성을 사용합니다.</p>
+<div class="gatsby-highlight" data-language="css"><pre class="language-css"><code class="language-css"><span class="token selector">.custom-titlebar</span> <span class="token punctuation">{</span>
+  <span class="token comment">/* 타이틀 바 영역 전체를 창 이동 드래그 영역으로 지정 */</span>
+  <span class="token property">-webkit-app-region</span><span class="token punctuation">:</span> drag<span class="token punctuation">;</span>
+  <span class="token property">app-region</span><span class="token punctuation">:</span> drag<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">/* 드래그 영역 내부에 위치한 버튼, 인풋, 링크는 클릭 가능해야 함! */</span>
+<span class="token selector">.custom-titlebar button,
+.custom-titlebar input,
+.custom-titlebar a</span> <span class="token punctuation">{</span>
+  <span class="token property">-webkit-app-region</span><span class="token punctuation">:</span> no-drag<span class="token punctuation">;</span>
+  <span class="token property">app-region</span><span class="token punctuation">:</span> no-drag<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre></div>
+<h3>🚨 <code class="language-text">no-drag</code> 미설정 시의 치명적 문제</h3>
+<p>상단 바 전체에 <code class="language-text">app-region: drag</code>만 부여하고 내부의 <code class="language-text">&lt;input type="search"></code>나 <code class="language-text">&lt;button></code>에 <code class="language-text">no-drag</code> 처리를 하지 않으면, 사용자가 검색창을 클릭해도 포커스가 가지 않고 버튼을 눌러도 클릭 이벤트가 전혀 발생하지 않은 채 창만 끌려가게 됩니다. <strong>클릭 또는 텍스트 입력이 필요한 모든 대화형 자식 요소에는 반드시 <code class="language-text">app-region: no-drag;</code>를 명시</strong>해야 합니다.</p>
+<hr>
+<h2>⚙️ 6. JavaScript <code class="language-text">navigator.windowControlsOverlay</code> API 인터페이스</h2>
+<p>CSS 환경 변수뿐만 아니라 JavaScript 객체를 통해서도 현재 오버레이의 상태와 정확한 치수(Bounding Rect)를 얻을 수 있습니다.</p>
+<p>데스크톱 PWA 환경에서 <code class="language-text">navigator</code> 객체는 <code class="language-text">windowControlsOverlay</code> 속성을 가집니다.</p>
+<div class="gatsby-highlight" data-language="javascript"><pre class="language-javascript"><code class="language-javascript"><span class="token comment">// WCO 지원 여부 확인</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token string">'windowControlsOverlay'</span> <span class="token keyword">in</span> navigator<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> wco <span class="token operator">=</span> navigator<span class="token punctuation">.</span>windowControlsOverlay<span class="token punctuation">;</span>
+
+  <span class="token comment">// 1. 현재 오버레이가 활성화되어 있는지 여부 (boolean)</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'WCO 활성화 여부:'</span><span class="token punctuation">,</span> wco<span class="token punctuation">.</span>visible<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// 2. 사용 가능한 타이틀 바의 정밀한 DOMRect 반환</span>
+  <span class="token keyword">const</span> rect <span class="token operator">=</span> wco<span class="token punctuation">.</span><span class="token function">getTitlebarAreaRect</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">타이틀 바 위치: x=</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>rect<span class="token punctuation">.</span>x<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">, y=</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>rect<span class="token punctuation">.</span>y<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">, w=</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>rect<span class="token punctuation">.</span>width<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">, h=</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>rect<span class="token punctuation">.</span>height<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'이 브라우저는 Window Controls Overlay를 지원하지 않습니다.'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre></div>
+<h3><code class="language-text">getTitlebarAreaRect()</code>가 반환하는 값</h3>
+<p><code class="language-text">wco.getTitlebarAreaRect()</code>는 일반 <code class="language-text">getBoundingClientRect()</code>와 동일하게 <code class="language-text">{ x, y, width, height, top, right, bottom, left }</code> 값을 반환합니다.</p>
+<p>Canvas를 직접 렌더링하거나 WebGL, 복잡한 SVG 툴바를 브라우저 윈도우 상단에 픽셀 단위로 정확하게 매핑해야 할 때 유용하게 활용할 수 있습니다.</p>
+<hr>
+<h2>🔄 7. <code class="language-text">geometrychange</code> 이벤트를 이용한 반응형 동적 리사이징</h2>
+<p><span
+      class="gatsby-resp-image-wrapper"
+      style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 768px; "
+    >
+      <a
+    class="gatsby-resp-image-link"
+    href="/static/5c7afc311822551203fee6b8a4bb08bd/bbbf7/window-controls-overlay-api-guide-2.png"
+    style="display: block"
+    target="_blank"
+    rel="noopener"
+  >
+    <span
+    class="gatsby-resp-image-background-image"
+    style="padding-bottom: 50%; position: relative; bottom: 0; left: 0; background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAKCAIAAAA7N+mxAAAACXBIWXMAAAsTAAALEwEAmpwYAAABX0lEQVR42p1R207DMAzt/38NGg/7AKTBA5omNhjahXa0a3Ovk6Zrm3YFZ+0G4hHLchz7nCQ+Cb4u5tqOcCWUyXXBpZa5EUorKDAejoxJHcbkSATh+SGhbdsNrGBYcB9nPCGCCkiZRFDGFHpKVZIJPGIXpUcqmYQwps61I/l87pGJsR8Kvbdbei2MtVsFCUgJlLZhwhfraL0/MgHvn3LyGE1m+7tZuNhSwtQmItidv4b4CsJheyCrbbzaxDIvAomDgSVcCyi5yp/esvu5nC7EdKkfllmCTzdVyoBIEyU0ZQq3RJgU8bkJoCgzDhIs82rZmJnnnXyJYP6RR9TrR5VRYKn0+uFNCBN5QYUGUwY4AM48uJ8D7dyNjulFEee9xRwBHtl5MHZHtf9nP2TUsaqbxrVV09TO1Y33qnGnuqlqhy38IcyvX/GH3PegbWFPuiiNPWEyRDAWKzihLSuM/S/2N9W3ObG9NMGsAAAAAElFTkSuQmCC'); background-size: cover; display: block;"
+  ></span>
+  <picture>
+          <source
+              srcset="/static/5c7afc311822551203fee6b8a4bb08bd/a59e9/window-controls-overlay-api-guide-2.webp 192w,
+/static/5c7afc311822551203fee6b8a4bb08bd/0ca9f/window-controls-overlay-api-guide-2.webp 384w,
+/static/5c7afc311822551203fee6b8a4bb08bd/dc9b9/window-controls-overlay-api-guide-2.webp 768w,
+/static/5c7afc311822551203fee6b8a4bb08bd/e2c2f/window-controls-overlay-api-guide-2.webp 1152w,
+/static/5c7afc311822551203fee6b8a4bb08bd/94b1e/window-controls-overlay-api-guide-2.webp 1280w"
+              sizes="(max-width: 768px) 100vw, 768px"
+              type="image/webp"
+            />
+          <source
+            srcset="/static/5c7afc311822551203fee6b8a4bb08bd/3b721/window-controls-overlay-api-guide-2.png 192w,
+/static/5c7afc311822551203fee6b8a4bb08bd/66595/window-controls-overlay-api-guide-2.png 384w,
+/static/5c7afc311822551203fee6b8a4bb08bd/fe486/window-controls-overlay-api-guide-2.png 768w,
+/static/5c7afc311822551203fee6b8a4bb08bd/d2d74/window-controls-overlay-api-guide-2.png 1152w,
+/static/5c7afc311822551203fee6b8a4bb08bd/bbbf7/window-controls-overlay-api-guide-2.png 1280w"
+            sizes="(max-width: 768px) 100vw, 768px"
+            type="image/png"
+          />
+          <img
+            class="gatsby-resp-image-image"
+            src="/static/5c7afc311822551203fee6b8a4bb08bd/fe486/window-controls-overlay-api-guide-2.png"
+            alt="WCO API 초기화 및 레이아웃 반응형 처리 흐름"
+            title=""
+            loading="lazy"
+            decoding="async"
+            style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;"
+          />
+        </picture>
+  </a>
+    </span></p>
+<p>창의 크기가 조절되거나, 듀얼 모니터 간 창 이동, 디스플레이 해상도(DPI) 스케일링 변경, 또는 사용자가 브라우저 제어 UI 토글 버튼을 눌렀을 때 타이틀 바의 가용 면적이 실시간으로 달라집니다.</p>
+<p><code class="language-text">windowControlsOverlay</code>는 이러한 변화를 감지할 수 있도록 <code class="language-text">geometrychange</code> 이벤트를 제공합니다.</p>
+<div class="gatsby-highlight" data-language="javascript"><pre class="language-javascript"><code class="language-javascript"><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token string">'windowControlsOverlay'</span> <span class="token keyword">in</span> navigator<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  navigator<span class="token punctuation">.</span>windowControlsOverlay<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'geometrychange'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+    <span class="token comment">// event.titlebarAreaRect 를 통해 새로 계산된 Rect에 즉각 접근</span>
+    <span class="token keyword">const</span> rect <span class="token operator">=</span> event<span class="token punctuation">.</span>titlebarAreaRect<span class="token punctuation">;</span>
+    <span class="token keyword">const</span> isOverlayVisible <span class="token operator">=</span> event<span class="token punctuation">.</span>visible<span class="token punctuation">;</span>
+
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'[geometrychange 감지]'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">새 너비: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>rect<span class="token punctuation">.</span>width<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">px, 가시성: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>isOverlayVisible<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// 필요한 경우 상태 업데이트 또는 UI 재계산</span>
+    <span class="token function">updateAppHeaderLayout</span><span class="token punctuation">(</span>rect<span class="token punctuation">,</span> isOverlayVisible<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre></div>
+<p>일반적인 <code class="language-text">window.resize</code> 이벤트는 전체 뷰포트 크기 변화만 알려주지만, <code class="language-text">geometrychange</code>는 OS 창 제어 버튼의 상태 변화와 타이틀 바 가용 사각형 영역의 크기 변화만을 격리하여 정밀하게 통지합니다.</p>
+<hr>
+<h2>💻 8. 실전 프로젝트: 네이티브 스타일 커스텀 헤더 컴포넌트 구현</h2>
+<p>실무에서 흔히 쓰이는 ‘검색창과 사용자 메뉴가 포함된 일체형 네이티브 헤더’를 순수 JavaScript 및 CSS로 구현해 보겠습니다.</p>
+<h3>HTML 마크업</h3>
+<div class="gatsby-highlight" data-language="html"><pre class="language-html"><code class="language-html"><span class="token doctype"><span class="token punctuation">&lt;!</span><span class="token doctype-tag">DOCTYPE</span> <span class="token name">html</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>html</span> <span class="token attr-name">lang</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>ko<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>head</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">charset</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>UTF-8<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>viewport<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>width=device-width, initial-scale=1.0<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>manifest<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/manifest.json<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>style.css<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>title</span><span class="token punctuation">></span></span>Logic Studio PWA<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>title</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>head</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>body</span><span class="token punctuation">></span></span>
+  <span class="token comment">&lt;!-- 데스크톱 네이티브 커스텀 타이틀바 --></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>header</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>app-titlebar<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>titlebar<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>titlebar-branding<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>app-icon<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>⚡<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>app-title<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Logic Studio<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+
+    <span class="token comment">&lt;!-- 검색창 (명령 팔레트 형태) --></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>titlebar-center<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>search-box<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>search<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>프로젝트 검색 또는 명령 입력 (Ctrl+K)<span class="token punctuation">"</span></span> <span class="token attr-name">aria-label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>앱 검색<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+
+    <span class="token comment">&lt;!-- 오른쪽 액션 아이콘들 --></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>titlebar-actions<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>button<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>icon-btn<span class="token punctuation">"</span></span> <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>동기화 상태<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>🔄<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>button<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>icon-btn<span class="token punctuation">"</span></span> <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>내 프로필<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>👤<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>header</span><span class="token punctuation">></span></span>
+
+  <span class="token comment">&lt;!-- 메인 애플리케이션 뷰 --></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>main</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>app-body<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">></span></span>대시보드<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>완벽한 네이티브 데스크톱 경험을 제공하는 PWA 애플리케이션입니다.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>main</span><span class="token punctuation">></span></span>
+
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>app.js<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>body</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>html</span><span class="token punctuation">></span></span></code></pre></div>
+<h3>CSS 스타일 시트 (<code class="language-text">style.css</code>)</h3>
+<div class="gatsby-highlight" data-language="css"><pre class="language-css"><code class="language-css"><span class="token selector">:root</span> <span class="token punctuation">{</span>
+  <span class="token property">--titlebar-bg</span><span class="token punctuation">:</span> #1E3A5F<span class="token punctuation">;</span>
+  <span class="token property">--titlebar-fg</span><span class="token punctuation">:</span> #F9FBFE<span class="token punctuation">;</span>
+  <span class="token property">--accent-color</span><span class="token punctuation">:</span> #5B8FD4<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">*</span> <span class="token punctuation">{</span>
+  <span class="token property">box-sizing</span><span class="token punctuation">:</span> border-box<span class="token punctuation">;</span>
+  <span class="token property">margin</span><span class="token punctuation">:</span> 0<span class="token punctuation">;</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> 0<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">body</span> <span class="token punctuation">{</span>
+  <span class="token property">font-family</span><span class="token punctuation">:</span> -apple-system<span class="token punctuation">,</span> BlinkMacSystemFont<span class="token punctuation">,</span> <span class="token string">"Segoe UI"</span><span class="token punctuation">,</span> Roboto<span class="token punctuation">,</span> sans-serif<span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> #F9FBFE<span class="token punctuation">;</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> #1E3A5F<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">/* 타이틀 바 기본 스타일 및 WCO 환경 변수 적용 */</span>
+<span class="token selector">.titlebar</span> <span class="token punctuation">{</span>
+  <span class="token property">position</span><span class="token punctuation">:</span> fixed<span class="token punctuation">;</span>
+  <span class="token property">top</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-y<span class="token punctuation">,</span> 0<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">left</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-x<span class="token punctuation">,</span> 0<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">width</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-width<span class="token punctuation">,</span> 100%<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">height</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-height<span class="token punctuation">,</span> 42px<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">background</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--titlebar-bg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--titlebar-fg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">display</span><span class="token punctuation">:</span> flex<span class="token punctuation">;</span>
+  <span class="token property">align-items</span><span class="token punctuation">:</span> center<span class="token punctuation">;</span>
+  <span class="token property">justify-content</span><span class="token punctuation">:</span> space-between<span class="token punctuation">;</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> 0 12px<span class="token punctuation">;</span>
+  <span class="token property">z-index</span><span class="token punctuation">:</span> 1000<span class="token punctuation">;</span>
+
+  <span class="token comment">/* 창 드래그 기능 부여 */</span>
+  <span class="token property">-webkit-app-region</span><span class="token punctuation">:</span> drag<span class="token punctuation">;</span>
+  <span class="token property">app-region</span><span class="token punctuation">:</span> drag<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.titlebar-branding</span> <span class="token punctuation">{</span>
+  <span class="token property">display</span><span class="token punctuation">:</span> flex<span class="token punctuation">;</span>
+  <span class="token property">align-items</span><span class="token punctuation">:</span> center<span class="token punctuation">;</span>
+  <span class="token property">gap</span><span class="token punctuation">:</span> 8px<span class="token punctuation">;</span>
+  <span class="token property">font-size</span><span class="token punctuation">:</span> 13px<span class="token punctuation">;</span>
+  <span class="token property">font-weight</span><span class="token punctuation">:</span> 600<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.titlebar-center</span> <span class="token punctuation">{</span>
+  <span class="token property">flex</span><span class="token punctuation">:</span> 1<span class="token punctuation">;</span>
+  <span class="token property">max-width</span><span class="token punctuation">:</span> 420px<span class="token punctuation">;</span>
+  <span class="token property">margin</span><span class="token punctuation">:</span> 0 16px<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.search-box input</span> <span class="token punctuation">{</span>
+  <span class="token property">width</span><span class="token punctuation">:</span> 100%<span class="token punctuation">;</span>
+  <span class="token property">height</span><span class="token punctuation">:</span> 26px<span class="token punctuation">;</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> 0 10px<span class="token punctuation">;</span>
+  <span class="token property">border-radius</span><span class="token punctuation">:</span> 6px<span class="token punctuation">;</span>
+  <span class="token property">border</span><span class="token punctuation">:</span> 1px solid <span class="token function">rgba</span><span class="token punctuation">(</span>255<span class="token punctuation">,</span> 255<span class="token punctuation">,</span> 255<span class="token punctuation">,</span> 0.2<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">rgba</span><span class="token punctuation">(</span>255<span class="token punctuation">,</span> 255<span class="token punctuation">,</span> 255<span class="token punctuation">,</span> 0.1<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> #fff<span class="token punctuation">;</span>
+  <span class="token property">font-size</span><span class="token punctuation">:</span> 12px<span class="token punctuation">;</span>
+  <span class="token property">outline</span><span class="token punctuation">:</span> none<span class="token punctuation">;</span>
+
+  <span class="token comment">/* 입력창은 드래그에서 제외되어 클릭 및 텍스트 선택 가능 */</span>
+  <span class="token property">-webkit-app-region</span><span class="token punctuation">:</span> no-drag<span class="token punctuation">;</span>
+  <span class="token property">app-region</span><span class="token punctuation">:</span> no-drag<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.search-box input:focus</span> <span class="token punctuation">{</span>
+  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">rgba</span><span class="token punctuation">(</span>255<span class="token punctuation">,</span> 255<span class="token punctuation">,</span> 255<span class="token punctuation">,</span> 0.2<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">border-color</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--accent-color<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.titlebar-actions</span> <span class="token punctuation">{</span>
+  <span class="token property">display</span><span class="token punctuation">:</span> flex<span class="token punctuation">;</span>
+  <span class="token property">align-items</span><span class="token punctuation">:</span> center<span class="token punctuation">;</span>
+  <span class="token property">gap</span><span class="token punctuation">:</span> 6px<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.icon-btn</span> <span class="token punctuation">{</span>
+  <span class="token property">background</span><span class="token punctuation">:</span> transparent<span class="token punctuation">;</span>
+  <span class="token property">border</span><span class="token punctuation">:</span> none<span class="token punctuation">;</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> inherit<span class="token punctuation">;</span>
+  <span class="token property">font-size</span><span class="token punctuation">:</span> 14px<span class="token punctuation">;</span>
+  <span class="token property">cursor</span><span class="token punctuation">:</span> pointer<span class="token punctuation">;</span>
+  <span class="token property">padding</span><span class="token punctuation">:</span> 4px 6px<span class="token punctuation">;</span>
+  <span class="token property">border-radius</span><span class="token punctuation">:</span> 4px<span class="token punctuation">;</span>
+
+  <span class="token comment">/* 버튼 역시 드래그 불가 구역 */</span>
+  <span class="token property">-webkit-app-region</span><span class="token punctuation">:</span> no-drag<span class="token punctuation">;</span>
+  <span class="token property">app-region</span><span class="token punctuation">:</span> no-drag<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.icon-btn:hover</span> <span class="token punctuation">{</span>
+  <span class="token property">background</span><span class="token punctuation">:</span> <span class="token function">rgba</span><span class="token punctuation">(</span>255<span class="token punctuation">,</span> 255<span class="token punctuation">,</span> 255<span class="token punctuation">,</span> 0.15<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">/* 메인 본문 */</span>
+<span class="token selector">.app-body</span> <span class="token punctuation">{</span>
+  <span class="token property">padding-top</span><span class="token punctuation">:</span> <span class="token function">calc</span><span class="token punctuation">(</span><span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-height<span class="token punctuation">,</span> 42px<span class="token punctuation">)</span> + 20px<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">padding-left</span><span class="token punctuation">:</span> 24px<span class="token punctuation">;</span>
+  <span class="token property">padding-right</span><span class="token punctuation">:</span> 24px<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre></div>
+<h3>스크립트 제어 (<code class="language-text">app.js</code>)</h3>
+<div class="gatsby-highlight" data-language="javascript"><pre class="language-javascript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">initWindowControlsOverlay</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token punctuation">(</span><span class="token string">'windowControlsOverlay'</span> <span class="token keyword">in</span> navigator<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    console<span class="token punctuation">.</span><span class="token function">info</span><span class="token punctuation">(</span><span class="token string">'Window Controls Overlay 미지원 브라우저입니다. 기본 레이아웃 유지.'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token keyword">const</span> wco <span class="token operator">=</span> navigator<span class="token punctuation">.</span>windowControlsOverlay<span class="token punctuation">;</span>
+  <span class="token keyword">const</span> titlebarEl <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">'app-titlebar'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">function</span> <span class="token function">updateTitlebarUI</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>wco<span class="token punctuation">.</span>visible<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      titlebarEl<span class="token punctuation">.</span>classList<span class="token punctuation">.</span><span class="token function">add</span><span class="token punctuation">(</span><span class="token string">'wco-active'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">const</span> rect <span class="token operator">=</span> wco<span class="token punctuation">.</span><span class="token function">getTitlebarAreaRect</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">[WCO 가용 영역] X: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>rect<span class="token punctuation">.</span>x<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">, 폭: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>rect<span class="token punctuation">.</span>width<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">px</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+      titlebarEl<span class="token punctuation">.</span>classList<span class="token punctuation">.</span><span class="token function">remove</span><span class="token punctuation">(</span><span class="token string">'wco-active'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token comment">// 최초 실행 시 상태 반영</span>
+  <span class="token function">updateTitlebarUI</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// 크기 및 오버레이 상태 변화 리스너 등록</span>
+  wco<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'geometrychange'</span><span class="token punctuation">,</span> updateTitlebarUI<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+document<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'DOMContentLoaded'</span><span class="token punctuation">,</span> initWindowControlsOverlay<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div>
+<hr>
+<h2>📱 9. 플랫폼별 차이점: Windows, macOS, Linux, ChromeOS</h2>
+<p>운영체제마다 창 제어 버튼의 위치와 크기가 완전히 다르기 때문에 크로스 플랫폼 환경을 고려해야 합니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">OS</th>
+<th align="left">창 제어 버튼 위치</th>
+<th align="left">버튼 너비 및 높이</th>
+<th align="left">레이아웃 주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Windows 11 / 10</strong></td>
+<td align="left"><strong>우측 상단</strong></td>
+<td align="left">약 140px × 34px</td>
+<td align="left">좌측 X 좌표는 0부터 시작, 우측에 버튼 배치</td>
+</tr>
+<tr>
+<td align="left"><strong>macOS</strong></td>
+<td align="left"><strong>좌측 상단</strong> (신호등 버튼)</td>
+<td align="left">약 70px × 28px</td>
+<td align="left">좌측 X 좌표가 약 70px 이상부터 시작됨 (<code class="language-text">env(titlebar-area-x)</code> 활용 필수)</td>
+</tr>
+<tr>
+<td align="left"><strong>Linux (GNOME/KDE)</strong></td>
+<td align="left">배포판 설정에 따라 좌측 또는 우측</td>
+<td align="left">테마마다 가변적</td>
+<td align="left">고정 px 하드코딩 시 100% 겹침 버그 발생</td>
+</tr>
+<tr>
+<td align="left"><strong>ChromeOS</strong></td>
+<td align="left"><strong>우측 상단</strong></td>
+<td align="left">약 100px × 32px</td>
+<td align="left">태블릿 모드 전환 시 WCO가 자동 비활성화됨</td>
+</tr>
+</tbody>
+</table>
+<p>특히 <strong>macOS에서는 창 닫기/최소화/전체화면 버튼이 좌측에 존재</strong>합니다. 만약 CSS에서 좌측 마진을 고정값(<code class="language-text">left: 0</code>)으로 두고 로고를 배치하면 macOS에서는 사과 신호등 버튼 바로 뒤에 로고가 겹치게 됩니다. 따라서 <strong>절대로 좌표를 픽셀 단위로 하드코딩하지 말고 반드시 <code class="language-text">env(titlebar-area-x)</code>를 사용</strong>해야 합니다.</p>
+<hr>
+<h2>⚠️ 10. 실무 개발 시 반드시 주의해야 할 함정 5가지</h2>
+<h3>1. <code class="language-text">app-region: drag</code> 영역 아래의 드롭다운 메뉴 클릭 불가</h3>
+<p>타이틀 바에 위치한 프로필 아바타를 클릭하여 아래로 떨어지는 드롭다운 메뉴를 띄웠을 때, 드롭다운 메뉴 자체에 <code class="language-text">app-region: no-drag</code>를 주지 않으면 메뉴 항목을 클릭하려 해도 창이 드래그되는 치명적인 버그가 발생합니다. 드롭다운 컨테이너나 모달 레이어에는 무조건 <code class="language-text">no-drag</code>가 걸려 있어야 합니다.</p>
+<h3>2. 고정 픽셀(px) 높이 설정에 의한 잘림 현상</h3>
+<p>Windows의 캡션 버튼 높이(약 33~40px)와 macOS의 타이틀 바 높이는 상이하며 사용자의 OS 배율(125%, 150%, 200%) 설정에 따라 동적으로 변합니다. <code class="language-text">height: 40px</code>로 고정하면 폰트 크기나 버튼이 위아래로 잘려 나갈 수 있으므로 반드시 <code class="language-text">height: env(titlebar-area-height)</code>를 기준으로 유동적으로 늘어나도록 설계해야 합니다.</p>
+<h3>3. PWA 설치 전 웹 탭 상태에서의 시각적 깨짐</h3>
+<p>사용자가 Chrome 일반 탭으로 사이트에 접속했을 때는 <code class="language-text">env(titlebar-area-*)</code> 값이 0이거나 미정의 상태가 됩니다. CSS 작성 시 fallback 값을 제대로 적어주지 않으면 일반 브라우저에서 상단 헤더의 가로 너비가 <code class="language-text">0px</code>로 찌그러질 수 있습니다.</p>
+<div class="gatsby-highlight" data-language="css"><pre class="language-css"><code class="language-css"><span class="token comment">/* ❌ 위험한 방식: fallback 없음 */</span>
+<span class="token property">width</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-width<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* ⭕ 안전한 방식: 웹 브라우저 탭 대비 기본값 설정 */</span>
+<span class="token property">width</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-width<span class="token punctuation">,</span> 100%<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token property">height</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>titlebar-area-height<span class="token punctuation">,</span> 48px<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div>
+<h3>4. 모바일 환경에서의 오동작</h3>
+<p>모바일 기기(Android, iOS)에서는 <code class="language-text">window-controls-overlay</code> 개념이 존재하지 않으며 대신 Safe Area(<code class="language-text">env(safe-area-inset-top)</code>)가 동작합니다. <code class="language-text">display_override</code>에 <code class="language-text">standalone</code>을 함께 적어주지 않으면 모바일에서 PWA의 디스플레이 모드가 비정상적으로 폴백될 수 있습니다.</p>
+<h3>5. 더블 클릭을 통한 창 최대화 제어</h3>
+<p>데스크톱 환경에서는 타이틀 바의 빈 공간을 더블 클릭하면 창이 최대화되거나 복원됩니다. <code class="language-text">app-region: drag</code>가 적용된 영역은 운영체제가 이 더블 클릭 이벤트를 자동으로 가로채 창 최대화 동작을 수행합니다. 따라서 커스텀 더블 클릭 이벤트 핸들러를 타이틀 바 빈 영역에 바인딩하면 OS 동작과 충돌할 수 있습니다.</p>
+<hr>
+<h2>🚫 11. WCO API를 적용하면 안 되는 안티패턴과 서비스 유형</h2>
+<p>Window Controls Overlay가 모든 PWA에 적합한 것은 아닙니다. 다음의 경우에는 도입하지 않는 것이 좋습니다.</p>
+<ol>
+<li><strong>단순 블로그 및 읽기 전용 매거진 웹</strong>: 상단에 복잡한 도구 모음(툴바)이나 검색창이 전혀 필요 없는 순수 텍스트 위주 사이트에서는 기존 <code class="language-text">standalone</code> 타이틀 바만으로 충분하며, 오히려 여백 관리의 복잡도만 가중됩니다.</li>
+<li><strong>모바일 전용 타깃 PWA</strong>: 데스크톱 사용자가 1% 미만인 모바일 중심 서비스는 WCO를 구현할 실익이 없습니다.</li>
+<li><strong>상단 네비게이션이 지나치게 복잡한 레거시 웹</strong>: 타이틀 바 35px 안팎의 좁은 높이 안에 수많은 GNB 탭과 텍스트 메뉴를 욱여넣으려 하면 OS 캡션 버튼과 겹쳐서 레이아웃이 붕괴될 위험이 큽니다.</li>
+</ol>
+<p>반면 <strong>생산성 도구(메모, 캘린더, 칸반 보드), IDE/코드 에디터, 음악 스트리밍 플레이어, 메신저/협업 툴</strong>에는 WCO 적용이 압도적인 완성도를 부여합니다.</p>
+<hr>
+<h2>🧾 12. 정리 및 핵심 요약</h2>
+<ul>
+<li>**Window Controls Overlay(WCO)**는 PWA 데스크톱 창의 OS 기본 타이틀 바를 없애고, 최소화/닫기 버튼을 오버레이로 띄워 상단 전체를 웹으로 제어하는 웹 표준 기술입니다.</li>
+<li><code class="language-text">manifest.json</code>의 <code class="language-text">display_override: ["window-controls-overlay", "standalone"]</code>을 선언하여 활성화합니다.</li>
+<li>CSS에서는 <code class="language-text">env(titlebar-area-x)</code>, <code class="language-text">env(titlebar-area-width)</code>, <code class="language-text">env(titlebar-area-height)</code> 환경 변수를 사용하여 안전 영역을 계산합니다.</li>
+<li>상단 헤더 컨테이너에는 <code class="language-text">app-region: drag</code>를 주어 창을 마우스로 잡고 끌 수 있게 하되, 검색창이나 버튼 같은 대화형 요소에는 반드시 <code class="language-text">app-region: no-drag</code>를 선언해야 합니다.</li>
+<li>JavaScript <code class="language-text">navigator.windowControlsOverlay</code>의 <code class="language-text">geometrychange</code> 이벤트를 구독하여 해상도 변경이나 창 리사이즈에 실시간으로 반응할 수 있습니다.</li>
+</ul>
+<blockquote>
+<p>✨ <strong>한 줄 요약</strong>
+텅 빈 OS 타이틀 바를 지우고 WCO API로 상단 캔버스를 정복할 때, PWA는 진정한 네이티브 데스크톱 앱으로 완성됩니다.</p>
+</blockquote>
+<hr>
+<h2>📚 13. 공식 문서 및 참고 자료</h2>
+<ul>
+<li><a href="https://wicg.github.io/window-controls-overlay/" target="_blank" rel="nofollow">W3C Window Controls Overlay 명세 초안</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window_Controls_Overlay_API" target="_blank" rel="nofollow">MDN Web Docs: Window Controls Overlay API</a></li>
+<li><a href="https://developer.chrome.com/docs/web-platform/window-controls-overlay/" target="_blank" rel="nofollow">Chrome for Developers: Customize the window controls overlay of your PWA’s title bar</a></li>
+<li><a href="https://learn.microsoft.com/ko-kr/microsoft-edge/progressive-web-apps-chromium/how-to/window-controls-overlay" target="_blank" rel="nofollow">Microsoft Learn: PWA의 창 컨트롤 오버레이 사용자 지정</a></li>
+</ul></div><style data-emotion="css ffp5dc">.css-ffp5dc{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-flex-wrap:wrap;-webkit-flex-wrap:wrap;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:10px;width:100%;max-width:808px;padding-left:20px;padding-right:20px;margin:80px auto 0;padding-top:30px;border-top:1px solid rgba(66, 105, 78, 0.2);}@media (max-width: 768px){.css-ffp5dc{width:100%;margin-top:50px;padding:20px 20px 0;}}</style><section aria-label="게시글 공유" class="css-ffp5dc et95pb12"><style data-emotion="css 2rm7b7">.css-2rm7b7{display:-webkit-inline-box;display:-webkit-inline-flex;display:-ms-inline-flexbox;display:inline-flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:6px;padding:8px 16px;border:1px solid rgb(66, 105, 78);border-radius:20px;background:#ffffff;color:rgb(66, 105, 78);font-size:15px;font-weight:700;cursor:pointer;-webkit-transition:background 0.2s ease,color 0.2s ease;transition:background 0.2s ease,color 0.2s ease;}.css-2rm7b7:hover{background:rgb(66, 105, 78);color:#ffffff;}.css-2rm7b7:focus-visible{outline:3px solid rgba(66, 105, 78, 0.4);outline-offset:2px;}@media (max-width: 768px){.css-2rm7b7{font-size:14px;}}</style><button type="button" aria-label="이 글 링크 복사" class="css-2rm7b7 et95pb11"><span aria-hidden="true">🔗</span> 링크 복사</button><style data-emotion="css c5ntrx">.css-c5ntrx{font-size:14px;color:#426950;}</style><span role="status" aria-live="polite" class="css-c5ntrx et95pb10"></span></section><style data-emotion="css 81fqyb">.css-81fqyb{width:100%;max-width:808px;padding-left:20px;padding-right:20px;margin:60px auto 0;}@media (max-width: 768px){.css-81fqyb{width:100%;margin-top:40px;padding:0 20px;}}</style><section aria-labelledby="related-posts-heading" class="css-81fqyb e176vx9b2"><style data-emotion="css 1a5ew9b">.css-1a5ew9b{margin-bottom:20px;font-size:22px;font-weight:800;}@media (max-width: 768px){.css-1a5ew9b{font-size:19px;}}</style><h2 id="related-posts-heading" class="css-1a5ew9b e176vx9b1">함께 읽으면 좋은 글</h2><style data-emotion="css 1hgsmwg">.css-1hgsmwg{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:60px;}@media (max-width: 768px){.css-1hgsmwg{grid-template-columns:1fr;}}</style><div class="css-1hgsmwg e176vx9b0"><style data-emotion="css m7gxp6">.css-m7gxp6{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;border-radius:10px;box-shadow:0 0 8px rgba(0, 0, 0, 0.15);-webkit-transition:0.3s box-shadow;transition:0.3s box-shadow;cursor:pointer;}.css-m7gxp6:hover{box-shadow:0 0 10px rgba(0, 0, 0, 0.3);}</style><a class="css-m7gxp6 e1eg5kak8" href="/screen-details-api-guide/"><style data-emotion="css 1axbq5h">.css-1axbq5h{width:100%;height:200px;border-radius:10px 10px 0 0;}</style><div data-gatsby-image-wrapper="" class="gatsby-image-wrapper gatsby-image-wrapper-constrained css-1axbq5h e1eg5kak7"><div style="max-width:768px;display:block"><img alt="" role="presentation" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,%3Csvg%20height=&#x27;400&#x27;%20width=&#x27;768&#x27;%20xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%20version=&#x27;1.1&#x27;%3E%3C/svg%3E" style="max-width:100%;display:block;position:static"/></div><img aria-hidden="true" data-placeholder-image="" style="opacity:1;transition:opacity 500ms linear" decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAKCAIAAAA7N+mxAAAACXBIWXMAAAsTAAALEwEAmpwYAAABpklEQVR42m2QiW7aQBRF+f+vqCpFqaouKjRVAiWEBGwaYzDFCbZnvO87gdSp6vG4z05AqVTpabZ3z9w706litS3tZRFhEipVKJeWkInj/O66tJawhUMSoYP4pTrPUwNEGBalK1aBVKicvZrEvuPbuincPGnzhvc3VYz/B0OjheEW6t+7wjhJktTBRWybGrIXI+qJR2cSyP/Ax9gklCtbcDZ87Bh4cR1gMXRMY8X81rmDLW5h3MJgCJkPSRpnT4TMoaN7BuZmzP7xl7OaEFuoXr850Z5hRHzp9YdVgbxXWIW/2ebpU1FYd/OdzNBIISE6ksRZg38TmzSGqAyUEsYIl75EvPtCvXUXQ5cfPCos/MgfX2paIGg1jV+Emtg01esHm26Neu/RnV3vbJqbNNPqXKszjeYGzXX6YNVbi+5dkDWVmVWkdurMSBAvXH7h+h+nvdOfVz0oYdRVZgOZvUC3w9VVV2L7m+m5zPb575+nvRP262mGlwB26lTfGWtooNlgw5xr85HKXc6+vR99ejv88IY5ewfjpHvirhlzOVZ+gOYCLgKkTvW/uxYRlFmufJ0AAAAASUVORK5CYII=" alt=""/><picture><source type="image/webp" data-srcset="/static/7f00598283775a5348363d7d5b6937ce/b3234/screen-details-api-guide.webp 192w,/static/7f00598283775a5348363d7d5b6937ce/65a7c/screen-details-api-guide.webp 384w,/static/7f00598283775a5348363d7d5b6937ce/30053/screen-details-api-guide.webp 768w,/static/7f00598283775a5348363d7d5b6937ce/87027/screen-details-api-guide.webp 1536w" sizes="(min-width: 768px) 768px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 768px) 768px, 100vw" decoding="async" loading="lazy" data-src="/static/7f00598283775a5348363d7d5b6937ce/473b7/screen-details-api-guide.png" data-srcset="/static/7f00598283775a5348363d7d5b6937ce/be4d9/screen-details-api-guide.png 192w,/static/7f00598283775a5348363d7d5b6937ce/5fc50/screen-details-api-guide.png 384w,/static/7f00598283775a5348363d7d5b6937ce/473b7/screen-details-api-guide.png 768w,/static/7f00598283775a5348363d7d5b6937ce/13e83/screen-details-api-guide.png 1536w" alt="🖥️ Screen Details API 완벽 가이드: 브라우저에서 다중 모니터 위치를 감지하고 윈도우를 특정 디스플레이에 정밀 배치하기"/></picture><noscript><picture><source type="image/webp" srcSet="/static/7f00598283775a5348363d7d5b6937ce/b3234/screen-details-api-guide.webp 192w,/static/7f00598283775a5348363d7d5b6937ce/65a7c/screen-details-api-guide.webp 384w,/static/7f00598283775a5348363d7d5b6937ce/30053/screen-details-api-guide.webp 768w,/static/7f00598283775a5348363d7d5b6937ce/87027/screen-details-api-guide.webp 1536w" sizes="(min-width: 768px) 768px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 768px) 768px, 100vw" decoding="async" loading="lazy" src="/static/7f00598283775a5348363d7d5b6937ce/473b7/screen-details-api-guide.png" srcSet="/static/7f00598283775a5348363d7d5b6937ce/be4d9/screen-details-api-guide.png 192w,/static/7f00598283775a5348363d7d5b6937ce/5fc50/screen-details-api-guide.png 384w,/static/7f00598283775a5348363d7d5b6937ce/473b7/screen-details-api-guide.png 768w,/static/7f00598283775a5348363d7d5b6937ce/13e83/screen-details-api-guide.png 1536w" alt="🖥️ Screen Details API 완벽 가이드: 브라우저에서 다중 모니터 위치를 감지하고 윈도우를 특정 디스플레이에 정밀 배치하기"/></picture></noscript><script type="module">const t="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;if(t){const t=document.querySelectorAll("img[data-main-image]");for(let e of t){e.dataset.src&&(e.setAttribute("src",e.dataset.src),e.removeAttribute("data-src")),e.dataset.srcset&&(e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset"));const t=e.parentNode.querySelectorAll("source[data-srcset]");for(let e of t)e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset");e.complete&&(e.style.opacity=1,e.parentNode.parentNode.querySelector("[data-placeholder-image]").style.opacity=0)}}</script></div><style data-emotion="css 1do7u82">.css-1do7u82{-webkit-flex:1;-ms-flex:1;flex:1;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;padding:15px;}</style><div class="css-1do7u82 e1eg5kak6"><style data-emotion="css kw2b4d">.css-kw2b4d{display:-webkit-box;overflow:hidden;margin-bottom:3px;text-overflow:ellipsis;white-space:normal;overflow-wrap:break-word;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:20px;font-weight:700;}</style><div class="css-kw2b4d e1eg5kak5">🖥️ Screen Details API 완벽 가이드: 브라우저에서 다중 모니터 위치를 감지하고 윈도우를 특정 디스플레이에 정밀 배치하기</div><style data-emotion="css xm5j9w">.css-xm5j9w{font-size:14px;font-weight:400;opacity:0.7;}</style><div class="css-xm5j9w e1eg5kak4">2026.11.27.</div><style data-emotion="css 1bobky6">.css-1bobky6{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-flex-wrap:wrap;-webkit-flex-wrap:wrap;-ms-flex-wrap:wrap;flex-wrap:wrap;margin-top:10px;margin:10px -5px;}</style><div class="css-1bobky6 e1eg5kak2"><style data-emotion="css 1bzcbme">.css-1bzcbme{margin:2.5px 5px;padding:3px 5px;border-radius:3px;background:black;font-size:14px;font-weight:700;color:white;}</style><div class="css-1bzcbme e1eg5kak1">Web</div></div><style data-emotion="css 1wehmme">.css-1wehmme{display:-webkit-box;overflow:hidden;margin-top:auto;text-overflow:ellipsis;white-space:normal;overflow-wrap:break-word;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:16px;opacity:0.8;}</style><div class="css-1wehmme e1eg5kak0">단일 모니터 한계를 넘어! 브라우저 네이티브 다중 디스플레이 위치 감지와 정밀 윈도우 배치</div></div></a><a class="css-m7gxp6 e1eg5kak8" href="/web-animations-api-guide/"><div data-gatsby-image-wrapper="" class="gatsby-image-wrapper gatsby-image-wrapper-constrained css-1axbq5h e1eg5kak7"><div style="max-width:768px;display:block"><img alt="" role="presentation" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,%3Csvg%20height=&#x27;400&#x27;%20width=&#x27;768&#x27;%20xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%20version=&#x27;1.1&#x27;%3E%3C/svg%3E" style="max-width:100%;display:block;position:static"/></div><img aria-hidden="true" data-placeholder-image="" style="opacity:1;transition:opacity 500ms linear" decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAKCAIAAAA7N+mxAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB4klEQVR42mMQ1/cT1/UWVbOT1nZWMvJUNvKQN3CT13eT0XaW0nIEImltJ0VDd1ldFxkdJyBXUtNeQtNBxjRUXM+XQULfT1Lfh1/B3CUwubK5P6ukKSWvNj6rKqesJbO4qaKpv6CyIzKlJK+irbZ1UnFtt4lTmKCStaxZOEizuJ6fhJ6PkJKVkWNoelFDTEa5T2RWVGppdHpZUFx+emEDUKeaqZeZS4S5a4SVR4yykTvQmTKmYTCb9XwEFCwc/RLzKzpcA1PdgtKqWyZlFDYBuXGZVUGxBfJ67tzSJnyyFryyZmJqtkAPIpwtAfSzqq2CnoOKmaOsga2ug4eapbOKhZOmrauiqb2WnSsQAUW07V20bX05JA05pIylgZr1/RggASamZierbadk4qBk6qhgbK9g7ABESiZANhA5KJs5Kpk6Setbu4YkTZy1vKSuR8YkVFQXbDNQs7i6naiqnYiKLQSJwhgwZCekZCOj5bR2x4l5e+7vuvC6sm06t4orxGYvURUrPEhc1Zpf3kzfynv3qXvJXdsmbboxc9EGHlWIZj1faUN/GeMgPEjWJFhM17ehb/7hyy/2nrzpEpbPr+4OjCpfoH4JwyBJoxAkFIxEQpGEUbCQtrepW5yaVaiAhqeEvh8Ax56aQ02KoFgAAAAASUVORK5CYII=" alt=""/><picture><source type="image/webp" data-srcset="/static/f9cc121cba1adb6a92bd1f5b4820f409/b3234/web-animations-api-guide.webp 192w,/static/f9cc121cba1adb6a92bd1f5b4820f409/65a7c/web-animations-api-guide.webp 384w,/static/f9cc121cba1adb6a92bd1f5b4820f409/30053/web-animations-api-guide.webp 768w,/static/f9cc121cba1adb6a92bd1f5b4820f409/87027/web-animations-api-guide.webp 1536w" sizes="(min-width: 768px) 768px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 768px) 768px, 100vw" decoding="async" loading="lazy" data-src="/static/f9cc121cba1adb6a92bd1f5b4820f409/473b7/web-animations-api-guide.png" data-srcset="/static/f9cc121cba1adb6a92bd1f5b4820f409/be4d9/web-animations-api-guide.png 192w,/static/f9cc121cba1adb6a92bd1f5b4820f409/5fc50/web-animations-api-guide.png 384w,/static/f9cc121cba1adb6a92bd1f5b4820f409/473b7/web-animations-api-guide.png 768w,/static/f9cc121cba1adb6a92bd1f5b4820f409/13e83/web-animations-api-guide.png 1536w" alt="🎬 Web Animations API (WAAPI) 완벽 가이드: JS 코드로 제어하는 60fps 네이티브 키프레임 애니메이션"/></picture><noscript><picture><source type="image/webp" srcSet="/static/f9cc121cba1adb6a92bd1f5b4820f409/b3234/web-animations-api-guide.webp 192w,/static/f9cc121cba1adb6a92bd1f5b4820f409/65a7c/web-animations-api-guide.webp 384w,/static/f9cc121cba1adb6a92bd1f5b4820f409/30053/web-animations-api-guide.webp 768w,/static/f9cc121cba1adb6a92bd1f5b4820f409/87027/web-animations-api-guide.webp 1536w" sizes="(min-width: 768px) 768px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 768px) 768px, 100vw" decoding="async" loading="lazy" src="/static/f9cc121cba1adb6a92bd1f5b4820f409/473b7/web-animations-api-guide.png" srcSet="/static/f9cc121cba1adb6a92bd1f5b4820f409/be4d9/web-animations-api-guide.png 192w,/static/f9cc121cba1adb6a92bd1f5b4820f409/5fc50/web-animations-api-guide.png 384w,/static/f9cc121cba1adb6a92bd1f5b4820f409/473b7/web-animations-api-guide.png 768w,/static/f9cc121cba1adb6a92bd1f5b4820f409/13e83/web-animations-api-guide.png 1536w" alt="🎬 Web Animations API (WAAPI) 완벽 가이드: JS 코드로 제어하는 60fps 네이티브 키프레임 애니메이션"/></picture></noscript><script type="module">const t="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;if(t){const t=document.querySelectorAll("img[data-main-image]");for(let e of t){e.dataset.src&&(e.setAttribute("src",e.dataset.src),e.removeAttribute("data-src")),e.dataset.srcset&&(e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset"));const t=e.parentNode.querySelectorAll("source[data-srcset]");for(let e of t)e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset");e.complete&&(e.style.opacity=1,e.parentNode.parentNode.querySelector("[data-placeholder-image]").style.opacity=0)}}</script></div><div class="css-1do7u82 e1eg5kak6"><div class="css-kw2b4d e1eg5kak5">🎬 Web Animations API (WAAPI) 완벽 가이드: JS 코드로 제어하는 60fps 네이티브 키프레임 애니메이션</div><div class="css-xm5j9w e1eg5kak4">2026.11.25.</div><div class="css-1bobky6 e1eg5kak2"><div class="css-1bzcbme e1eg5kak1">Web</div><div class="css-1bzcbme e1eg5kak1">JavaScript</div></div><div class="css-1wehmme e1eg5kak0">CSS의 성능과 JS의 제어를 하나로!</div></div></a><a class="css-m7gxp6 e1eg5kak8" href="/payment-request-api-guide/"><div data-gatsby-image-wrapper="" class="gatsby-image-wrapper gatsby-image-wrapper-constrained css-1axbq5h e1eg5kak7"><div style="max-width:768px;display:block"><img alt="" role="presentation" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,%3Csvg%20height=&#x27;400&#x27;%20width=&#x27;768&#x27;%20xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%20version=&#x27;1.1&#x27;%3E%3C/svg%3E" style="max-width:100%;display:block;position:static"/></div><img aria-hidden="true" data-placeholder-image="" style="opacity:1;transition:opacity 500ms linear" decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAKCAIAAAA7N+mxAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB4klEQVR42l1SSW/TUBD2/0VcKm7c6KGCE0gI1EqhHEiRyiFBhbbEaWmbvU3i9TnLcxan3lPHSex4N+Y5hh4qfXoazbxvlm8G49QQoadFvezVIk4JM+cT9LUUKEqKASn6jBxgyAuUgBa9R3Bq8ISG8tJyVB+7Vd4hpJCVQ0YKWCXARmZy+KP97NWnnddfXrzJP989/PCtyhsJyvhIbk39EqGQI52dzC9IuQo3nBohP9bX4/rA+NmanN8JZ1tcMSp17wAl7QjV7MwCRFiuLHNlzY2V57pVRqqN3J4WYtBIThqjt0dXRzj97utvVPag2Cx1Z4KVDOZRT48vgCnIhqSbn8uzj6UxxSvmcl2idKDGGOqwWBnu5c4OCo39QvP9cQWRi1W4X2jkS9SWvNAeTElb7552Xp4373qKu7EvaY1WYmw4/4NTeu4U5HHwvQbLpFgmxBugI/ua1ZD4l9ySv39IkuS4wuV+sb4XGKaFZ5VRuD11atDqCA4jeeRsQ84cQrAp0WFlD+2mvZ15vbbDMHJcLwz82r+Zo5TcmVpNuLjlV7ejFTKa0GzBZX2w6EztTO3GxMMJtQs1epyqfTO0QaY2QOH0NmKUpY+gxym0aKBvD+b/nik5qkD7emB1xfQ/LflACf4CpRcDDzrQEiAAAAAASUVORK5CYII=" alt=""/><picture><source type="image/webp" data-srcset="/static/6499b765ae5ffb85164ec7e50e34c1ef/b3234/payment-request-api-guide.webp 192w,/static/6499b765ae5ffb85164ec7e50e34c1ef/65a7c/payment-request-api-guide.webp 384w,/static/6499b765ae5ffb85164ec7e50e34c1ef/30053/payment-request-api-guide.webp 768w,/static/6499b765ae5ffb85164ec7e50e34c1ef/87027/payment-request-api-guide.webp 1536w" sizes="(min-width: 768px) 768px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 768px) 768px, 100vw" decoding="async" loading="lazy" data-src="/static/6499b765ae5ffb85164ec7e50e34c1ef/473b7/payment-request-api-guide.png" data-srcset="/static/6499b765ae5ffb85164ec7e50e34c1ef/be4d9/payment-request-api-guide.png 192w,/static/6499b765ae5ffb85164ec7e50e34c1ef/5fc50/payment-request-api-guide.png 384w,/static/6499b765ae5ffb85164ec7e50e34c1ef/473b7/payment-request-api-guide.png 768w,/static/6499b765ae5ffb85164ec7e50e34c1ef/13e83/payment-request-api-guide.png 1536w" alt="💳 Payment Request API 완벽 가이드: 복잡한 결제 폼 없는 브라우저 네이티브 체크아웃"/></picture><noscript><picture><source type="image/webp" srcSet="/static/6499b765ae5ffb85164ec7e50e34c1ef/b3234/payment-request-api-guide.webp 192w,/static/6499b765ae5ffb85164ec7e50e34c1ef/65a7c/payment-request-api-guide.webp 384w,/static/6499b765ae5ffb85164ec7e50e34c1ef/30053/payment-request-api-guide.webp 768w,/static/6499b765ae5ffb85164ec7e50e34c1ef/87027/payment-request-api-guide.webp 1536w" sizes="(min-width: 768px) 768px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 768px) 768px, 100vw" decoding="async" loading="lazy" src="/static/6499b765ae5ffb85164ec7e50e34c1ef/473b7/payment-request-api-guide.png" srcSet="/static/6499b765ae5ffb85164ec7e50e34c1ef/be4d9/payment-request-api-guide.png 192w,/static/6499b765ae5ffb85164ec7e50e34c1ef/5fc50/payment-request-api-guide.png 384w,/static/6499b765ae5ffb85164ec7e50e34c1ef/473b7/payment-request-api-guide.png 768w,/static/6499b765ae5ffb85164ec7e50e34c1ef/13e83/payment-request-api-guide.png 1536w" alt="💳 Payment Request API 완벽 가이드: 복잡한 결제 폼 없는 브라우저 네이티브 체크아웃"/></picture></noscript><script type="module">const t="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;if(t){const t=document.querySelectorAll("img[data-main-image]");for(let e of t){e.dataset.src&&(e.setAttribute("src",e.dataset.src),e.removeAttribute("data-src")),e.dataset.srcset&&(e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset"));const t=e.parentNode.querySelectorAll("source[data-srcset]");for(let e of t)e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset");e.complete&&(e.style.opacity=1,e.parentNode.parentNode.querySelector("[data-placeholder-image]").style.opacity=0)}}</script></div><div class="css-1do7u82 e1eg5kak6"><div class="css-kw2b4d e1eg5kak5">💳 Payment Request API 완벽 가이드: 복잡한 결제 폼 없는 브라우저 네이티브 체크아웃</div><div class="css-xm5j9w e1eg5kak4">2026.11.24.</div><div class="css-1bobky6 e1eg5kak2"><div class="css-1bzcbme e1eg5kak1">Web</div></div><div class="css-1wehmme e1eg5kak0">수동 입력 폼 없이 원클릭으로 결제와 배송지를 처리하는 브라우저 네이티브 결제 API 완벽 해설</div></div></a><a class="css-m7gxp6 e1eg5kak8" href="/eyedropper-api-guide/"><div data-gatsby-image-wrapper="" class="gatsby-image-wrapper gatsby-image-wrapper-constrained css-1axbq5h e1eg5kak7"><div style="max-width:768px;display:block"><img alt="" role="presentation" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,%3Csvg%20height=&#x27;400&#x27;%20width=&#x27;768&#x27;%20xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%20version=&#x27;1.1&#x27;%3E%3C/svg%3E" style="max-width:100%;display:block;position:static"/></div><img aria-hidden="true" data-placeholder-image="" style="opacity:1;transition:opacity 500ms linear" decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAKCAIAAAA7N+mxAAAACXBIWXMAAAsTAAALEwEAmpwYAAABqElEQVR42mVS70/bMBDNX4000LZ/ZRL7wIdKQyrQrTA0gkrpoMVNnZA2pG0Sx7Gbn23YurhN2KXZCgLpdHm+e8/ne4rE3dXLoLawDGHovC2Pj2uOikINu6jrmPdLTp45FZYYWXnOC7EjyERgxBTk3LQ4JXPzgd7duLaZMUdsaTP6X0wtwem/anWXrixwn6TpryR5HCCiK3MoPovpyh5nni2kzVl4jqB2xgiEcK2MTMVIfey2We+ajXDqWmURWkDznIojYEw52ffWsV+EPJ+HRRIUkCOeByyPeOHTImAQeRIWsZ+XNFZEszzgawbPhoaOw9OG1jzBjbpy9lU7OkTNE7V9OT1v6r2f7pU8acmTRn3w43R48d2AVv0LGmkRXCrBWHO46HYIkK7kcadlgz3ty8lh7bZ20Pl2jCHL5wa0lB5DtxRA68KcPqQgLHeGTzSDV1WRp/GTjoMPu/sf9z7v7nx6/25f7fPfi6eQr2E14MBqICl33jgsNmZkYKNxnwzuZiMtHqqRpgRaP4Cs4wgjf6jGW3Jlu/TmJwGrl671B4BrLSu8Ba/IfwHdQBJ5aAhLOAAAAABJRU5ErkJggg==" alt=""/><picture><source type="image/webp" data-srcset="/static/60323370117b7ad343b47e066dea18f7/b3234/eyedropper-api-guide.webp 192w,/static/60323370117b7ad343b47e066dea18f7/65a7c/eyedropper-api-guide.webp 384w,/static/60323370117b7ad343b47e066dea18f7/30053/eyedropper-api-guide.webp 768w,/static/60323370117b7ad343b47e066dea18f7/87027/eyedropper-api-guide.webp 1536w" sizes="(min-width: 768px) 768px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 768px) 768px, 100vw" decoding="async" loading="lazy" data-src="/static/60323370117b7ad343b47e066dea18f7/473b7/eyedropper-api-guide.png" data-srcset="/static/60323370117b7ad343b47e066dea18f7/be4d9/eyedropper-api-guide.png 192w,/static/60323370117b7ad343b47e066dea18f7/5fc50/eyedropper-api-guide.png 384w,/static/60323370117b7ad343b47e066dea18f7/473b7/eyedropper-api-guide.png 768w,/static/60323370117b7ad343b47e066dea18f7/13e83/eyedropper-api-guide.png 1536w" alt="🎨 EyeDropper API 완벽 가이드: html2canvas 없는 브라우저 네이티브 화면 스포이트"/></picture><noscript><picture><source type="image/webp" srcSet="/static/60323370117b7ad343b47e066dea18f7/b3234/eyedropper-api-guide.webp 192w,/static/60323370117b7ad343b47e066dea18f7/65a7c/eyedropper-api-guide.webp 384w,/static/60323370117b7ad343b47e066dea18f7/30053/eyedropper-api-guide.webp 768w,/static/60323370117b7ad343b47e066dea18f7/87027/eyedropper-api-guide.webp 1536w" sizes="(min-width: 768px) 768px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 768px) 768px, 100vw" decoding="async" loading="lazy" src="/static/60323370117b7ad343b47e066dea18f7/473b7/eyedropper-api-guide.png" srcSet="/static/60323370117b7ad343b47e066dea18f7/be4d9/eyedropper-api-guide.png 192w,/static/60323370117b7ad343b47e066dea18f7/5fc50/eyedropper-api-guide.png 384w,/static/60323370117b7ad343b47e066dea18f7/473b7/eyedropper-api-guide.png 768w,/static/60323370117b7ad343b47e066dea18f7/13e83/eyedropper-api-guide.png 1536w" alt="🎨 EyeDropper API   완벽 가이드: html2canvas 없는 브라우저 네이티브 화면 스포이트"/></picture></noscript><script type="module">const t="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;if(t){const t=document.querySelectorAll("img[data-main-image]");for(let e of t){e.dataset.src&&(e.setAttribute("src",e.dataset.src),e.removeAttribute("data-src")),e.dataset.srcset&&(e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset"));const t=e.parentNode.querySelectorAll("source[data-srcset]");for(let e of t)e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset");e.complete&&(e.style.opacity=1,e.parentNode.parentNode.querySelector("[data-placeholder-image]").style.opacity=0)}}</script></div><div class="css-1do7u82 e1eg5kak6"><div class="css-kw2b4d e1eg5kak5">🎨 EyeDropper API 완벽 가이드: html2canvas 없는 브라우저 네이티브 화면 스포이트</div><div class="css-xm5j9w e1eg5kak4">2026.11.22.</div><div class="css-1bobky6 e1eg5kak2"><div class="css-1bzcbme e1eg5kak1">Web</div></div><div class="css-1wehmme e1eg5kak0">화면 어느 곳이든 픽셀 색상을 1ms 만에 추출하는 네이티브 컬러 피커</div></div></a></div></section><style data-emotion="css hx9xpc">@media (max-width: 768px){.css-hx9xpc{padding:0 20px;}}</style><div class="css-hx9xpc e1gqsjds0"></div><style data-emotion="css 1lgr7vy">.css-1lgr7vy{position:fixed;bottom:30px;right:30px;width:50px;height:50px;border-radius:50%;background:linear-gradient(60deg, rgb(66, 105, 78) 0%, rgb(73, 110, 93) 100%);border:2px solid white;cursor:pointer;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;-webkit-justify-content:center;justify-content:center;box-shadow:0 4px 15px rgba(0, 0, 0, 0.15);-webkit-transition:all 0.3s ease;transition:all 0.3s ease;z-index:1000;opacity:0;visibility:hidden;-webkit-transform:translateY(20px);-moz-transform:translateY(20px);-ms-transform:translateY(20px);transform:translateY(20px);}.css-1lgr7vy:hover{-webkit-transform:translateY(-3px);-moz-transform:translateY(-3px);-ms-transform:translateY(-3px);transform:translateY(-3px);box-shadow:0 6px 20px rgba(0, 0, 0, 0.3);background:white;border-color:rgb(66, 105, 78);}.css-1lgr7vy:active{-webkit-transform:translateY(0);-moz-transform:translateY(0);-ms-transform:translateY(0);transform:translateY(0);}.css-1lgr7vy.visible{opacity:1;visibility:visible;-webkit-transform:translateY(0);-moz-transform:translateY(0);-ms-transform:translateY(0);transform:translateY(0);}@media (max-width: 768px){.css-1lgr7vy{bottom:20px;right:20px;width:45px;height:45px;}}</style><button class="css-1lgr7vy e14t44do1" aria-label="맨 위로 이동"><style data-emotion="css 1lzpihr">.css-1lzpihr{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:12px solid white;margin-bottom:2px;-webkit-transition:border-bottom-color 0.3s ease;transition:border-bottom-color 0.3s ease;}.e14t44do1:hover .css-1lzpihr{border-bottom-color:rgb(66, 105, 78);}</style><div class="css-1lzpihr e14t44do0"></div></button><style data-emotion="css 1yungzt">.css-1yungzt{position:relative;width:100%;padding:40px 0;background:linear-gradient(180deg, rgba(66, 105, 78, 0.05) 0%, rgba(73, 110, 93, 0.1) 100%);border-top:1px solid rgba(66, 105, 78, 0.1);}</style><footer class="css-1yungzt e1oae0v85"><style data-emotion="css 1uamirr">.css-1uamirr{max-width:960px;margin:0 auto;padding:0 20px;text-align:center;}</style><div class="css-1uamirr e1oae0v84"><style data-emotion="css 1ghcw8y">.css-1ghcw8y{font-size:16px;line-height:1.6;color:#426950;margin-bottom:10px;-webkit-transition:color 0.3s ease;transition:color 0.3s ease;}.css-1ghcw8y:hover{color:#2c4735;}@media (max-width: 768px){.css-1ghcw8y{font-size:14px;}}</style><p class="css-1ghcw8y e1oae0v83">Thank You for Visiting My Blog, Have a Good Day <style data-emotion="css lzb4fa">.css-lzb4fa{display:inline-block;-webkit-transition:-webkit-transform 0.3s ease;transition:transform 0.3s ease;}.css-lzb4fa:hover{-webkit-transform:scale(1.2) rotate(10deg);-moz-transform:scale(1.2) rotate(10deg);-ms-transform:scale(1.2) rotate(10deg);transform:scale(1.2) rotate(10deg);}</style><span class="css-lzb4fa e1oae0v80">🌿</span></p><style data-emotion="css g8i42m">.css-g8i42m{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-pack:center;-ms-flex-pack:center;-webkit-justify-content:center;justify-content:center;gap:16px;margin-bottom:10px;font-size:14px;color:#426950;}.css-g8i42m a:hover,.css-g8i42m a:focus-visible{-webkit-text-decoration:underline;text-decoration:underline;}@media (max-width: 768px){.css-g8i42m{font-size:13px;}}</style><nav aria-label="블로그 바로가기" class="css-g8i42m e1oae0v81"><a href="/stats/">📊 블로그 통계</a><a href="/rss.xml" type="application/rss+xml">📡 RSS 구독</a></nav><style data-emotion="css y3pbt1">.css-y3pbt1{font-size:14px;color:#666;margin-top:5px;}@media (max-width: 768px){.css-y3pbt1{font-size:12px;}}</style><p class="css-y3pbt1 e1oae0v82">© 2024 Developer LIM.</p></div></footer></div></div><div id="gatsby-announcer" style="position:absolute;top:0;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0" aria-live="assertive" aria-atomic="true"></div></div><script id="gatsby-script-loader">/*<![CDATA[*/window.pagePath="/window-controls-overlay-api-guide/";/*]]>*/</script><!-- slice-start id="_gatsby-scripts-1" -->
+          <script
+            id="gatsby-chunk-mapping"
+          >
+            window.___chunkMapping="{\"app\":[\"/app-487e393d9545ee92626d.js\"],\"component---cache-caches-gatsby-plugin-offline-app-shell-js\":[\"/component---cache-caches-gatsby-plugin-offline-app-shell-js-27e0e967a98f3dffdf9e.js\"],\"component---src-pages-404-tsx\":[\"/component---src-pages-404-tsx-f9a8bb8a9bb3e6df87b2.js\"],\"component---src-pages-index-tsx\":[\"/component---src-pages-index-tsx-ca3c7395419f229166fc.js\"],\"component---src-pages-info-tsx\":[\"/component---src-pages-info-tsx-91ad86a40368117a0a55.js\"],\"component---src-pages-stats-tsx\":[\"/component---src-pages-stats-tsx-f93ce5412e99d07b1566.js\"],\"component---src-templates-post-template-tsx\":[\"/component---src-templates-post-template-tsx-4c905d0db54bf51bc80f.js\"]}";
+          </script>
+        <script>window.___webpackCompilationHash="4319038ac25ad19fe15a";</script><script src="/webpack-runtime-136a7c6bfc89d37f49f8.js" async></script><script src="/framework-9d608f77b5c9a88afabd.js" async></script><script src="/app-487e393d9545ee92626d.js" async></script><!-- slice-end id="_gatsby-scripts-1" --></body></html>
