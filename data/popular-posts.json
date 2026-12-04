@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-04T00:44:28Z",
+  "generatedAt": "2026-12-04T01:10:23Z",
   "source": "goatcounter",
   "metric": "visitors",
   "rangeStart": "2026-10-01T00:00:00Z",
-  "rangeEnd": "2026-12-04T00:00:00Z",
-  "totalViews": 144,
+  "rangeEnd": "2026-12-04T01:00:00Z",
+  "totalViews": 146,
   "posts": [
     {
       "path": "/navigation-api-spa-routing-guide/",
@@ -21,6 +21,10 @@
     {
       "path": "/gatsby/",
       "views": 3
+    },
+    {
+      "path": "/ai-harness-architecture-guide/",
+      "views": 2
     },
     {
       "path": "/background-sync-api-guide/",
