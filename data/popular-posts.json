@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-07T05:19:18Z",
-  "source": "goatcounter",
+  "generatedAt": "2026-12-07T21:09:28Z",
+  "source": "goatcounter-counter",
   "metric": "visitors",
-  "rangeStart": "2026-10-01T00:00:00Z",
-  "rangeEnd": "2026-12-07T05:00:00Z",
-  "totalViews": 155,
+  "rangeStart": null,
+  "rangeEnd": "2026-12-07T21:00:00Z",
+  "totalViews": 157,
   "posts": [
     {
       "path": "/navigation-api-spa-routing-guide/",
@@ -79,6 +79,10 @@
       "views": 1
     },
     {
+      "path": "/javascript_guide_with_examples/",
+      "views": 1
+    },
+    {
       "path": "/js-modern-techniques-and-architecture/",
       "views": 1
     },
@@ -88,6 +92,10 @@
     },
     {
       "path": "/page-lifecycle-api-guide/",
+      "views": 1
+    },
+    {
+      "path": "/permissions-api-guide/",
       "views": 1
     },
     {
