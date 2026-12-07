@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-06T16:42:36Z",
-  "source": "goatcounter-counter",
+  "generatedAt": "2026-12-07T05:19:18Z",
+  "source": "goatcounter",
   "metric": "visitors",
-  "rangeStart": null,
-  "rangeEnd": "2026-12-06T16:00:00Z",
-  "totalViews": 153,
+  "rangeStart": "2026-10-01T00:00:00Z",
+  "rangeEnd": "2026-12-07T05:00:00Z",
+  "totalViews": 155,
   "posts": [
     {
       "path": "/navigation-api-spa-routing-guide/",
@@ -56,6 +56,10 @@
     },
     {
       "path": "/badging-api-guide/",
+      "views": 1
+    },
+    {
+      "path": "/building-mcp-server-from-scratch/",
       "views": 1
     },
     {
