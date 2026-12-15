@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-14T19:18:39Z",
-  "source": "goatcounter-counter",
+  "generatedAt": "2026-12-15T17:43:49Z",
+  "source": "goatcounter",
   "metric": "visitors",
-  "rangeStart": null,
-  "rangeEnd": "2026-12-14T19:00:00Z",
-  "totalViews": 163,
+  "rangeStart": "2026-10-01T00:00:00Z",
+  "rangeEnd": "2026-12-15T17:00:00Z",
+  "totalViews": 166,
   "posts": [
     {
       "path": "/navigation-api-spa-routing-guide/",
@@ -160,6 +160,10 @@
     },
     {
       "path": "/web-usb-api-guide/",
+      "views": 1
+    },
+    {
+      "path": "/why-llm-hallucinates-and-how-to-reduce-it/",
       "views": 1
     }
   ]
