@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T23:07:49Z",
-  "source": "goatcounter-counter",
+  "generatedAt": "2026-12-16T10:39:46Z",
+  "source": "goatcounter",
   "metric": "visitors",
-  "rangeStart": null,
-  "rangeEnd": "2026-12-15T23:00:00Z",
-  "totalViews": 166,
+  "rangeStart": "2026-10-01T00:00:00Z",
+  "rangeEnd": "2026-12-16T10:00:00Z",
+  "totalViews": 168,
   "posts": [
     {
       "path": "/navigation-api-spa-routing-guide/",
@@ -48,6 +48,10 @@
     },
     {
       "path": "/2026_web_trend (1)/",
+      "views": 1
+    },
+    {
+      "path": "/agent-permission-boundary-design/",
       "views": 1
     },
     {
