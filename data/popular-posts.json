@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-16T18:12:13Z",
-  "source": "goatcounter",
+  "generatedAt": "2026-12-17T04:00:49Z",
+  "source": "goatcounter-counter",
   "metric": "visitors",
-  "rangeStart": "2026-10-01T00:00:00Z",
-  "rangeEnd": "2026-12-16T18:00:00Z",
+  "rangeStart": null,
+  "rangeEnd": "2026-12-17T03:00:00Z",
   "totalViews": 168,
   "posts": [
     {
