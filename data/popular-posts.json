@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-18T03:18:52Z",
-  "source": "goatcounter",
+  "generatedAt": "2026-12-18T16:55:52Z",
+  "source": "goatcounter-counter",
   "metric": "visitors",
-  "rangeStart": "2026-10-01T00:00:00Z",
-  "rangeEnd": "2026-12-18T03:00:00Z",
-  "totalViews": 171,
+  "rangeStart": null,
+  "rangeEnd": "2026-12-18T16:00:00Z",
+  "totalViews": 174,
   "posts": [
     {
       "path": "/navigation-api-spa-routing-guide/",
@@ -21,6 +21,10 @@
     {
       "path": "/gatsby/",
       "views": 3
+    },
+    {
+      "path": "/agent-permission-boundary-design/",
+      "views": 2
     },
     {
       "path": "/ai-harness-architecture-guide/",
@@ -47,15 +51,15 @@
       "views": 2
     },
     {
+      "path": "/why-llm-hallucinates-and-how-to-reduce-it/",
+      "views": 2
+    },
+    {
       "path": "/2026_web_trend (1)/",
       "views": 1
     },
     {
       "path": "/agent-loop-thought-action-observation/",
-      "views": 1
-    },
-    {
-      "path": "/agent-permission-boundary-design/",
       "views": 1
     },
     {
@@ -168,10 +172,6 @@
     },
     {
       "path": "/web-usb-api-guide/",
-      "views": 1
-    },
-    {
-      "path": "/why-llm-hallucinates-and-how-to-reduce-it/",
       "views": 1
     }
   ]
