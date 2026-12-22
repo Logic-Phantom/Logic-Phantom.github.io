@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-22T04:58:34Z",
-  "source": "goatcounter-counter",
+  "generatedAt": "2026-12-22T08:21:06Z",
+  "source": "goatcounter",
   "metric": "visitors",
-  "rangeStart": null,
-  "rangeEnd": "2026-12-22T04:00:00Z",
-  "totalViews": 174,
+  "rangeStart": "2026-10-01T00:00:00Z",
+  "rangeEnd": "2026-12-22T08:00:00Z",
+  "totalViews": 175,
   "posts": [
     {
       "path": "/navigation-api-spa-routing-guide/",
