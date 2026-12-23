@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-22T08:21:06Z",
+  "generatedAt": "2026-12-23T04:06:30Z",
   "source": "goatcounter",
   "metric": "visitors",
   "rangeStart": "2026-10-01T00:00:00Z",
-  "rangeEnd": "2026-12-22T08:00:00Z",
-  "totalViews": 175,
+  "rangeEnd": "2026-12-23T04:00:00Z",
+  "totalViews": 177,
   "posts": [
     {
       "path": "/navigation-api-spa-routing-guide/",
@@ -96,6 +96,10 @@
     },
     {
       "path": "/js-modern-techniques-and-architecture/",
+      "views": 1
+    },
+    {
+      "path": "/mcp-security-hidden-instructions-in-tool-descriptions/",
       "views": 1
     },
     {
