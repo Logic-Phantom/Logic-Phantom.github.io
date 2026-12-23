@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-23T04:06:30Z",
-  "source": "goatcounter",
+  "generatedAt": "2026-12-23T18:04:54Z",
+  "source": "goatcounter-counter",
   "metric": "visitors",
-  "rangeStart": "2026-10-01T00:00:00Z",
-  "rangeEnd": "2026-12-23T04:00:00Z",
-  "totalViews": 177,
+  "rangeStart": null,
+  "rangeEnd": "2026-12-23T18:00:00Z",
+  "totalViews": 187,
   "posts": [
     {
       "path": "/navigation-api-spa-routing-guide/",
@@ -23,7 +23,15 @@
       "views": 3
     },
     {
+      "path": "/agent-loop-thought-action-observation/",
+      "views": 2
+    },
+    {
       "path": "/agent-permission-boundary-design/",
+      "views": 2
+    },
+    {
+      "path": "/ai-agent-vs-chatbot-difference/",
       "views": 2
     },
     {
@@ -59,11 +67,7 @@
       "views": 1
     },
     {
-      "path": "/agent-loop-thought-action-observation/",
-      "views": 1
-    },
-    {
-      "path": "/ai-agent-vs-chatbot-difference/",
+      "path": "/ai-era-fe-be-what-to-prepare-2025/",
       "views": 1
     },
     {
@@ -83,6 +87,10 @@
       "views": 1
     },
     {
+      "path": "/how-llm-tool-use-function-calling-works/",
+      "views": 1
+    },
+    {
       "path": "/idle-detection-api-guide/",
       "views": 1
     },
@@ -96,6 +104,10 @@
     },
     {
       "path": "/js-modern-techniques-and-architecture/",
+      "views": 1
+    },
+    {
+      "path": "/making-websites-agent-friendly-llms-txt-and-semantic-html/",
       "views": 1
     },
     {
@@ -176,6 +188,14 @@
     },
     {
       "path": "/web-usb-api-guide/",
+      "views": 1
+    },
+    {
+      "path": "/why-ai-generated-ui-looks-identical/",
+      "views": 1
+    },
+    {
+      "path": "/writing-agent-instruction-files-agents-md-claude-md/",
       "views": 1
     }
   ]
