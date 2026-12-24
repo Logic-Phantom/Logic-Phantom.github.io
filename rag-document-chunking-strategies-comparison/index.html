@@ -1,0 +1,631 @@
+<!DOCTYPE html><html lang="ko"><head><meta charSet="utf-8"/><meta http-equiv="x-ua-compatible" content="ie=edge"/><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/><meta name="generator" content="Gatsby 5.14.0"/><meta name="theme-color" content="#17181a"/><meta data-react-helmet="true" name="description" content="자르는 방식이 RAG 답변 품질을 결정한다 — 문서 분할(Chunking)은 검색 증강 생성(RAG) 파이프라인에서 검색 정확도와 모델 답변의 품질을 결정짓는 핵심 설계 단계입니다. 30초 요약 무엇인가요: 청킹(Chunking)은 방대한 원본 문서를 임베딩 모델의 벡터 표현…"/><meta data-react-helmet="true" name="viewport" content="width=device-width, initial-scale=1.0"/><meta data-react-helmet="true" http-equiv="Content-Type" content="text/html;charset=UTF-8"/><meta data-react-helmet="true" property="og:type" content="article"/><meta data-react-helmet="true" property="og:title" content="AI에게 문서를 줄 때 어떻게 잘라야 검색이 잘될까"/><meta data-react-helmet="true" property="og:description" content="자르는 방식이 RAG 답변 품질을 결정한다 — 문서 분할(Chunking)은 검색 증강 생성(RAG) 파이프라인에서 검색 정확도와 모델 답변의 품질을 결정짓는 핵심 설계 단계입니다. 30초 요약 무엇인가요: 청킹(Chunking)은 방대한 원본 문서를 임베딩 모델의 벡터 표현…"/><meta data-react-helmet="true" property="og:image" content="https://logic-phantom.github.io/static/7eea004f6e4ef97b4b12882158d608d2/rag-document-chunking-strategies-comparison.png"/><meta data-react-helmet="true" property="og:url" content="https://logic-phantom.github.io/rag-document-chunking-strategies-comparison/"/><meta data-react-helmet="true" property="og:site_name" content="Forest_LIM"/><meta data-react-helmet="true" property="og:locale" content="ko_KR"/><meta data-react-helmet="true" property="article:published_time" content="2026-12-25"/><meta data-react-helmet="true" name="twitter:card" content="summary_large_image"/><meta data-react-helmet="true" name="twitter:title" content="AI에게 문서를 줄 때 어떻게 잘라야 검색이 잘될까"/><meta data-react-helmet="true" name="twitter:description" content="자르는 방식이 RAG 답변 품질을 결정한다 — 문서 분할(Chunking)은 검색 증강 생성(RAG) 파이프라인에서 검색 정확도와 모델 답변의 품질을 결정짓는 핵심 설계 단계입니다. 30초 요약 무엇인가요: 청킹(Chunking)은 방대한 원본 문서를 임베딩 모델의 벡터 표현…"/><meta data-react-helmet="true" name="twitter:image" content="https://logic-phantom.github.io/static/7eea004f6e4ef97b4b12882158d608d2/rag-document-chunking-strategies-comparison.png"/><style data-href="/styles.9e907bc32054b7771552.css" data-identity="gatsby-global-css">code[class*=language-],pre[class*=language-]{word-wrap:normal;background:none;color:#ccc;font-family:Consolas,Monaco,Andale Mono,Ubuntu Mono,monospace;font-size:1em;-webkit-hyphens:none;hyphens:none;line-height:1.5;tab-size:4;text-align:left;white-space:pre;word-break:normal;word-spacing:normal}pre[class*=language-]{margin:.5em 0;overflow:auto;padding:1em}:not(pre)>code[class*=language-],pre[class*=language-]{background:#2d2d2d}:not(pre)>code[class*=language-]{border-radius:.3em;padding:.1em;white-space:normal}.token.block-comment,.token.cdata,.token.comment,.token.doctype,.token.prolog{color:#999}.token.punctuation{color:#ccc}.token.attr-name,.token.deleted,.token.namespace,.token.tag{color:#e2777a}.token.function-name{color:#6196cc}.token.boolean,.token.function,.token.number{color:#f08d49}.token.class-name,.token.constant,.token.property,.token.symbol{color:#f8c555}.token.atrule,.token.builtin,.token.important,.token.keyword,.token.selector{color:#cc99cd}.token.attr-value,.token.char,.token.regex,.token.string,.token.variable{color:#7ec699}.token.entity,.token.operator,.token.url{color:#67cdcc}.token.bold,.token.important{font-weight:700}.token.italic{font-style:italic}.token.entity{cursor:help}.token.inserted{color:green}</style><link rel="sitemap" type="application/xml" href="/sitemap-index.xml"/><link rel="alternate" type="application/rss+xml" title="Forest_LIM Tech Blog RSS" href="/rss.xml"/><link rel="canonical" href="https://logic-phantom.github.io/rag-document-chunking-strategies-comparison/" data-baseprotocol="https:" data-basehost="logic-phantom.github.io"/><link rel="icon" href="/favicon-32x32.png" type="image/png"/><link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials"/><link rel="apple-touch-icon" sizes="192x192" href="/contents/forestLim.png"/><link rel="apple-touch-icon" sizes="512x512" href="/contents/forestLim.png"/><title data-react-helmet="true">AI에게 문서를 줄 때 어떻게 잘라야 검색이 잘될까</title><script data-react-helmet="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI에게 문서를 줄 때 어떻게 잘라야 검색이 잘될까","description":"자르는 방식이 RAG 답변 품질을 결정한다 — 문서 분할(Chunking)은 검색 증강 생성(RAG) 파이프라인에서 검색 정확도와 모델 답변의 품질을 결정짓는 핵심 설계 단계입니다. 30초 요약 무엇인가요: 청킹(Chunking)은 방대한 원본 문서를 임베딩 모델의 벡터 표현…","datePublished":"2026-12-25","mainEntityOfPage":{"@type":"WebPage","@id":"https://logic-phantom.github.io/rag-document-chunking-strategies-comparison/"},"url":"https://logic-phantom.github.io/rag-document-chunking-strategies-comparison/","image":["https://logic-phantom.github.io/static/7eea004f6e4ef97b4b12882158d608d2/rag-document-chunking-strategies-comparison.png"],"author":{"@type":"Person","name":"LIM","url":"https://github.com/Logic-Phantom"},"publisher":{"@type":"Organization","name":"Forest_LIM","url":"https://logic-phantom.github.io"},"inLanguage":"ko-KR","articleSection":["AI","RAG"]}</script><style>.gatsby-image-wrapper{position:relative;overflow:hidden}.gatsby-image-wrapper picture.object-fit-polyfill{position:static!important}.gatsby-image-wrapper img{bottom:0;height:100%;left:0;margin:0;max-width:none;padding:0;position:absolute;right:0;top:0;width:100%;object-fit:cover}.gatsby-image-wrapper [data-main-image]{opacity:0;transform:translateZ(0);transition:opacity .25s linear;will-change:opacity}.gatsby-image-wrapper-constrained{display:inline-block;vertical-align:top}</style><noscript><style>.gatsby-image-wrapper noscript [data-main-image]{opacity:1!important}.gatsby-image-wrapper [data-placeholder-image]{opacity:0!important}</style></noscript><script type="module">const e="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;e&&document.body.addEventListener("load",(function(e){const t=e.target;if(void 0===t.dataset.mainImage)return;if(void 0===t.dataset.gatsbyImageSsr)return;let a=null,n=t;for(;null===a&&n;)void 0!==n.parentNode.dataset.gatsbyImageWrapper&&(a=n.parentNode),n=n.parentNode;const o=a.querySelector("[data-placeholder-image]"),r=new Image;r.src=t.currentSrc,r.decode().catch((()=>{})).then((()=>{t.style.opacity=1,o&&(o.style.opacity=0,o.style.transition="opacity 500ms linear")}))}),!0);</script><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-G3TV9FFKB2"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G3TV9FFKB2',{send_page_view:false});</script><script id="goatcounter-js" async="" src="https://gc.zgo.at/count.js" data-goatcounter="https://forestlim.goatcounter.com/count" data-goatcounter-settings="{&quot;no_onload&quot;: true}"></script></head><body><div id="___gatsby"><div style="outline:none" tabindex="-1" id="gatsby-focus-wrapper"><style data-emotion="css 11pfcjj">.css-11pfcjj{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;min-height:100vh;}</style><div class="css-11pfcjj e1strnqo0"><style data-emotion="css-global tj0mjo">@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');@import url('https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap');:root{--ink:#17181a;--soft:#6a6d72;--line:#e3e4e6;--paper:#ffffff;--wash:#f3f4f5;--marker:#ffe24a;--blue:#2346f0;--sky:#dfe8ff;--pen:'Nanum Pen Script',cursive;--wrap:1320px;--gutter:32px;}@media (max-width: 768px){:root{--gutter:20px;}}*{padding:0;margin:0;box-sizing:border-box;}html,body,#___gatsby{height:100%;}body{background:var(--paper);color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;}button,input{font:inherit;color:inherit;}a,a:hover{color:inherit;-webkit-text-decoration:none;text-decoration:none;cursor:pointer;}:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}@media (prefers-reduced-motion: reduce){*{-webkit-transition:none!important;transition:none!important;}}</style><style data-emotion="css 1aq5ly">.css-1aq5ly{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;width:100%;max-width:var(--wrap);margin:0 auto;padding:26px var(--gutter);}@media (max-width: 768px){.css-1aq5ly{padding:18px var(--gutter);}}</style><header class="css-1aq5ly e1ke0ojz2"><style data-emotion="css lffuay">.css-lffuay{font-size:19px;font-weight:800;letter-spacing:-0.02em;}</style><a class="css-lffuay e1ke0ojz1" href="/">Forest_LIM</a><style data-emotion="css uj1u73">.css-uj1u73{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;gap:24px;font-size:15px;font-weight:500;}.css-uj1u73 a:hover{box-shadow:inset 0 -0.55em var(--marker);}@media (max-width: 480px){.css-uj1u73{gap:16px;font-size:14px;}}</style><nav aria-label="바깥 링크" class="css-uj1u73 e1ke0ojz0"><a href="https://github.com/Logic-Phantom" target="_blank" rel="noopener noreferrer">GitHub</a></nav></header><style data-emotion="css 9anwbh">.css-9anwbh{width:100%;max-width:1000px;margin:0 auto;padding:48px 20px 0;}@media (max-width: 768px){.css-9anwbh{padding-top:20px;}}</style><div class="css-9anwbh e1st1jau3"><style data-emotion="css 1ef3in7">.css-1ef3in7{max-width:17em;font-size:clamp(30px, 5vw, 56px);font-weight:800;line-height:1.2;letter-spacing:-0.045em;}</style><h1 class="css-1ef3in7 e1st1jau2">AI에게 문서를 줄 때 어떻게 잘라야 검색이 잘될까</h1><style data-emotion="css ilkmg">.css-ilkmg{margin-top:18px;font-size:19px;line-height:1.6;color:var(--soft);}@media (max-width: 768px){.css-ilkmg{font-size:17px;}}</style><p class="css-ilkmg e1st1jau1">자르는 방식이 RAG 답변 품질을 결정한다</p><style data-emotion="css pesff">.css-pesff{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-flex-wrap:wrap;-webkit-flex-wrap:wrap;-ms-flex-wrap:wrap;flex-wrap:wrap;gap:4px 12px;margin-top:22px;font-size:15px;}.css-pesff a{font-weight:700;box-shadow:inset 0 -0.5em var(--marker);}</style><div class="css-pesff e1st1jau0"><a href="/?category=AI">AI</a><a href="/?category=RAG">RAG</a><span>2026.12.25</span></div></div><style data-emotion="css oqw1v6">.css-oqw1v6{width:100%;max-width:1000px;margin:44px auto 0;padding:0 20px;}.css-oqw1v6 .gatsby-image-wrapper{display:block;max-height:560px;background:var(--wash);}</style><div class="css-oqw1v6 e1opi4mu0"><div data-gatsby-image-wrapper="" class="gatsby-image-wrapper gatsby-image-wrapper-constrained"><div style="max-width:1536px;display:block"><img alt="" role="presentation" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,%3Csvg%20height=&#x27;1024&#x27;%20width=&#x27;1536&#x27;%20xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%20version=&#x27;1.1&#x27;%3E%3C/svg%3E" style="max-width:100%;display:block;position:static"/></div><img aria-hidden="true" data-placeholder-image="" style="opacity:1;transition:opacity 500ms linear;object-fit:cover" decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAANCAIAAAAmMtkJAAAACXBIWXMAAAsTAAALEwEAmpwYAAADB0lEQVR42hWS/U8SARjH71/rx9ZmW8uVrbRVapuQOgWLkMRgmG9MsFTKl5xhooC8Q/KiIMfLcbwcd3DAHQccJ29G72sx7bq257dnz3ffz54PQAz3dIa7OzJe58UAOD+1rFndPzw4CQfy+XQeg4sE2qxRSTj0YWeLIrFcNrHxbq2QS1XLeSKXAjRS0d/R7gvl08upwc5IN7LyKrE2R6qkoH4HTieqFE5T+LHXiaai39oMd3PktKaTkS8t+rxRBqwf31uXFLjqZXxWTE88YAU97FAXNtYXfs7Tq+d0+j2zxeA5siOJMFehxpD1M7JxVqxViXarAgT8bovLZtrXRmae2aQC05SQHbzWGLrRftxVH+xCZWNvlbNOqwGKBkC/m8gj5w0qcOxCkpHPzTLg+WTj2GKxoFW7BYl5e28WGtP8X+KHF8/vX4r6LgS3/0zcQ+bFe8Z9l8fl99hTSLRQzFTLeBgKAlkM9rrt7zc0aQQKnXpcNsPy6utPmqUv4kc5CS850nvZe4V90Y/NiSxK2aZ2B3IeVrxmksyEdteBIokmYRCK+LmwSglPJUJ2s/7ApA+vq+KycVAhYnnXMzNCWsq/FNyJzIhg1UvryuLxqY9y6IAcChfw5JHTgiHRGlPgqIJ+N47COoMusSz/Kek3yZ45J0eagl524Co7fKM5zcMmh4xKhdZiBJiPa0wln4qHUSRKl3BuuCJwIgJrFhyryqpaanSYHdrNQ8VkZejmn9FbHeFddvpxc/yeWT0LhHyOdqOUjIFZFIbCfrqU455RreTPihhTQFCPBU2AMRj0+j3a3W3Tovy3nP9dxmef3v0tfwK0WhWCJjLZVIlAOX4w4AkFva06ZXdYfA7jV5+JIlBuhSPQnkEX2N8+lQl3JYL8jPCHWgJ8LmXOjRu1iLdYypWLWCjoi8dAzp7QqdflMNcb5f8sFM4ZkklDca5C8Ni2tnSgUZ/JRoA2nft5YmoiYBqNl6nMebPUrJF1huCUqjNkhcrarcYaQ0TDJxxXmczQdKEGeWGnManf/gfobTfiaWoD1gAAAABJRU5ErkJggg==" alt=""/><picture><source type="image/webp" srcSet="/static/7eea004f6e4ef97b4b12882158d608d2/b642b/rag-document-chunking-strategies-comparison.webp 384w,/static/7eea004f6e4ef97b4b12882158d608d2/c9564/rag-document-chunking-strategies-comparison.webp 768w,/static/7eea004f6e4ef97b4b12882158d608d2/18b4b/rag-document-chunking-strategies-comparison.webp 1536w" sizes="(min-width: 1536px) 1536px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="object-fit:cover;opacity:0" sizes="(min-width: 1536px) 1536px, 100vw" decoding="async" loading="eager" src="/static/7eea004f6e4ef97b4b12882158d608d2/4d776/rag-document-chunking-strategies-comparison.png" srcSet="/static/7eea004f6e4ef97b4b12882158d608d2/4a410/rag-document-chunking-strategies-comparison.png 384w,/static/7eea004f6e4ef97b4b12882158d608d2/f5189/rag-document-chunking-strategies-comparison.png 768w,/static/7eea004f6e4ef97b4b12882158d608d2/4d776/rag-document-chunking-strategies-comparison.png 1536w" alt=""/></picture><noscript><picture><source type="image/webp" srcSet="/static/7eea004f6e4ef97b4b12882158d608d2/b642b/rag-document-chunking-strategies-comparison.webp 384w,/static/7eea004f6e4ef97b4b12882158d608d2/c9564/rag-document-chunking-strategies-comparison.webp 768w,/static/7eea004f6e4ef97b4b12882158d608d2/18b4b/rag-document-chunking-strategies-comparison.webp 1536w" sizes="(min-width: 1536px) 1536px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="object-fit:cover;opacity:0" sizes="(min-width: 1536px) 1536px, 100vw" decoding="async" loading="eager" src="/static/7eea004f6e4ef97b4b12882158d608d2/4d776/rag-document-chunking-strategies-comparison.png" srcSet="/static/7eea004f6e4ef97b4b12882158d608d2/4a410/rag-document-chunking-strategies-comparison.png 384w,/static/7eea004f6e4ef97b4b12882158d608d2/f5189/rag-document-chunking-strategies-comparison.png 768w,/static/7eea004f6e4ef97b4b12882158d608d2/4d776/rag-document-chunking-strategies-comparison.png 1536w" alt=""/></picture></noscript><script type="module">const t="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;if(t){const t=document.querySelectorAll("img[data-main-image]");for(let e of t){e.dataset.src&&(e.setAttribute("src",e.dataset.src),e.removeAttribute("data-src")),e.dataset.srcset&&(e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset"));const t=e.parentNode.querySelectorAll("source[data-srcset]");for(let e of t)e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset");e.complete&&(e.style.opacity=1,e.parentNode.parentNode.querySelector("[data-placeholder-image]").style.opacity=0)}}</script></div></div><style data-emotion="css 1g8fvxi">.css-1g8fvxi{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;width:100%;max-width:808px;padding-left:20px;padding-right:20px;margin:0 auto;padding-top:56px;line-height:1.85;font-size:17px;}.css-1g8fvxi p{padding:5px 0;}.css-1g8fvxi h1,.css-1g8fvxi h2,.css-1g8fvxi h3{margin-bottom:20px;font-weight:800;line-height:1.35;letter-spacing:-0.035em;}.css-1g8fvxi *+h1,.css-1g8fvxi *+h2{margin-top:64px;}.css-1g8fvxi hr+h1,.css-1g8fvxi hr+h2{margin-top:28px;}.css-1g8fvxi *+h3{margin-top:44px;}.css-1g8fvxi h1{font-size:32px;}.css-1g8fvxi h2{font-size:28px;}.css-1g8fvxi h3{font-size:21px;}.css-1g8fvxi h4{margin:28px 0 8px;font-size:18px;}.css-1g8fvxi blockquote{margin:28px 0;padding:18px 22px;background:var(--wash);font-weight:500;}.css-1g8fvxi ol,.css-1g8fvxi ul{margin-left:22px;padding:12px 0;}.css-1g8fvxi li>ol,.css-1g8fvxi li>ul{padding:4px 0;}.css-1g8fvxi li+li{margin-top:5px;}.css-1g8fvxi hr{height:0;margin:24px 0;border:0;}.css-1g8fvxi a{color:var(--blue);-webkit-text-decoration:underline;text-decoration:underline;text-underline-offset:3px;}.css-1g8fvxi table{display:block;width:100%;margin:24px 0;overflow-x:auto;border-collapse:collapse;font-size:15px;line-height:1.6;}.css-1g8fvxi th,.css-1g8fvxi td{min-width:110px;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}.css-1g8fvxi th{border-bottom:2px solid var(--ink);font-weight:700;}.css-1g8fvxi img{max-width:100%;}.css-1g8fvxi:not(pre)>code[class*='language-']{padding:2px 6px;background:var(--wash);color:var(--ink);font-size:0.88em;white-space:normal;}.css-1g8fvxi pre[class*='language-']{margin:30px 0;padding:20px;border-radius:0;font-size:14.5px;line-height:1.65;}.css-1g8fvxi pre[class*='language-']::-webkit-scrollbar-thumb{background:rgba(255, 255, 255, 0.5);border-radius:3px;}.css-1g8fvxi code[class*='language-'],.css-1g8fvxi pre[class*='language-']{tab-size:2;}@media (max-width: 768px){.css-1g8fvxi{width:100%;padding:36px 20px 0 20px;line-height:1.75;font-size:16px;}.css-1g8fvxi h1{font-size:23px;}.css-1g8fvxi h2{font-size:20px;}.css-1g8fvxi h3{font-size:17px;}.css-1g8fvxi img{width:100%;}}</style><div class="css-1g8fvxi e1ijh0y10">
+<blockquote>
+<p>문서 분할(Chunking)은 검색 증강 생성(RAG) 파이프라인에서 검색 정확도와 모델 답변의 품질을 결정짓는 핵심 설계 단계입니다.</p>
+</blockquote>
+<h2>30초 요약</h2>
+<ul>
+<li><strong>무엇인가요</strong>: 청킹(Chunking)은 방대한 원본 문서를 임베딩 모델의 벡터 표현 한계와 거대 언어 모델(LLM)의 컨텍스트 윈도우에 맞춰 최적의 의미 단위(Semantic Chunk)로 분할하는 엔지니어링 작업입니다.</li>
+<li><strong>왜 필요한가요</strong>: 문서를 통째로 넣으면 임베딩 벡터 공간에서 고유 정보가 평균화(Averaging)되어 검색 정확도가 급감하고, 지나치게 잘게 쪼개면 대명사나 서술어의 전후 문맥이 소실되어 LLM이 환각(Hallucination)을 유발합니다.</li>
+<li><strong>언제 쓰나요</strong>: 사내 규정집, 복합 서식 PDF, API 레퍼런스, 기술 명세서 등 다양한 포맷의 정형·비정형 문서를 RAG 벡터 데이터베이스에 적재할 때 데이터 특성에 따라 전략을 조합해 적용합니다.</li>
+<li><strong>핵심 수치 가이드</strong>: 일반 텍스트는 500<del>1,000 토큰(오버랩 10</del>20%), 미세 질의 검색은 200<del>400 토큰, 계층형 검색(Parent-Child)은 자식 100</del>200 토큰 / 부모 1,000~2,000 토큰이 표준 시작점입니다.</li>
+</ul>
+<hr>
+<h2>긴 문서를 그냥 넣으면 왜 검색이 망가질까</h2>
+<p>검색 증강 생성(RAG, Retrieval-Augmented Generation) 시스템을 구축하는 엔지니어들이 흔히 범하는 실수가 있습니다. 최신 고성능 임베딩 모델(<code class="language-text">text-embedding-3-large</code>, <code class="language-text">bge-m3</code> 등)을 도입하고도, 정작 사용자가 질문을 던졌을 때 엉뚱한 문서 조각이 검색되거나 답변이 빗나가는 현상입니다. 대부분 모델 탓을 하며 파인튜닝을 고민하지만, 프로덕션 환경에서 발생하는 검색 실패의 80% 이상은 <strong>문서 분할(Chunking) 단계의 설계 결함</strong>에서 비롯됩니다.</p>
+<h3>1. 벡터 희석(Vector Dilution)과 정보 손실</h3>
+<p>임베딩(Embedding)은 가변 길이의 텍스트 덩어리를 고정 차원(예: 1536차원, 3072차원)의 단일 수치 벡터로 압축 투영하는 과정입니다. 50페이지짜리 사내 취업규칙 전체를 단 하나의 벡터로 변환한다고 가정해 보겠습니다.</p>
+<p>수학적으로 임베딩 모델의 내부 트랜스포머 레이어는 문서 전반의 어휘와 주의 집중(Self-Attention) 가중치를 압축합니다. 그 결과, 문서의 거시적 주제(예: “이 문서는 인사 규정에 관한 문서이다”)는 벡터 공간에 보존되지만, “육아휴직 3개월 차의 급여 지급률은 통상임금의 80%이다”와 같은 미세 조항과 수치는 다른 수만 개의 단어 신호에 파묻혀 완전히 희석됩니다.</p>
+<p>사용자가 **“육아휴직 3개월 차 급여는 얼마인가요?”**라는 구체적이고 날카로운 쿼리를 던지면, 쿼리 벡터와 전체 문서 벡터 간의 코사인 유사도(Cosine Similarity)는 극히 낮게 측정됩니다. 쿼리의 국소적 의미가 거대한 문서의 평균 벡터와 멀어지기 때문입니다.</p>
+<h3>2. 문맥 단절(Context Loss)과 고립 조각</h3>
+<p>희석 현상을 방지하고자 문서를 단순히 한두 문장(예: 50자~100자) 단위로 극단적으로 잘게 자르면 정반대의 문제가 발생합니다. 문맥 단절 현상입니다.</p>
+<ul>
+<li><strong>조각 A</strong>: “제14조(지급 예외) 전조의 규정에도 불구하고 다음 각 호에 해당하는 자에게는 이를 지급하지 아니한다.”</li>
+<li><strong>조각 B</strong>: “1. 근속연수가 3개월 미만인 자. 2. 징계 절차가 진행 중인 자.”</li>
+</ul>
+<p>사용자가 “징계 절차 중인 직원에게도 상여금이 지급되나요?”라고 검색했을 때 검색기가 ‘조각 B’를 상위로 끌어올리는 데 성공하더라도, ‘조각 B’에는 ‘전조의 규정’이나 ‘상여금’이라는 단어가 전혀 등장하지 않습니다. 상위 개념과 주어가 누락된 조각을 입력받은 LLM은 “해당 문서만으로는 어떤 항목이 지급되지 않는지 알 수 없습니다”라고 답하거나, 그럴싸한 거짓말(Hallucination)을 지어냅니다.</p>
+<h3>3. ‘Lost in the Middle’ 현상</h3>
+<p>LLM의 컨텍스트 윈도우가 128k, 1M 토큰으로 확장되었으니 자르지 않고 통째로 프롬프트에 넣으면 된다는 주장도 있습니다. 그러나 학술 연구와 벤치마크를 통해 입증되었듯, 언어 모델은 프롬프트의 맨 앞과 맨 뒤에 위치한 정보에 집중하고, 중간(Middle)에 배치된 정보는 인출하지 못하는 ‘Lost in the Middle’ 취약점을 지속적으로 보입니다.</p>
+<p>또한 10만 토큰을 매번 프롬프트에 실어 나르는 방식은 API 레이턴시를 5~10초 이상 증가시키며, 토큰 비용을 수십 배 폭증시켜 실시간 프로덕션 서비스에 적합하지 않습니다.</p>
+<p>따라서 청킹의 본질은 **“임베딩 벡터가 세부 팩트를 놓치지 않는 최소 크기”**와 <strong>“LLM이 문맥을 온전히 이해할 수 있는 최대 크기”</strong> 사이의 완벽한 기술적 타협점을 찾는 엔지니어링입니다.</p>
+<p><span
+      class="gatsby-resp-image-wrapper"
+      style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 768px; "
+    >
+      <a
+    class="gatsby-resp-image-link"
+    href="/static/754cafab5a674093103ad22d718ab019/bbbf7/rag-document-chunking-strategies-comparison-1.png"
+    style="display: block"
+    target="_blank"
+    rel="noopener"
+  >
+    <span
+    class="gatsby-resp-image-background-image"
+    style="padding-bottom: 50%; position: relative; bottom: 0; left: 0; background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAKCAIAAAA7N+mxAAAACXBIWXMAAAsTAAALEwEAmpwYAAABx0lEQVR42l2SS4/TMBSF86/Z8AcQCA17BrFgw2Y2SCOxAAlNBYM0RYCaljZtktqxHceOn3HeCbidFbW8se75dI6uT/D3/1PVLWYyxUxZl2SUCy2k3Sc4w9xW9YU4mKepl6rnZS/EUAqVkWyXxOGOQ0wQJUKuIPgRxysA4iJnTheVpk4xZ6Z5CkZXV0Wp46OFWG62JoodRDWAjrK5qmVXrwq4LUki2R+GfpJ0y8imQKnkpquDyTkhTMbULiXhHq72MDxkCeaEisk61TeEKZ85SnC4BesIJoASKrmu9COspMm5PqLipIjA4UgyWjKu5+oMl5owGcN8vYe7BHuZD8qNh90JlsL48RHRXYI23hZSgFnBpIf1CVb+eQD5NkFRimNIcSHOzu7R2ZZVi4U9IJ7mJWS6ME0pzHyO7fdOqQYZR6TMsCC5FMIJ607wYEzbDvz3+vDiJbh+A15fp1ev8Ifbph1GpXlbNd34Plw8/fLu+bebZ19vnnx6+x1GTT+JxgbzMPTGNgir+3u9XKqHh+JuocKNK2VnKlW7wugl2n+MlncgXIDwc/orVVQ1rhuH4OLfx2mWdWeaThnneyJ15a81tbPtNM4XJfkH+3kjy3pkfFAAAAAASUVORK5CYII='); background-size: cover; display: block;"
+  ></span>
+  <picture>
+          <source
+              srcset="/static/754cafab5a674093103ad22d718ab019/a59e9/rag-document-chunking-strategies-comparison-1.webp 192w,
+/static/754cafab5a674093103ad22d718ab019/0ca9f/rag-document-chunking-strategies-comparison-1.webp 384w,
+/static/754cafab5a674093103ad22d718ab019/dc9b9/rag-document-chunking-strategies-comparison-1.webp 768w,
+/static/754cafab5a674093103ad22d718ab019/e2c2f/rag-document-chunking-strategies-comparison-1.webp 1152w,
+/static/754cafab5a674093103ad22d718ab019/94b1e/rag-document-chunking-strategies-comparison-1.webp 1280w"
+              sizes="(max-width: 768px) 100vw, 768px"
+              type="image/webp"
+            />
+          <source
+            srcset="/static/754cafab5a674093103ad22d718ab019/3b721/rag-document-chunking-strategies-comparison-1.png 192w,
+/static/754cafab5a674093103ad22d718ab019/66595/rag-document-chunking-strategies-comparison-1.png 384w,
+/static/754cafab5a674093103ad22d718ab019/fe486/rag-document-chunking-strategies-comparison-1.png 768w,
+/static/754cafab5a674093103ad22d718ab019/d2d74/rag-document-chunking-strategies-comparison-1.png 1152w,
+/static/754cafab5a674093103ad22d718ab019/bbbf7/rag-document-chunking-strategies-comparison-1.png 1280w"
+            sizes="(max-width: 768px) 100vw, 768px"
+            type="image/png"
+          />
+          <img
+            class="gatsby-resp-image-image"
+            src="/static/754cafab5a674093103ad22d718ab019/fe486/rag-document-chunking-strategies-comparison-1.png"
+            alt="글자 수 기반 분할과 문맥 의미 기반 청킹의 비교 다이어그램"
+            title=""
+            loading="lazy"
+            decoding="async"
+            style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;"
+          />
+        </picture>
+  </a>
+    </span></p>
+<hr>
+<h2>대표적인 네 가지 청킹 전략 비교</h2>
+<p>문서를 자르는 방식은 단순 분할부터 언어적 의미 구조를 연산하는 고급 분할까지 다양합니다. 실무에서 가장 널리 쓰이는 4가지 전략의 아키텍처와 구현 방식을 비교합니다.</p>
+<hr>
+<h3>1. 고정 크기 분할 (Fixed-Size Chunking)</h3>
+<p>텍스트의 언어적 특성을 고려하지 않고, 사전 정의된 토큰 수나 글자 수를 기준으로 기계적으로 절단하는 기법입니다. 문맥 단절을 완화하기 위해 청크와 청크 사이에 일정 비율의 데이터를 중복시키는 오버랩(Overlap)을 적용합니다.</p>
+<div class="gatsby-highlight" data-language="text"><pre class="language-text"><code class="language-text">[--- Chunk 1 (1~500자) ---]
+                [--- Chunk 2 (400~900자) ---] (100자 오버랩)
+                                [--- Chunk 3 (800~1300자) ---]</code></pre></div>
+<ul>
+<li><strong>장점</strong>: 분할 연산 속도가 O(N)으로 매우 빠르며, 메모리 소모가 적어 대규모 로그 데이터나 비구조화 덤프 텍스트를 파이프라인에 즉시 밀어 넣을 때 유리합니다.</li>
+<li><strong>단점</strong>: 문장 한가운데, 단어 음절 중간, 마크다운 표 내부가 무작위로 잘려 나가 검색 색인 품질이 저하됩니다.</li>
+</ul>
+<p>실무에서는 글자 수(<code class="language-text">len</code>) 기준 분할 시 다국어 환경에서 치명적인 토큰 불일치가 발생하므로, 반드시 모델의 토크나이저를 직접 연동해 토큰 단위로 계측해야 합니다.</p>
+<div class="gatsby-highlight" data-language="python"><pre class="language-python"><code class="language-python"><span class="token keyword">import</span> tiktoken
+<span class="token keyword">from</span> langchain_text_splitters <span class="token keyword">import</span> CharacterTextSplitter
+
+raw_document <span class="token operator">=</span> <span class="token triple-quoted-string string">"""인공지능의 발전은 자연어 처리 기술의 비약적인 도약을 이끌어냈습니다.
+특히 검색 증강 생성(RAG) 시스템은 거대 언어 모델이 가진 최신성 부족과 환각 현상을 보완하는 핵심 기술로 자리 잡았습니다.
+문서 분할 파이프라인은 이 구조에서 가장 중요한 첫 관문입니다."""</span>
+
+<span class="token comment"># OpenAI의 cl100k_base(GPT-4, text-embedding-3 계열) 토크나이저 기준으로 자르기</span>
+tokenizer <span class="token operator">=</span> tiktoken<span class="token punctuation">.</span>get_encoding<span class="token punctuation">(</span><span class="token string">"cl100k_base"</span><span class="token punctuation">)</span>
+
+text_splitter <span class="token operator">=</span> CharacterTextSplitter<span class="token punctuation">.</span>from_tiktoken_encoder<span class="token punctuation">(</span>
+    encoding_name<span class="token operator">=</span><span class="token string">"cl100k_base"</span><span class="token punctuation">,</span>
+    chunk_size<span class="token operator">=</span><span class="token number">100</span><span class="token punctuation">,</span>        <span class="token comment"># 토큰 기준</span>
+    chunk_overlap<span class="token operator">=</span><span class="token number">20</span><span class="token punctuation">,</span>      <span class="token comment"># 20% 오버랩</span>
+    separator<span class="token operator">=</span><span class="token string">"\n"</span>
+<span class="token punctuation">)</span>
+
+chunks <span class="token operator">=</span> text_splitter<span class="token punctuation">.</span>split_text<span class="token punctuation">(</span>raw_document<span class="token punctuation">)</span>
+<span class="token keyword">for</span> idx<span class="token punctuation">,</span> chunk <span class="token keyword">in</span> <span class="token builtin">enumerate</span><span class="token punctuation">(</span>chunks<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    token_count <span class="token operator">=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>tokenizer<span class="token punctuation">.</span>encode<span class="token punctuation">(</span>chunk<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"[청크 </span><span class="token interpolation"><span class="token punctuation">{</span>idx <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">}</span></span><span class="token string">] 토큰 수: </span><span class="token interpolation"><span class="token punctuation">{</span>token_count<span class="token punctuation">}</span></span><span class="token string"> | 내용: </span><span class="token interpolation"><span class="token punctuation">{</span>chunk<span class="token punctuation">.</span>strip<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span></code></pre></div>
+<hr>
+<h3>2. 재귀적 문자 분할 (Recursive Character Chunking)</h3>
+<p>프로덕션 RAG 시스템의 표준 ‘기본값(Default)‘으로 채택되는 분할 방식입니다. 구분자 우선순위 리스트를 순차적으로 탐색하면서, 텍스트가 지정한 청크 크기 이하로 줄어들 때까지 문단, 문장, 단어 단위로 재귀적으로 나누어 내려갑니다.</p>
+<p>기본 구분자 목록은 보통 <code class="language-text">["\n\n", "\n", " ", ""]</code> 형태입니다.</p>
+<ol>
+<li>먼저 문단 단위(<code class="language-text">\n\n</code>)로 분할을 시도합니다.</li>
+<li>어떤 문단이 여전히 지정된 <code class="language-text">chunk_size</code>를 초과하면, 그 문단에 한해 줄바꿈(<code class="language-text">\n</code>) 단위로 2차 분할합니다.</li>
+<li>그래도 넘치면 마침표나 공백(<code class="language-text"> </code>) 단위로 쪼개며, 최후의 수단으로 글자 단위(<code class="language-text">""</code>)로 쪼갭니다.</li>
+</ol>
+<p>한국어 환경에서는 마침표 뒤에 공백이 붙는 형태(<code class="language-text">. </code>)나 개행 패턴을 세밀하게 조정해야 한국어 문장 구조가 보존됩니다.</p>
+<div class="gatsby-highlight" data-language="python"><pre class="language-python"><code class="language-python"><span class="token keyword">from</span> langchain_text_splitters <span class="token keyword">import</span> RecursiveCharacterTextSplitter
+
+korean_separators <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token string">"\n\n"</span><span class="token punctuation">,</span>       <span class="token comment"># 1순위: 완전한 문단 구분</span>
+    <span class="token string">"\n"</span><span class="token punctuation">,</span>         <span class="token comment"># 2순위: 줄바꿈</span>
+    <span class="token string">". "</span><span class="token punctuation">,</span>         <span class="token comment"># 3순위: 한국어 문장 종결</span>
+    <span class="token string">"? "</span><span class="token punctuation">,</span>         <span class="token comment"># 4순위: 의문형 문장 종결</span>
+    <span class="token string">"! "</span><span class="token punctuation">,</span>         <span class="token comment"># 5순위: 감탄형 문장 종결</span>
+    <span class="token string">", "</span><span class="token punctuation">,</span>         <span class="token comment"># 6순위: 절/구 단위 구분</span>
+    <span class="token string">" "</span><span class="token punctuation">,</span>          <span class="token comment"># 7순위: 단어 공백</span>
+    <span class="token string">""</span>            <span class="token comment"># 8순위: 글자 단위 강제 절단</span>
+<span class="token punctuation">]</span>
+
+recursive_splitter <span class="token operator">=</span> RecursiveCharacterTextSplitter<span class="token punctuation">(</span>
+    chunk_size<span class="token operator">=</span><span class="token number">300</span><span class="token punctuation">,</span>
+    chunk_overlap<span class="token operator">=</span><span class="token number">50</span><span class="token punctuation">,</span>
+    length_function<span class="token operator">=</span><span class="token builtin">len</span><span class="token punctuation">,</span>
+    separators<span class="token operator">=</span>korean_separators<span class="token punctuation">,</span>
+    is_separator_regex<span class="token operator">=</span><span class="token boolean">False</span>
+<span class="token punctuation">)</span>
+
+korean_text <span class="token operator">=</span> <span class="token triple-quoted-string string">"""
+클라우드 네이티브 아키텍처에서 마이크로서비스는 독립적으로 배포 가능한 작은 서비스 단위로 구성됩니다.
+각 서비스는 고유한 비즈니스 경계를 가지며, REST API나 gRPC를 통해 상호 통신합니다.
+
+하지만 분산 시스템은 데이터 일관성 유지라는 본질적인 문제를 안고 있습니다.
+이를 해결하기 위해 2단계 커밋(2PC) 대신 사가(Saga) 패턴이 널리 활용됩니다.
+사가 패턴은 일련의 로컬 트랜잭션을 순차적으로 실행하며, 실패 시 보상 트랜잭션을 트리거합니다.
+"""</span>
+
+chunks <span class="token operator">=</span> recursive_splitter<span class="token punctuation">.</span>split_text<span class="token punctuation">(</span>korean_text<span class="token punctuation">)</span>
+<span class="token keyword">for</span> i<span class="token punctuation">,</span> c <span class="token keyword">in</span> <span class="token builtin">enumerate</span><span class="token punctuation">(</span>chunks<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"--- 청크 </span><span class="token interpolation"><span class="token punctuation">{</span>i<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">}</span></span><span class="token string"> (</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token builtin">len</span><span class="token punctuation">(</span>c<span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string">자) ---"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>c<span class="token punctuation">.</span>strip<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre></div>
+<hr>
+<h3>3. 문서 구조 기반 분할 (Markdown / HTML Header Chunking)</h3>
+<p>문서 고유의 시각적·문법적 위계 구조(Hierarchy)를 활용하는 방식입니다. 기술 블로그, API 문서, Notion 백업, GitHub 위키 등은 마크다운 헤더(<code class="language-text">#</code>, <code class="language-text">##</code>, <code class="language-text">###</code>)를 통해 명확한 상하 종속 관계를 지닙니다.</p>
+<p>이 전략의 핵심은 단순히 텍스트만 나누는 것이 아니라, 상위 헤더의 정보를 **청크의 메타데이터(Metadata)**로 승계시키는 데 있습니다.</p>
+<div class="gatsby-highlight" data-language="markdown"><pre class="language-markdown"><code class="language-markdown"><span class="token title important"><span class="token punctuation">#</span> 1. 인프라 운영 정책</span>
+<span class="token title important"><span class="token punctuation">##</span> 1.1 계정 보안 규정</span>
+모든 엔지니어는 MFA를 의무적으로 활성화해야 한다.</code></pre></div>
+<p>위 문서를 구조 기반으로 자르면 본문은 <code class="language-text">"모든 엔지니어는 MFA를 의무적으로 활성화해야 한다."</code> 단 한 줄이지만, 메타데이터에 <code class="language-text">{"Header_1": "1. 인프라 운영 정책", "Header_2": "1.1 계정 보안 규정"}</code>이 자동 주입됩니다. 검색 시 메타데이터 필터링(<code class="language-text">where Header_1 == '인프라 운영 정책'</code>)을 걸 수 있으며, 임베딩 벡터 생성 시 헤더 경로를 텍스트 앞에 합성하여 검색 품질을 획기적으로 개선합니다.</p>
+<div class="gatsby-highlight" data-language="python"><pre class="language-python"><code class="language-python"><span class="token keyword">from</span> langchain_text_splitters <span class="token keyword">import</span> MarkdownHeaderTextSplitter
+
+markdown_document <span class="token operator">=</span> <span class="token triple-quoted-string string">"""
+# 엔터프라이즈 결제 모듈 가이드
+
+본 문서는 결제 연동 파이프라인의 명세를 다룹니다.
+
+## 1. 인증 및 키 관리
+API 키는 주기적으로 순환(Rotation)되어야 합니다.
+테스트 키는 실제 결제 승인을 유발하지 않으며 가상 응답만을 반환합니다.
+
+### 1.1 HMAC 서명 검증
+모든 웹훅 요청은 헤더에 포함된 `X-Signature` 값을 검증해야 합니다.
+공개키 기반 검증 실패 시 `401 Unauthorized`를 즉시 반환하십시오.
+
+## 2. 장애 복구 및 재시도 정책
+결제 대행사(PG) 타임아웃 발생 시 클라이언트는 지수 백오프(Exponential Backoff)를 적용합니다.
+"""</span>
+
+headers_to_split_on <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">(</span><span class="token string">"#"</span><span class="token punctuation">,</span> <span class="token string">"H1"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span><span class="token string">"##"</span><span class="token punctuation">,</span> <span class="token string">"H2"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span><span class="token string">"###"</span><span class="token punctuation">,</span> <span class="token string">"H3"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span>
+
+markdown_splitter <span class="token operator">=</span> MarkdownHeaderTextSplitter<span class="token punctuation">(</span>
+    headers_to_split_on<span class="token operator">=</span>headers_to_split_on<span class="token punctuation">,</span>
+    strip_headers<span class="token operator">=</span><span class="token boolean">False</span>  <span class="token comment"># 본문 내에 헤더 텍스트를 보존할지 여부</span>
+<span class="token punctuation">)</span>
+
+md_docs <span class="token operator">=</span> markdown_splitter<span class="token punctuation">.</span>split_text<span class="token punctuation">(</span>markdown_document<span class="token punctuation">)</span>
+
+<span class="token keyword">for</span> doc <span class="token keyword">in</span> md_docs<span class="token punctuation">:</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"메타데이터: </span><span class="token interpolation"><span class="token punctuation">{</span>doc<span class="token punctuation">.</span>metadata<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"본문: </span><span class="token interpolation"><span class="token punctuation">{</span>doc<span class="token punctuation">.</span>page_content<span class="token punctuation">.</span>strip<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"-"</span> <span class="token operator">*</span> <span class="token number">40</span><span class="token punctuation">)</span></code></pre></div>
+<hr>
+<h3>4. 시맨틱 청킹 (Semantic Chunking)</h3>
+<p>고정된 글자 수나 서식 규칙 대신, 인접한 문장 간의 <strong>임베딩 벡터 거리(Distance) 차이</strong>를 측정해 ‘주제가 급변하는 지점’을 컴퓨터가 스스로 찾아내어 분할선을 긋는 고급 기법입니다.</p>
+<h4>시맨틱 분할의 내부 동작 원리</h4>
+<ol>
+<li>문서를 문장 단위로 분할합니다 ($S_1, S_2, S_3, \dots, S_n$).</li>
+<li>연속성을 유지하기 위해 버퍼 크기(Buffer Size)만큼 문장을 윈도우 단위로 묶어 결합합니다.</li>
+<li>각 문장(또는 윈도우)의 임베딩 벡터를 구한 뒤, 인접한 문장 쌍 ($S_i, S_{i+1}$) 사이의 코사인 거리(Cosine Distance)를 순차적으로 계산합니다.</li>
+<li>전체 거리 값의 분포를 분석하여 분할 임계값(Threshold)을 초과하는 스파이크(Spike) 지점을 분할 경계선으로 판정합니다.</li>
+</ol>
+<div class="gatsby-highlight" data-language="text"><pre class="language-text"><code class="language-text">거리(Distance)
+  ^
+  |                  [분할 지점] (주제 급변)
+  |                     /\
+  |     /\             /  \
+  |====/==\===========/====\===== 임계값 (Threshold)
+  |  /      \  /\   /        \
+  +----------------------------------> 문장 진행 순서
+    S1  S2   S3  S4  S5   S6  S7</code></pre></div>
+<ul>
+<li><strong>임계값 결정 모드</strong>:
+<ul>
+<li><code class="language-text">percentile</code> (백분위수): 거리가 상위 X% 이상 튀는 지점을 자름 (예: 95th 백분위수).</li>
+<li><code class="language-text">standard_deviation</code> (표준편차): 평균 거리 + (X × 표준편차) 지점을 자름.</li>
+<li><code class="language-text">interquartile</code> (사분위수 범위): IQR 기반 이상치 탐지 기법으로 자름.</li>
+</ul>
+</li>
+</ul>
+<div class="gatsby-highlight" data-language="python"><pre class="language-python"><code class="language-python"><span class="token keyword">from</span> langchain_experimental<span class="token punctuation">.</span>text_splitter <span class="token keyword">import</span> SemanticChunker
+<span class="token keyword">from</span> langchain_openai<span class="token punctuation">.</span>embeddings <span class="token keyword">import</span> OpenAIEmbeddings
+
+<span class="token comment"># 실제 실행 시 OPENAI_API_KEY 환경변수가 필요합니다.</span>
+embeddings <span class="token operator">=</span> OpenAIEmbeddings<span class="token punctuation">(</span>model<span class="token operator">=</span><span class="token string">"text-embedding-3-small"</span><span class="token punctuation">)</span>
+
+semantic_splitter <span class="token operator">=</span> SemanticChunker<span class="token punctuation">(</span>
+    embeddings<span class="token operator">=</span>embeddings<span class="token punctuation">,</span>
+    breakpoint_threshold_type<span class="token operator">=</span><span class="token string">"percentile"</span><span class="token punctuation">,</span>  <span class="token comment"># percentile, standard_deviation, interquartile</span>
+    breakpoint_threshold_amount<span class="token operator">=</span><span class="token number">90</span>           <span class="token comment"># 90백분위수 이상 유사도가 떨어질 때 분할</span>
+<span class="token punctuation">)</span>
+
+narrative_text <span class="token operator">=</span> <span class="token triple-quoted-string string">"""
+도커(Docker) 컨테이너 기술은 애플리케이션과 환경 의존성을 격리하는 경량 가상화 기술입니다.
+가상머신(VM)과 달리 하이퍼바이저와 게스트 OS가 필요 없어 기동 속도가 빠르고 리소스 오버헤드가 적습니다.
+컨테이너 이미지는 계층화된 파일시스템(Layered FS) 구조로 설계되어 캐싱 효율을 극대화합니다.
+
+한편, 르네상스 시대의 미술은 인간 중심적 세계관의 부활을 알리는 신호탄이었습니다.
+레오나르도 다빈치와 미켈란젤로는 원근법과 해부학을 정교하게 결합하여 회화와 조각의 패러다임을 바꾸었습니다.
+이탈리아 피렌체는 메디치 가문의 전폭적인 재정 후원을 받으며 예술 혁신의 중심지로 번영했습니다.
+"""</span>
+
+<span class="token comment"># semantic_splitter는 문맥 급변 지점(도커 기술 설명 -> 르네상스 미술 설명)을 감지해 2개의 청크로 분리합니다.</span>
+chunks <span class="token operator">=</span> semantic_splitter<span class="token punctuation">.</span>create_documents<span class="token punctuation">(</span><span class="token punctuation">[</span>narrative_text<span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+<span class="token keyword">for</span> i<span class="token punctuation">,</span> chunk <span class="token keyword">in</span> <span class="token builtin">enumerate</span><span class="token punctuation">(</span>chunks<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"--- [시맨틱 청크 </span><span class="token interpolation"><span class="token punctuation">{</span>i <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">}</span></span><span class="token string">] ---"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>chunk<span class="token punctuation">.</span>page_content<span class="token punctuation">.</span>strip<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre></div>
+<hr>
+<h3>청킹 전략 종합 비교표</h3>
+<table>
+<thead>
+<tr>
+<th>평가 항목</th>
+<th>고정 크기 (Fixed-Size)</th>
+<th>재귀적 분할 (Recursive)</th>
+<th>구조 기반 (Markdown/HTML)</th>
+<th>시맨틱 분할 (Semantic)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>분할 기준</strong></td>
+<td>고정 토큰/글자 수</td>
+<td>구분자 우선순위 계층</td>
+<td>헤더(<code class="language-text">H1~H6</code>), 태그 식별자</td>
+<td>문장 간 코사인 거리 급변 지점</td>
+</tr>
+<tr>
+<td><strong>연산 속도</strong></td>
+<td>극도로 빠름 (&#x3C; 1ms)</td>
+<td>매우 빠름 (~ 5ms)</td>
+<td>빠름 (~ 10ms)</td>
+<td>느림 (임베딩 API 호출 병목)</td>
+</tr>
+<tr>
+<td><strong>추가 비용</strong></td>
+<td>없음</td>
+<td>없음</td>
+<td>없음</td>
+<td>임베딩 API 호출 비용 발생</td>
+</tr>
+<tr>
+<td><strong>문맥 보존력</strong></td>
+<td>매우 낮음 (문장 절단)</td>
+<td>보통~높음 (문단/문장 보존)</td>
+<td>매우 높음 (상하 계층 보존)</td>
+<td>극대 (의미적 완결성 일치)</td>
+</tr>
+<tr>
+<td><strong>표/코드 보존</strong></td>
+<td>완전 파괴</td>
+<td>주의하지 않으면 파괴</td>
+<td>구조 보존 가능</td>
+<td>의미에 따라 왜곡 가능성 있음</td>
+</tr>
+<tr>
+<td><strong>추천 데이터</strong></td>
+<td>단순 로그, 균일 텍스트</td>
+<td>일반 줄글, 블로그, 기사</td>
+<td>API 문서, 기술 규격서, 위키</td>
+<td>서술형 수필, 복합 리포트, 논문</td>
+</tr>
+<tr>
+<td><strong>권장 시작 파라미터</strong></td>
+<td>500 토큰 / 50 토큰 오버랩</td>
+<td>600 토큰 / 100 토큰 오버랩</td>
+<td>섹션별 1차 후 재귀적 2차 분할</td>
+<td>Percentile 90~95</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>검색용 조각과 답변용 조각을 분리하는 계층적 청킹</h2>
+<p>RAG 엔지니어링의 가장 깊은 모순은 <strong>“검색(Retrieval)에 최적인 크기”와 “생성(Generation)에 최적인 크기”가 정반대 방향을 가리킨다</strong>는 데 있습니다.</p>
+<ul>
+<li><strong>검색의 관점 (Small Chunk)</strong>: 청크가 100~200 토큰 수준으로 작고 간결할수록 벡터의 의미 초점이 선명해집니다. 노이즈 단어가 섞이지 않으므로 질문 벡터와의 코사인 유사도가 날카롭게 튀어 오릅니다.</li>
+<li><strong>생성의 관점 (Big Context)</strong>: LLM이 정답을 추론하려면 최소 1,000~2,000 토큰에 달하는 넓은 문맥이 필요합니다. “앞서 언급한 계약에 따라”, “전항의 규정을 제외하고”와 같은 조건절의 배경을 파악해야 환각을 방지할 수 있습니다.</li>
+</ul>
+<p>작은 청크를 쓰면 검색은 잘 되지만 LLM이 헛소리를 하고, 큰 청크를 쓰면 LLM에게 줄 정보는 충분하지만 검색 단계에서 탈락해 버립니다. 이 딜레마를 해소하는 아키텍처가 바로 <strong>계층적 청킹(Hierarchical Chunking)</strong>, 업계 표준 용어로는 <strong>부모 문서 검색기(Parent Document Retriever)</strong> 기법입니다.</p>
+<p><span
+      class="gatsby-resp-image-wrapper"
+      style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 768px; "
+    >
+      <a
+    class="gatsby-resp-image-link"
+    href="/static/77d9b213a980e50742ace9c5c4a44301/bbbf7/rag-document-chunking-strategies-comparison-2.png"
+    style="display: block"
+    target="_blank"
+    rel="noopener"
+  >
+    <span
+    class="gatsby-resp-image-background-image"
+    style="padding-bottom: 50%; position: relative; bottom: 0; left: 0; background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAKCAIAAAA7N+mxAAAACXBIWXMAAAsTAAALEwEAmpwYAAABQUlEQVR42oVS207CQBDt/3+NL8T4rokJGqNAAFGB3rbd+43tvThLhWiNcTLZnTNnTtKz0+D4M8qqRpjvExwjGmcUiiRnYYIjRA6uHA0HI1yUVYr9dJIxL47zDPMoJZD2UIzFXdfXTdv1fdO2LYBTANGdi/7cggMGutPMcAdc2RCx+SbcxoQJvQ75ZBpd3W6uH9P5jqGcrT7S5XsyW4cp5hmVUL+s9vPXiEkbMGmkLTKqtauYUPdLNHkWkydyszB3izxOc24KIgyiahvliAihHSIqwZIKHUgDACqTMy2VjbCebuhsrx7e+C5TQvk+iDOquDTwmZhp6qGU+hCAgaZphxz89F37ld7bd9ZbvUBgx6/dH/+M39RYXDcNbAu2XZQ1nFVVl2XtigqaQP2/ZzBjrNPGaeuMzwLeQmoLP8mwvIv4Ex7APM4Wc/5OAAAAAElFTkSuQmCC'); background-size: cover; display: block;"
+  ></span>
+  <picture>
+          <source
+              srcset="/static/77d9b213a980e50742ace9c5c4a44301/a59e9/rag-document-chunking-strategies-comparison-2.webp 192w,
+/static/77d9b213a980e50742ace9c5c4a44301/0ca9f/rag-document-chunking-strategies-comparison-2.webp 384w,
+/static/77d9b213a980e50742ace9c5c4a44301/dc9b9/rag-document-chunking-strategies-comparison-2.webp 768w,
+/static/77d9b213a980e50742ace9c5c4a44301/e2c2f/rag-document-chunking-strategies-comparison-2.webp 1152w,
+/static/77d9b213a980e50742ace9c5c4a44301/94b1e/rag-document-chunking-strategies-comparison-2.webp 1280w"
+              sizes="(max-width: 768px) 100vw, 768px"
+              type="image/webp"
+            />
+          <source
+            srcset="/static/77d9b213a980e50742ace9c5c4a44301/3b721/rag-document-chunking-strategies-comparison-2.png 192w,
+/static/77d9b213a980e50742ace9c5c4a44301/66595/rag-document-chunking-strategies-comparison-2.png 384w,
+/static/77d9b213a980e50742ace9c5c4a44301/fe486/rag-document-chunking-strategies-comparison-2.png 768w,
+/static/77d9b213a980e50742ace9c5c4a44301/d2d74/rag-document-chunking-strategies-comparison-2.png 1152w,
+/static/77d9b213a980e50742ace9c5c4a44301/bbbf7/rag-document-chunking-strategies-comparison-2.png 1280w"
+            sizes="(max-width: 768px) 100vw, 768px"
+            type="image/png"
+          />
+          <img
+            class="gatsby-resp-image-image"
+            src="/static/77d9b213a980e50742ace9c5c4a44301/fe486/rag-document-chunking-strategies-comparison-2.png"
+            alt="계층적 청킹 파이프라인 흐름도"
+            title=""
+            loading="lazy"
+            decoding="async"
+            style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;"
+          />
+        </picture>
+  </a>
+    </span></p>
+<h3>동작 파이프라인</h3>
+<ol>
+<li><strong>1차 분할 (Parent Chunks)</strong>: 문서를 문맥이 충분히 살아 있는 1,000~2,000 토큰 크기의 큰 조각(Parent)으로 분할하여 Key-Value 형태의 문서 저장소(Document Store, e.g., Redis, SQLite, MongoDB)에 보관합니다.</li>
+<li><strong>2차 분할 (Child Chunks)</strong>: 각 부모 조각을 다시 150~250 토큰 크기의 작은 조각(Child)들로 잘게 쪼갭니다. 이때 각 자식 조각의 메타데이터에 부모 조각의 고유 식별자(<code class="language-text">parent_id</code>)를 바인딩합니다.</li>
+<li><strong>색인 (Vector Indexing)</strong>: 벡터 DB에는 <strong>자식 조각의 임베딩 벡터</strong>만 등록합니다.</li>
+<li><strong>검색 및 치환 (Retrieval &#x26; Swapping)</strong>:
+<ul>
+<li>사용자가 질문을 던지면 벡터 DB는 유사도가 가장 높은 <strong>자식 조각 Top-K</strong>를 인출합니다.</li>
+<li>검색 파이프라인은 자식 조각을 LLM에 넘기기 직전, 메타데이터의 <code class="language-text">parent_id</code>를 역추적하여 <strong>부모 문서 저장소에서 원본 부모 조각 전체를 조회</strong>합니다.</li>
+<li>LLM 프롬프트 컨텍스트에는 자식 조각 대신 풍부한 문맥을 가진 <strong>부모 조각</strong>이 최종 주입됩니다. 중복되는 부모 조각은 자동으로 단일화(Deduplication)됩니다.</li>
+</ul>
+</li>
+</ol>
+<h3>Parent Document Retriever 완전 구현 예제</h3>
+<div class="gatsby-highlight" data-language="python"><pre class="language-python"><code class="language-python"><span class="token keyword">from</span> langchain<span class="token punctuation">.</span>retrievers <span class="token keyword">import</span> ParentDocumentRetriever
+<span class="token keyword">from</span> langchain<span class="token punctuation">.</span>storage <span class="token keyword">import</span> InMemoryStore
+<span class="token keyword">from</span> langchain_community<span class="token punctuation">.</span>vectorstores <span class="token keyword">import</span> Chroma
+<span class="token keyword">from</span> langchain_core<span class="token punctuation">.</span>documents <span class="token keyword">import</span> Document
+<span class="token keyword">from</span> langchain_openai <span class="token keyword">import</span> OpenAIEmbeddings
+<span class="token keyword">from</span> langchain_text_splitters <span class="token keyword">import</span> RecursiveCharacterTextSplitter
+
+<span class="token comment"># 1. 원본 대형 문서 정의</span>
+sample_legal_doc <span class="token operator">=</span> <span class="token triple-quoted-string string">"""
+제1장 총칙
+제1조(목적) 본 규정은 주식회사 넥스트코어(이하 "회사") 임직원의 업무상 발생한 여비 및 출장 경비의 정산 기준을 확립함을 목적으로 한다.
+제2조(적용 범위) 본 규정은 정직원, 수습직원 및 파견 계약직원 전원에게 동일하게 적용한다. 단, 등기임원의 경우 별도의 임원 여비 규정을 따른다.
+
+제2장 국내 출장
+제3조(교통비) 1. KTX 및 SRT 철도 이용 시 일반실 실비 지원을 원칙으로 한다. 특실 이용은 이동 시간이 편도 3시간 이상인 경우에 한해 본부장 전결로 승인할 수 있다.
+2. 자차 이용 시 유류비 지원 기준은 한국도로공사 기준 유류 단가와 하이패스 통행료 실비를 합산하여 지급한다. 단, 사적 용도의 경유지 방문이 확인될 경우 전액 환수 조치한다.
+제4조(숙박비) 숙박비 상한은 서울특별시 및 광역시 기준 1박당 120,000원, 기타 시·군 지역은 1박당 90,000원으로 제한한다. 성수기 시즌 요금 상승 시 최대 30% 범위 내에서 실비 예외 청구가 가능하다.
+"""</span>
+
+<span class="token comment"># 2. 임베딩 모델 및 저장소 구성</span>
+embeddings <span class="token operator">=</span> OpenAIEmbeddings<span class="token punctuation">(</span>model<span class="token operator">=</span><span class="token string">"text-embedding-3-small"</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 자식 벡터가 저장될 VectorStore</span>
+vectorstore <span class="token operator">=</span> Chroma<span class="token punctuation">(</span>
+    collection_name<span class="token operator">=</span><span class="token string">"split_parents"</span><span class="token punctuation">,</span> 
+    embedding_function<span class="token operator">=</span>embeddings
+<span class="token punctuation">)</span>
+
+<span class="token comment"># 부모 원문 텍스트가 저장될 Key-Value Store</span>
+store <span class="token operator">=</span> InMemoryStore<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 3. 계층형 스플리터 설계</span>
+<span class="token comment"># 부모: 800자 단위 (풍부한 문맥)</span>
+parent_splitter <span class="token operator">=</span> RecursiveCharacterTextSplitter<span class="token punctuation">(</span>chunk_size<span class="token operator">=</span><span class="token number">800</span><span class="token punctuation">,</span> chunk_overlap<span class="token operator">=</span><span class="token number">0</span><span class="token punctuation">)</span>
+<span class="token comment"># 자식: 150자 단위 (날카로운 검색 타격)</span>
+child_splitter <span class="token operator">=</span> RecursiveCharacterTextSplitter<span class="token punctuation">(</span>chunk_size<span class="token operator">=</span><span class="token number">150</span><span class="token punctuation">,</span> chunk_overlap<span class="token operator">=</span><span class="token number">20</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 4. 리트리버 초기화</span>
+retriever <span class="token operator">=</span> ParentDocumentRetriever<span class="token punctuation">(</span>
+    vectorstore<span class="token operator">=</span>vectorstore<span class="token punctuation">,</span>
+    docstore<span class="token operator">=</span>store<span class="token punctuation">,</span>
+    child_splitter<span class="token operator">=</span>child_splitter<span class="token punctuation">,</span>
+    parent_splitter<span class="token operator">=</span>parent_splitter<span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+
+<span class="token comment"># 5. 문서 파이프라인 적재</span>
+docs <span class="token operator">=</span> <span class="token punctuation">[</span>Document<span class="token punctuation">(</span>page_content<span class="token operator">=</span>sample_legal_doc<span class="token punctuation">,</span> metadata<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"source"</span><span class="token punctuation">:</span> <span class="token string">"사내_여비_규정_2024.pdf"</span><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+retriever<span class="token punctuation">.</span>add_documents<span class="token punctuation">(</span>docs<span class="token punctuation">,</span> ids<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 6. 검색 테스트: 좁고 국소적인 질문 수행</span>
+query <span class="token operator">=</span> <span class="token string">"자차 타고 출장 갈 때 기름값 청구 어떻게 하나요?"</span>
+retrieved_docs <span class="token operator">=</span> retriever<span class="token punctuation">.</span>invoke<span class="token punctuation">(</span>query<span class="token punctuation">)</span>
+
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"검색된 문서 수: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token builtin">len</span><span class="token punctuation">(</span>retrieved_docs<span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"--- [LLM으로 최종 전달되는 부모 청크 원문] ---"</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>retrieved_docs<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span>page_content<span class="token punctuation">)</span></code></pre></div>
+<p>이 방식을 적용하면 자식 조각의 예리함 덕분에 코사인 유사도 점수가 높아져 인출 누락이 발생하지 않으며, LLM은 ‘제3조 전체’와 ‘제4조 숙박비’ 문맥까지 한눈에 파악해 정확하고 논리적인 답변을 생성합니다.</p>
+<hr>
+<h2>직접 해보기: 문서 구조를 살려 자르고 메타데이터 붙이기</h2>
+<p>실무에서 접하는 복합 문서를 다루기 위한 하이브리드 청킹 파이프라인 실습입니다. 마크다운의 구조적 헤더 계층을 파싱하여 메타데이터를 추출하고, 헤더 하부의 긴 텍스트만 재귀적으로 세분화한 뒤, 검색 성능을 극대화하기 위해 본문 앞에 ‘메타데이터 경로(Breadcrumb Context)‘를 동적으로 삽입하는 프로덕션 테크닉입니다.</p>
+<h3>환경 구성</h3>
+<div class="gatsby-highlight" data-language="bash"><pre class="language-bash"><code class="language-bash">pip <span class="token function">install</span> <span class="token parameter variable">-q</span> langchain-text-splitters tiktoken</code></pre></div>
+<h3>프로덕션 하이브리드 파이프라인 코드</h3>
+<div class="gatsby-highlight" data-language="python"><pre class="language-python"><code class="language-python"><span class="token keyword">import</span> tiktoken
+<span class="token keyword">from</span> langchain_text_splitters <span class="token keyword">import</span> <span class="token punctuation">(</span>
+    MarkdownHeaderTextSplitter<span class="token punctuation">,</span>
+    RecursiveCharacterTextSplitter
+<span class="token punctuation">)</span>
+<span class="token keyword">from</span> langchain_core<span class="token punctuation">.</span>documents <span class="token keyword">import</span> Document
+
+<span class="token comment"># 실무형 복합 규정 문서 원본</span>
+enterprise_manual <span class="token operator">=</span> <span class="token triple-quoted-string string">"""
+# 클라우드 인프라 보안 지침
+
+본 지침은 프로덕션 AWS 및 쿠버네티스 환경에 대한 접근 제어 표준을 정의합니다.
+
+## 1. IAM 계정 및 권한 정책
+모든 엔지니어링 인력은 1인 1계정 원칙을 준수해야 합니다.
+루트(Root) 계정의 액세스 키는 발급이 엄격히 금지되며, 비상 복구용 루트 비밀번호는 1password 볼트에 이원화 보관합니다.
+
+### 1.1 임시 자격 증명 (STS)
+프로덕션 환경 접근 시 영구 IAM User 키 사용은 전면 차단됩니다.
+반드시 AWS IAM Identity Center를 경유하여 최대 4시간 유효 기간의 STS 임시 토큰을 발급받아야 합니다.
+세션 종료 10분 전 알림이 전송되며 자동 연장은 허용되지 않습니다.
+
+### 1.2 서비스 어카운트 권한
+EKS 클러스터 내부의 Pod는 노드의 인스턴스 프로파일을 상속받아서는 안 됩니다.
+반드시 IRSA(IAM Roles for Service Accounts)를 구성하여 해당 Pod의 네임스페이스와 서비스 어카운트에만 바인딩된 최소 권한을 부여해야 합니다.
+
+## 2. 네트워크 격리 기준
+VPC 서브넷은 Public, Private, Isolated의 3단계로 엄격히 분리 운영합니다.
+데이터베이스(RDS) 및 캐시 클러스터(ElastiCache)는 외부 인터넷 게이트웨이 라우팅이 원천 차단된 Isolated 서브넷에 배치되어야 합니다.
+"""</span>
+
+<span class="token comment"># STEP 1: 마크다운 계층 구조 기반 1차 분할</span>
+headers_to_split <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">(</span><span class="token string">"#"</span><span class="token punctuation">,</span> <span class="token string">"대분류"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span><span class="token string">"##"</span><span class="token punctuation">,</span> <span class="token string">"중분류"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span><span class="token string">"###"</span><span class="token punctuation">,</span> <span class="token string">"소분류"</span><span class="token punctuation">)</span>
+<span class="token punctuation">]</span>
+
+markdown_splitter <span class="token operator">=</span> MarkdownHeaderTextSplitter<span class="token punctuation">(</span>
+    headers_to_split_on<span class="token operator">=</span>headers_to_split<span class="token punctuation">,</span>
+    strip_headers<span class="token operator">=</span><span class="token boolean">False</span>  <span class="token comment"># 본문 내 마크다운 헤더 기호 보존</span>
+<span class="token punctuation">)</span>
+header_divided_docs <span class="token operator">=</span> markdown_splitter<span class="token punctuation">.</span>split_text<span class="token punctuation">(</span>enterprise_manual<span class="token punctuation">)</span>
+
+<span class="token comment"># STEP 2: 토크나이저 기반의 정밀 2차 재귀 분할</span>
+<span class="token comment"># OpenAI 토크나이저를 length_function으로 연동</span>
+enc <span class="token operator">=</span> tiktoken<span class="token punctuation">.</span>get_encoding<span class="token punctuation">(</span><span class="token string">"cl100k_base"</span><span class="token punctuation">)</span>
+
+<span class="token keyword">def</span> <span class="token function">tiktoken_len</span><span class="token punctuation">(</span>text<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">></span> <span class="token builtin">int</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> <span class="token builtin">len</span><span class="token punctuation">(</span>enc<span class="token punctuation">.</span>encode<span class="token punctuation">(</span>text<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+text_splitter <span class="token operator">=</span> RecursiveCharacterTextSplitter<span class="token punctuation">(</span>
+    chunk_size<span class="token operator">=</span><span class="token number">120</span><span class="token punctuation">,</span>         <span class="token comment"># 토큰 수 기준 작은 단위 분할</span>
+    chunk_overlap<span class="token operator">=</span><span class="token number">20</span><span class="token punctuation">,</span>       <span class="token comment"># 20 토큰 오버랩</span>
+    length_function<span class="token operator">=</span>tiktoken_len<span class="token punctuation">,</span>
+    separators<span class="token operator">=</span><span class="token punctuation">[</span><span class="token string">"\n\n"</span><span class="token punctuation">,</span> <span class="token string">"\n"</span><span class="token punctuation">,</span> <span class="token string">". "</span><span class="token punctuation">,</span> <span class="token string">" "</span><span class="token punctuation">,</span> <span class="token string">""</span><span class="token punctuation">]</span>
+<span class="token punctuation">)</span>
+
+<span class="token comment"># 1차 구조화된 문서를 순회하며 2차 정밀 분할 수행</span>
+final_processed_chunks <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>
+
+<span class="token keyword">for</span> doc <span class="token keyword">in</span> header_divided_docs<span class="token punctuation">:</span>
+    sub_chunks <span class="token operator">=</span> text_splitter<span class="token punctuation">.</span>split_documents<span class="token punctuation">(</span><span class="token punctuation">[</span>doc<span class="token punctuation">]</span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> sub_chunk <span class="token keyword">in</span> sub_chunks<span class="token punctuation">:</span>
+        <span class="token comment"># STEP 3: Contextual Prefix 주입 (검색 적중률 향상 테크닉)</span>
+        <span class="token comment"># 메타데이터 경로(Breadcrumbs)를 텍스트 맨 앞에 명시적 힌트로 삽입</span>
+        meta <span class="token operator">=</span> sub_chunk<span class="token punctuation">.</span>metadata
+        breadcrumb <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"[</span><span class="token interpolation"><span class="token punctuation">{</span>meta<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">'대분류'</span><span class="token punctuation">,</span> <span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string"> > </span><span class="token interpolation"><span class="token punctuation">{</span>meta<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">'중분류'</span><span class="token punctuation">,</span> <span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string"> > </span><span class="token interpolation"><span class="token punctuation">{</span>meta<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">'소분류'</span><span class="token punctuation">,</span> <span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string">]"</span></span>
+        
+        <span class="token comment"># 주입된 새로운 텍스트 구성</span>
+        enriched_content <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"문맥 경로: </span><span class="token interpolation"><span class="token punctuation">{</span>breadcrumb<span class="token punctuation">}</span></span><span class="token string">\n내용: </span><span class="token interpolation"><span class="token punctuation">{</span>sub_chunk<span class="token punctuation">.</span>page_content<span class="token punctuation">.</span>strip<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string">"</span></span>
+        
+        enriched_doc <span class="token operator">=</span> Document<span class="token punctuation">(</span>
+            page_content<span class="token operator">=</span>enriched_content<span class="token punctuation">,</span>
+            metadata<span class="token operator">=</span>sub_chunk<span class="token punctuation">.</span>metadata
+        <span class="token punctuation">)</span>
+        final_processed_chunks<span class="token punctuation">.</span>append<span class="token punctuation">(</span>enriched_doc<span class="token punctuation">)</span>
+
+<span class="token comment"># STEP 4: 최종 분할 결과물 검증 출력</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"총 생성된 청크 수: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token builtin">len</span><span class="token punctuation">(</span>final_processed_chunks<span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string">\n"</span></span><span class="token punctuation">)</span>
+
+<span class="token keyword">for</span> i<span class="token punctuation">,</span> chunk <span class="token keyword">in</span> <span class="token builtin">enumerate</span><span class="token punctuation">(</span>final_processed_chunks<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    token_len <span class="token operator">=</span> tiktoken_len<span class="token punctuation">(</span>chunk<span class="token punctuation">.</span>page_content<span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"=== [청크 ID: </span><span class="token interpolation"><span class="token punctuation">{</span>i <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">}</span></span><span class="token string">] (토큰 수: </span><span class="token interpolation"><span class="token punctuation">{</span>token_len<span class="token punctuation">}</span></span><span class="token string">) ==="</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"메타데이터: </span><span class="token interpolation"><span class="token punctuation">{</span>chunk<span class="token punctuation">.</span>metadata<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"저장 내용:\n</span><span class="token interpolation"><span class="token punctuation">{</span>chunk<span class="token punctuation">.</span>page_content<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"="</span> <span class="token operator">*</span> <span class="token number">60</span> <span class="token operator">+</span> <span class="token string">"\n"</span><span class="token punctuation">)</span></code></pre></div>
+<h3>결과 분석</h3>
+<p>위 파이프라인을 거치면, 원래는 <code class="language-text">"반드시 IRSA(IAM Roles for Service Accounts)를 구성하여..."</code>처럼 단편적이었던 청크가 다음과 같이 바뀝니다:</p>
+<div class="gatsby-highlight" data-language="text"><pre class="language-text"><code class="language-text">문맥 경로: [클라우드 인프라 보안 지침 > 1. IAM 계정 및 권한 정책 > 1.2 서비스 어카운트 권한]
+내용: 반드시 IRSA(IAM Roles for Service Accounts)를 구성하여 해당 Pod의 네임스페이스와 서비스 어카운트에만 바인딩된 최소 권한을 부여해야 합니다.</code></pre></div>
+<p>사용자가 **“EKS 쿠버네티스 파드 권한 보안 지침 알려줘”**라고 모호하게 질의해도, 본문뿐 아니라 머리글 경로에 포함된 <code class="language-text">클라우드 인프라 보안 지침</code>, <code class="language-text">서비스 어카운트 권한</code> 키워드가 임베딩 공간에서 강력하게 반응하여 정확도가 비약적으로 향상됩니다.</p>
+<hr>
+<h2>여기서 많이 막힌다: 실무에서 겪는 청킹 함정</h2>
+<p>이론상 완벽해 보이는 파이프라인도 실무 프로덕션 데이터와 충돌하면 예외를 쏟아냅니다. 엔지니어들이 가장 빈번하게 마주치는 5대 함정과 해결책을 정리합니다.</p>
+<hr>
+<h3>함정 1. 글자 수(Characters)와 토큰 수(Tokens)의 괴리</h3>
+<p>파이썬의 기본 내장 함수 <code class="language-text">len()</code>은 문자열의 ‘글자 수(Length)‘를 반환합니다. 그러나 모든 상용 임베딩 모델과 LLM은 ‘토큰(Token)’ 단위로 연산합니다.</p>
+<ul>
+<li><strong>영문</strong>: 1단어가 약 1~1.3 토큰으로 글자 수와 큰 차이가 없습니다.</li>
+<li><strong>한국어/다국어</strong>: 바이트 페어 인코딩(BPE) 방식에 따라 한국어 1글자는 1~3개 이상의 토큰으로 잘게 쪼개집니다. 특히 유니코드 분해가 발생하면 1글자가 4토큰을 초과하기도 합니다.</li>
+</ul>
+<div class="gatsby-highlight" data-language="python"><pre class="language-python"><code class="language-python"><span class="token keyword">import</span> tiktoken
+
+text <span class="token operator">=</span> <span class="token string">"검색 증강 생성 파이프라인 구축"</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"글자 수 (len):"</span><span class="token punctuation">,</span> <span class="token builtin">len</span><span class="token punctuation">(</span>text<span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># 18자</span>
+
+enc <span class="token operator">=</span> tiktoken<span class="token punctuation">.</span>get_encoding<span class="token punctuation">(</span><span class="token string">"cl100k_base"</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"토큰 수 (tiktoken):"</span><span class="token punctuation">,</span> <span class="token builtin">len</span><span class="token punctuation">(</span>enc<span class="token punctuation">.</span>encode<span class="token punctuation">(</span>text<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># 32토큰 (거의 1.8배 폭증)</span></code></pre></div>
+<h4>해결책</h4>
+<p><code class="language-text">chunk_size=1000</code>을 글자 수로 설정했을 때, 한국어 문서는 1,500~2,500 토큰으로 부풀어 올라 임베딩 모델의 컨텍스트 제한을 초과해 뒷부분이 잘려 나갈 수 있습니다. <strong>청크 크기 계산 시 반드시 사용하는 임베딩 모델과 동일한 토크나이저 함수를 <code class="language-text">length_function</code> 인자로 넘겨야 합니다.</strong></p>
+<hr>
+<h3>함정 2. 표(Table)와 정형 서식의 잔혹한 절단</h3>
+<p>마크다운이나 HTML 문서에서 표(Table)는 행과 열의 2차원 관계망을 이룹니다. 그러나 문자열 기반 스플리터는 줄바꿈(<code class="language-text">\n</code>)을 만나는 순간 표를 가차 없이 잘라버립니다.</p>
+<div class="gatsby-highlight" data-language="markdown"><pre class="language-markdown"><code class="language-markdown">| 제품명 | 규격 | 정기 점검 주기 | 교체 비용 |
+| A-10 | 대형 | 3개월 | 1,500,000원 |
+| B-20 | 소형 | 6개월 | 450,000원 |  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>---</span> <span class="token attr-name">여기서</span> <span class="token attr-name">청크가</span> <span class="token attr-name">끊김</span> <span class="token attr-name">---</span><span class="token punctuation">></span></span>
+| C-30 | 중형 | 12개월 | 800,000원 |</code></pre></div>
+<p>두 번째 청크로 넘어간 <code class="language-text">| C-30 | 중형 | 12개월 | 800,000원 |</code> 행에는 헤더 행(<code class="language-text">| 제품명 | 규격... |</code>) 정보가 없습니다. 임베딩 모델은 ‘800,000원’이 교체 비용인지, 판매가인지, 위약금인지 전혀 해석할 수 없습니다.</p>
+<h4>해결책</h4>
+<ol>
+<li><strong>표 격리 분할(Table Preservation)</strong>: 전처리 정규식을 통해 표 구조를 감지하고, 표 전체를 단일 청크로 유지합니다.</li>
+<li><strong>Key-Value 직렬화</strong>: 표가 너무 커서 쪼개야 한다면 행 단위로 분할하되, 헤더 정보를 각 행에 합쳐 자연어로 풀어씁니다.
+<ul>
+<li>변환 예: <code class="language-text">"제품명 C-30의 규격은 중형이며, 정기 점검 주기는 12개월이고, 교체 비용은 800,000원이다."</code></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3>함정 3. 과도한 오버랩(Overlap)의 역습</h3>
+<p>“오버랩은 문맥 단절을 막아주니 크면 클수록 좋은 것 아닌가?”라는 오해로 오버랩 비율을 40~50% 이상 높게 잡는 경우가 있습니다. 이는 치명적인 부작용을 낳습니다.</p>
+<ol>
+<li><strong>벡터 DB 용량 및 인덱싱 비용 폭증</strong>: 동일한 원본 텍스트가 2~3배 많은 청크로 증폭되어 스토리지와 임베딩 비용이 비례해 증가합니다.</li>
+<li><strong>검색 다양성 파괴 (Rank Redundancy)</strong>: 사용자가 질문했을 때 Top-5 결과 중 1~3위가 사실상 80% 이상 내용이 겹치는 동일한 쌍둥이 청크로 채워집니다. LLM 컨텍스트 공간이 똑같은 말의 반복으로 낭비되어, 다른 관점의 중요한 문서 조각이 순위권 밖으로 밀려납니다.</li>
+</ol>
+<h4>권장 비율</h4>
+<p>오버랩은 청크 크기의 <strong>10%~20%</strong> 범위가 골디락스 존(Goldilocks Zone)입니다. 500토큰 청크라면 50~100토큰 오버랩으로 충분하며, 유사 조각 독식 현상은 검색 파이프라인에 <strong>MMR(Maximal Marginal Relevance)</strong> 알고리즘을 도입해 중복도를 억제해야 합니다.</p>
+<hr>
+<h3>함정 4. 지시 대명사와 상호 참조의 증발</h3>
+<p>한국어 문서에는 “이 법률은”, “해당 조항에 명시된 바와 같이”, “동 규칙 제4조는”과 같은 조응 표현(Anaphora)이 가득합니다. 이전 문맥과 단절된 채 청크가 분리되면 지시 대명사가 가리키는 실체(Entity)가 사라집니다.</p>
+<h4>해결책: 문맥 보강 검색 (Contextual Retrieval)</h4>
+<p>Anthropic에서 제안한 Contextual Retrieval 기법처럼, 청킹을 마친 뒤 소형 LLM(GPT-4o-mini 등)을 파이프라인에 배치하여 각 청크의 머리글에 **“이 청크는 [전체 문서명]의 [상위 주제]에서 [선행 조항]을 설명하는 부분이다”**라는 1~2문장의 배경 요약 컨텍스트를 프롬프트로 생성해 주입하는 것이 최선의 엔지니어링 해법입니다.</p>
+<hr>
+<h3>함정 5. PDF 파싱 쓰레기(Noise)의 청크 오염</h3>
+<p>PDF 문서를 텍스트로 추출할 때 페이지 상단의 머리말(Header), 하단의 페이지 번호(Page 12/84), 워터마크가 본문 문장 중간에 불규칙하게 끼어듭니다.</p>
+<div class="gatsby-highlight" data-language="text"><pre class="language-text"><code class="language-text">회사는 본 계약 체결일로부터 14일 이내에
+-- [Page 15 of 80 / 사내 대외비] --
+계약 이행 보증금을 지정된 에스크로 계좌에 예치하여야 한다.</code></pre></div>
+<p>스플리터는 이 중간 노이즈를 정상적인 문장 경계로 착각해 문장을 찢어놓고, 검색 쿼리는 워터마크 텍스트에 교란당합니다.</p>
+<h4>해결책</h4>
+<p>청킹 단계로 진입하기 전, 반드시 정규표현식(Regex) 기반의 <strong>정제(Sanitization) 파이프라인</strong>을 통과시켜 고정 반복 머리말, 바닥글, 페이지 번호를 완전 삭제한 뒤 순수 텍스트 본문만 스플리터로 전달해야 합니다.</p>
+<hr>
+<h2>정리: 최적의 청킹 파이프라인 설계 공식</h2>
+<p>성공적인 RAG 아키텍처 구축을 위한 의사결정 프로세스는 다음과 같습니다.</p>
+<h3>의사결정 체크리스트</h3>
+<div class="gatsby-highlight" data-language="text"><pre class="language-text"><code class="language-text">[데이터 포맷 확인]
+  ├── Markdown / HTML / Notion -> MarkdownHeaderTextSplitter로 위계 메타데이터 우선 확보
+  ├── 단편적 대화 / 소셜 로그 -> Fixed-Size 또는 단순 Recursive Splitter
+  └── 일반 줄글 보고서 / 법률 문서 
+        ├── 예산/리소스 충분 -> Semantic Chunking 또는 Parent Document Retrieval 도입
+        └── 범용 프로덕션 환경 -> RecursiveCharacterTextSplitter (토큰 기반, 500~800 토큰, 오버랩 15%)</code></pre></div>
+<ol>
+<li><strong>구조를 우선 존중하십시오</strong>: 헤더와 메타데이터가 보존된 청크는 검색기에서 필터링과 벡터 랭킹 모두를 만족시킵니다.</li>
+<li><strong>검색과 생성의 크기를 분리하십시오</strong>: 단일 청크 크기로 타협하지 말고, 작은 단위로 검색하여 큰 단위(Parent Document)로 답변하는 계층 구조를 최우선으로 검토하십시오.</li>
+<li><strong>토큰 단위로 계측하십시오</strong>: 문자열 길이(<code class="language-text">len</code>) 함수에 의존하지 말고, 실제 배포 타깃 임베딩 모델의 토크나이저를 스플리터에 명시적으로 주입하십시오.</li>
+<li><strong>청크 전처리에 투자하십시오</strong>: 분할기가 작동하기 전 머리말/바닥글 노이즈를 걷어내고 표 구조를 보호하는 것이 수백만 원짜리 모델을 바꾸는 것보다 훨씬 높은 ROI를 제공합니다.</li>
+</ol>
+<hr>
+<h2>참고 자료</h2>
+<ul>
+<li><a href="https://python.langchain.com/docs/how_to/#text-splitters" target="_blank" rel="nofollow">LangChain Text Splitters 공식 가이드</a></li>
+<li><a href="https://docs.llamaindex.ai/en/stable/module_guides/loading/node_parsers/" target="_blank" rel="nofollow">LlamaIndex Node Parser &#x26; Ingestion Documentation</a></li>
+<li><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="nofollow">Anthropic Research: Introducing Contextual Retrieval</a></li>
+<li><a href="https://platform.openai.com/docs/guides/embeddings" target="_blank" rel="nofollow">OpenAI Embeddings API Reference &#x26; Best Practices</a></li>
+<li><a href="https://docs.trychroma.com/" target="_blank" rel="nofollow">ChromaDB Vector Store Documentation</a></li>
+</ul></div><style data-emotion="css 15zbw6t">.css-15zbw6t{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-flex-wrap:wrap;-webkit-flex-wrap:wrap;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:10px;width:100%;max-width:808px;padding-left:20px;padding-right:20px;margin:80px auto 0;padding-top:30px;border-top:1px solid var(--line);}@media (max-width: 768px){.css-15zbw6t{width:100%;margin-top:50px;padding:20px 20px 0;}}</style><section aria-label="게시글 공유" class="css-15zbw6t et95pb12"><style data-emotion="css 18tq0h0">.css-18tq0h0{padding:10px 18px;border:0;background:var(--wash);font-size:15px;font-weight:600;cursor:pointer;}.css-18tq0h0:hover{background:var(--marker);}</style><button type="button" aria-label="이 글 링크 복사" class="css-18tq0h0 et95pb11">링크 복사</button><style data-emotion="css tc83fn">.css-tc83fn{font-size:14px;color:var(--soft);}</style><span role="status" aria-live="polite" class="css-tc83fn et95pb10"></span></section><style data-emotion="css 81fqyb">.css-81fqyb{width:100%;max-width:808px;padding-left:20px;padding-right:20px;margin:60px auto 0;}@media (max-width: 768px){.css-81fqyb{width:100%;margin-top:40px;padding:0 20px;}}</style><section aria-labelledby="related-posts-heading" class="css-81fqyb e176vx9b2"><style data-emotion="css 1a5ew9b">.css-1a5ew9b{margin-bottom:20px;font-size:22px;font-weight:800;}@media (max-width: 768px){.css-1a5ew9b{font-size:19px;}}</style><h2 id="related-posts-heading" class="css-1a5ew9b e176vx9b1">이어서 읽기</h2><style data-emotion="css 1xsmv17">.css-1xsmv17{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px;padding-bottom:60px;}@media (max-width: 768px){.css-1xsmv17{grid-template-columns:1fr;}}</style><div class="css-1xsmv17 e176vx9b0"><style data-emotion="css bf34al">.css-bf34al{display:block;}.css-bf34al:hover h3 span{-webkit-background-size:100% 0.5em;background-size:100% 0.5em;}.css-bf34al:hover .gatsby-image-wrapper{-webkit-transform:scale(1.025);-moz-transform:scale(1.025);-ms-transform:scale(1.025);transform:scale(1.025);}.css-bf34al[data-variant='wide'] h3{font-size:25px;}.css-bf34al[data-variant='wide'] .e1eg5kak2{aspect-ratio:16/9;}.css-bf34al[data-variant='lead']{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));-webkit-align-items:end;-webkit-box-align:end;-ms-flex-align:end;align-items:end;}.css-bf34al[data-variant='lead'] .e1eg5kak2{grid-row:1;grid-column:1/10;}.css-bf34al[data-variant='lead'] .e1eg5kak1{position:relative;grid-row:1;grid-column:7/13;padding:26px 0 0 28px;margin-bottom:-22px;background:var(--paper);}.css-bf34al[data-variant='lead'] h3{font-size:clamp(25px, 2.7vw, 37px);font-weight:800;line-height:1.24;letter-spacing:-0.04em;}.css-bf34al[data-variant='note']{min-height:250px;padding:22px 22px 20px;background:var(--note, var(--marker));color:var(--note-ink, var(--ink));-webkit-transform:rotate(var(--tilt, 0deg));-moz-transform:rotate(var(--tilt, 0deg));-ms-transform:rotate(var(--tilt, 0deg));transform:rotate(var(--tilt, 0deg));-webkit-transition:-webkit-transform 0.2s;transition:transform 0.2s;}.css-bf34al[data-variant='note'],.css-bf34al[data-variant='note'] .e1eg5kak1{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;}.css-bf34al[data-variant='note'] .e1eg5kak1{-webkit-flex:1;-ms-flex:1;flex:1;padding:0;}.css-bf34al[data-variant='note'] h3{font-size:23px;line-height:1.32;}.css-bf34al[data-variant='note'] p,.css-bf34al[data-variant='note'] small{color:inherit;}.css-bf34al[data-variant='note'] small{margin-top:auto;padding-top:20px;}.css-bf34al[data-variant='note']:hover{-webkit-transform:rotate(0);-moz-transform:rotate(0);-ms-transform:rotate(0);transform:rotate(0);}.css-bf34al[data-variant='note']:hover h3 span{-webkit-background-size:0 0;background-size:0 0;}@media (max-width: 640px){.css-bf34al[data-variant='lead']{display:block;}.css-bf34al[data-variant='lead'] .e1eg5kak1{padding:18px 0 0;margin:0;}.css-bf34al[data-variant='wide'] h3{font-size:21px;}.css-bf34al[data-variant='note']{min-height:0;}}</style><a data-variant="card" class="css-bf34al e1eg5kak0" href="/rag-basics-how-ai-reads-documents/"><style data-emotion="css s9u4g0">.css-s9u4g0{overflow:hidden;aspect-ratio:3/2;background:var(--wash);}.css-s9u4g0 .gatsby-image-wrapper{display:block;width:100%;height:100%;-webkit-transition:-webkit-transform 0.35s;transition:transform 0.35s;}</style><div class="css-s9u4g0 e1eg5kak2"><div data-gatsby-image-wrapper="" class="gatsby-image-wrapper gatsby-image-wrapper-constrained"><div style="max-width:900px;display:block"><img alt="" role="presentation" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,%3Csvg%20height=&#x27;600&#x27;%20width=&#x27;900&#x27;%20xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%20version=&#x27;1.1&#x27;%3E%3C/svg%3E" style="max-width:100%;display:block;position:static"/></div><img aria-hidden="true" data-placeholder-image="" style="opacity:1;transition:opacity 500ms linear" decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAANCAIAAAAmMtkJAAAACXBIWXMAAAsTAAALEwEAmpwYAAADFUlEQVR42h1S7W8Sdxy//2XvNJnOuRfTLm7RxIdojLr5ZouLGpcZu2zxjWYxMY1acQPtA1DUUdv0iRY4S+8OjmfukIeDQj2OA67QcpTjoNwBtVKggdr94ufV58X34fP5fj/QUbfyuFN5mtRcm/l3YEqLIYgHwyf1b8IUtdNqFT+jUqlsbm52u11RFAmCAGS7+bGxtQX9btacJbWnCPVXDsURu6J/ZugeOq5F5gm3RygJ2Ww2HosLxaIgCL1er9PpgE6WZStCaa/bgwYntD9bNTesuhPk6Bmv+lv/8EmrUvWfdtEMG41GOpFY5VbrAFuNcDgM9gNSWMtbMpFQmoZIKjhFOW659Vd8ujPe0cP404NvH95SP/obfn1pUfVsfEwdsc7HCTLHrK9m65K8IvEwE4xxbL4sQKFAkE2nllx2I2K56FLftoxdfzV4PvTqlG/kG/TJX3rVr+HJ51HUS/gYmq4IYr64EU8mHLi9Ui5DNUnaLIoNuZbn+f5307PGhVHj1APv3I9e3QHX4Gmfus+pOufXPXTP6V6+NIU9YAqCIFk23ajVIV+cIsRMp9XOreVca3SSy8Bm2IXiI6apm6bhm9TMeb/usEPR51JdhpV3vJNBNxELhFWOBbqYg9h8drmyvtvurPM8sAROY1myYDYsEgiZp+fuL76+YR27uqDs8w0dciouuDUXzP8obQa91RygY9CnvU9sko1REVslraBtUqMGvspxHF8oJBiGJMm5t6Y/zNqv8afgF2cJzRe2ge8cquH5SdyGQ9VqVRBLtVrt425bbm2LgvChVi8UCrIsgxjUq5ItGRnywrMGw3VE8z0x+lNQf8z34kvrk1/84xCoy6Qzve5eWRSjIQrzOP05BkPRVCoFLDSbzRWaNsMwkIbYrQMew5+uid9Q3SHs8Q/ECNRp7ixvZIk1Jpvm/CRZ3fmApiin3RGNRkGq2u02CMb79ysbxQ2e56lA0IZiponpu+PP+ykD1O3scnKJKnDNre1Wp80kElKpvL+/j+M4yCYg4ASSJDEMAzRKsswkk6Tfj8GWWfvS/xzJQfC858geAAAAAElFTkSuQmCC" alt=""/><picture><source type="image/webp" data-srcset="/static/38bedc8a81c21dd66bb8ae24ccdaf489/5b094/rag-basics-how-ai-reads-documents.webp 225w,/static/38bedc8a81c21dd66bb8ae24ccdaf489/7df26/rag-basics-how-ai-reads-documents.webp 450w,/static/38bedc8a81c21dd66bb8ae24ccdaf489/93a22/rag-basics-how-ai-reads-documents.webp 900w" sizes="(min-width: 900px) 900px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 900px) 900px, 100vw" decoding="async" loading="lazy" data-src="/static/38bedc8a81c21dd66bb8ae24ccdaf489/e4b18/rag-basics-how-ai-reads-documents.png" data-srcset="/static/38bedc8a81c21dd66bb8ae24ccdaf489/4dbfa/rag-basics-how-ai-reads-documents.png 225w,/static/38bedc8a81c21dd66bb8ae24ccdaf489/7e7d1/rag-basics-how-ai-reads-documents.png 450w,/static/38bedc8a81c21dd66bb8ae24ccdaf489/e4b18/rag-basics-how-ai-reads-documents.png 900w" alt=""/></picture><noscript><picture><source type="image/webp" srcSet="/static/38bedc8a81c21dd66bb8ae24ccdaf489/5b094/rag-basics-how-ai-reads-documents.webp 225w,/static/38bedc8a81c21dd66bb8ae24ccdaf489/7df26/rag-basics-how-ai-reads-documents.webp 450w,/static/38bedc8a81c21dd66bb8ae24ccdaf489/93a22/rag-basics-how-ai-reads-documents.webp 900w" sizes="(min-width: 900px) 900px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 900px) 900px, 100vw" decoding="async" loading="lazy" src="/static/38bedc8a81c21dd66bb8ae24ccdaf489/e4b18/rag-basics-how-ai-reads-documents.png" srcSet="/static/38bedc8a81c21dd66bb8ae24ccdaf489/4dbfa/rag-basics-how-ai-reads-documents.png 225w,/static/38bedc8a81c21dd66bb8ae24ccdaf489/7e7d1/rag-basics-how-ai-reads-documents.png 450w,/static/38bedc8a81c21dd66bb8ae24ccdaf489/e4b18/rag-basics-how-ai-reads-documents.png 900w" alt=""/></picture></noscript><script type="module">const t="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;if(t){const t=document.querySelectorAll("img[data-main-image]");for(let e of t){e.dataset.src&&(e.setAttribute("src",e.dataset.src),e.removeAttribute("data-src")),e.dataset.srcset&&(e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset"));const t=e.parentNode.querySelectorAll("source[data-srcset]");for(let e of t)e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset");e.complete&&(e.style.opacity=1,e.parentNode.parentNode.querySelector("[data-placeholder-image]").style.opacity=0)}}</script></div></div><style data-emotion="css j7aebd">.css-j7aebd{padding-top:15px;}</style><div class="css-j7aebd e1eg5kak1"><style data-emotion="css 1b4e0so">.css-1b4e0so{font-size:19px;font-weight:700;line-height:1.4;letter-spacing:-0.025em;}.css-1b4e0so span{background:linear-gradient(var(--marker), var(--marker)) no-repeat 0 88%/0 0.5em;-webkit-transition:background-size 0.25s;transition:background-size 0.25s;}</style><h3 class="css-1b4e0so e1eg5kak5"><span>AI에게 내 문서를 읽히려면 어떻게 해야 할까: RAG의 기본 원리</span></h3><style data-emotion="css amtu2r">.css-amtu2r{margin-top:7px;font-size:15px;line-height:1.6;color:var(--soft);}</style><p class="css-amtu2r e1eg5kak4">모르는 질문엔 찾아보고 답하는 검색 증강</p><style data-emotion="css ew12mc">.css-ew12mc{display:block;margin-top:10px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;}</style><small class="css-ew12mc e1eg5kak3">AI, RAG<!-- --> · <!-- -->2026.12.13</small></div></a><a data-variant="card" class="css-bf34al e1eg5kak0" href="/teaching-design-tokens-to-ai/"><div class="css-s9u4g0 e1eg5kak2"><div data-gatsby-image-wrapper="" class="gatsby-image-wrapper gatsby-image-wrapper-constrained"><div style="max-width:900px;display:block"><img alt="" role="presentation" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,%3Csvg%20height=&#x27;600&#x27;%20width=&#x27;900&#x27;%20xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%20version=&#x27;1.1&#x27;%3E%3C/svg%3E" style="max-width:100%;display:block;position:static"/></div><img aria-hidden="true" data-placeholder-image="" style="opacity:1;transition:opacity 500ms linear" decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAANCAIAAAAmMtkJAAAACXBIWXMAAAsTAAALEwEAmpwYAAAC9ElEQVR42hWS20/aABSH+39u82FZ5pZsiW5zzs2JwgYoCrQFhoCgIjC5FWpboNALvVIqFKgXmIhD3HRbdouZLvFl3cvJyUm+nJPfd4ClsSvH2LV34nretTZt8zgiEa/tILxNpWq58p4gDlS0QdJdWT1vMj0Ba5SlE5Vo00xXrJ9qgHviq23iIPD8r/2VYr9/7vQQpi2TC/GESptoE8+pBUQl8hpKCccFpZZVdqSTBpgJbAt57WIfADeS5sgy+FZzjt14J3+HTL9fTGXmHRtgJLsW5UNELJqn86RWlJpZnlZGTWGgZusE3RW5oxoQICJQzm8NBGFTPzBzCY3fuJ+PfPMD6NHl0vgF/I5ymrX1WM21kUiIKemkmVOLuXpRPWtXDdidDuKdwnpCDC2dQi9H7umh5UFv0UE4nhzb7vxyTQ+cJt29FV1F48laOiPjeJPB2yWqy6lnHYDpSuUumyBYhOWROm53It6F40UrPWMJz04VFhZQ+60r8ME15FD88R0ftpZUt1e3kY0CQuyRANuT2b6AsS1crAewaJ5spsu8B+Lh2eFLy7pv9gJ6/Mf37NI/dQVP/vTCcjikwRDngflNAgXUUSspoAkxIw3VGJvlhhyl7CWL1WA2NweDLrgUnvsDwrTL3AInv795TS89PJtasc44vIFcCkjLmDsTKO/z5B6XFFG+vyt8rMkjFW+T77DwGhV5ayEtc6Vny1bb+NB67/PivW+gpbPyurUABgFcq+CtiiEtWIimRJTUWaJFiYPdeBXZaVQq+/x7ObUZ6bxxx1Ysim/23PX0k/vujfP2Dfj4x3/4vZBnepL8sYG3qPI+V+ww0smucFz/L7NvVMFoMjKxxSD25LLFGYeefrHNqL5XF0ZgEnUoVA54rElyfaWks35sffeTbkRQGzaME4xPLOkMdSgyR3yc2vFBShQvmqM2v1MHYkxaOdUM6QbGfpCNhcaEaJdwsldt69JpndSr3JGS4JG8QmUTQ4zuEHpxJbEKmQ//AQdaHmK3jGv5AAAAAElFTkSuQmCC" alt=""/><picture><source type="image/webp" data-srcset="/static/0cf29e1d9910d6c8ff134f07f1181f4b/5b094/teaching-design-tokens-to-ai.webp 225w,/static/0cf29e1d9910d6c8ff134f07f1181f4b/7df26/teaching-design-tokens-to-ai.webp 450w,/static/0cf29e1d9910d6c8ff134f07f1181f4b/93a22/teaching-design-tokens-to-ai.webp 900w" sizes="(min-width: 900px) 900px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 900px) 900px, 100vw" decoding="async" loading="lazy" data-src="/static/0cf29e1d9910d6c8ff134f07f1181f4b/e4b18/teaching-design-tokens-to-ai.png" data-srcset="/static/0cf29e1d9910d6c8ff134f07f1181f4b/4dbfa/teaching-design-tokens-to-ai.png 225w,/static/0cf29e1d9910d6c8ff134f07f1181f4b/7e7d1/teaching-design-tokens-to-ai.png 450w,/static/0cf29e1d9910d6c8ff134f07f1181f4b/e4b18/teaching-design-tokens-to-ai.png 900w" alt=""/></picture><noscript><picture><source type="image/webp" srcSet="/static/0cf29e1d9910d6c8ff134f07f1181f4b/5b094/teaching-design-tokens-to-ai.webp 225w,/static/0cf29e1d9910d6c8ff134f07f1181f4b/7df26/teaching-design-tokens-to-ai.webp 450w,/static/0cf29e1d9910d6c8ff134f07f1181f4b/93a22/teaching-design-tokens-to-ai.webp 900w" sizes="(min-width: 900px) 900px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 900px) 900px, 100vw" decoding="async" loading="lazy" src="/static/0cf29e1d9910d6c8ff134f07f1181f4b/e4b18/teaching-design-tokens-to-ai.png" srcSet="/static/0cf29e1d9910d6c8ff134f07f1181f4b/4dbfa/teaching-design-tokens-to-ai.png 225w,/static/0cf29e1d9910d6c8ff134f07f1181f4b/7e7d1/teaching-design-tokens-to-ai.png 450w,/static/0cf29e1d9910d6c8ff134f07f1181f4b/e4b18/teaching-design-tokens-to-ai.png 900w" alt=""/></picture></noscript><script type="module">const t="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;if(t){const t=document.querySelectorAll("img[data-main-image]");for(let e of t){e.dataset.src&&(e.setAttribute("src",e.dataset.src),e.removeAttribute("data-src")),e.dataset.srcset&&(e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset"));const t=e.parentNode.querySelectorAll("source[data-srcset]");for(let e of t)e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset");e.complete&&(e.style.opacity=1,e.parentNode.parentNode.querySelector("[data-placeholder-image]").style.opacity=0)}}</script></div></div><div class="css-j7aebd e1eg5kak1"><h3 class="css-1b4e0so e1eg5kak5"><span>디자인 토큰을 AI에게 어떻게 가르쳐야 할까</span></h3><p class="css-amtu2r e1eg5kak4">제멋대로인 AI 코딩에 우리 팀 디자인 규칙 심기</p><small class="css-ew12mc e1eg5kak3">AI, AI Design<!-- --> · <!-- -->2026.12.19</small></div></a><a data-variant="card" class="css-bf34al e1eg5kak0" href="/mcp-tools-resources-prompts-differences/"><div class="css-s9u4g0 e1eg5kak2"><div data-gatsby-image-wrapper="" class="gatsby-image-wrapper gatsby-image-wrapper-constrained"><div style="max-width:900px;display:block"><img alt="" role="presentation" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,%3Csvg%20height=&#x27;600&#x27;%20width=&#x27;900&#x27;%20xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%20version=&#x27;1.1&#x27;%3E%3C/svg%3E" style="max-width:100%;display:block;position:static"/></div><img aria-hidden="true" data-placeholder-image="" style="opacity:1;transition:opacity 500ms linear" decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAANCAIAAAAmMtkJAAAACXBIWXMAAAsTAAALEwEAmpwYAAACL0lEQVR42lVSXW/TQBD0/xcSz0g8IIFKEaJvqC1SRBGhDQSVNknbxHbs2M757PPZZ9+XbSIhxglUIJ2tvb39mJldRzeZFqkyZXt6pMNFSsPJ1YWS+Wp5UxZxq4shYH9Uk3WWcxblNOgMt4o5uqaqFZqF/cun9vqitIJnoW5yzmJREkp8KdJWsThcRpulu7oNggdC/MX8u+/OHK0KE923Z69l35j3r8zoxOyURUWZN4L63kLVFE3qitTl9sf1VZ5HnCdZGlRF7KhfbXd+bE6Pip2pb8bdhzfaVowGl18+oicySeIJvqVkbWTeWl7xZO3NW81wdUzqtyfPRblVItW97F88UfNLoYqMrHtbgt50OgbPJFrF0apgEXLMQYKaOnZzZ86OlWIDec3tdGSIa3SBoDC4r/gWtpY5FEq3PsDD/yiho3VRtwKdB81/yvb8GAeGldm3r58zGq6Wt4iD7E2Veu7s/+SaakHghR5t38jFBM1VL41I6ypFZxAeMG+WGFVGgyKPHvMdfOBQFknJE5L4QtBu9E6nHhCNx6OSxbuuWvuL5cMNJBA8Wbkz/W/ywF5mQH51eVEByNtnyr22fYMlaUQ6aN7kgI1rnm1ERfjePyRDNOgObbL9wzbxbFfDnkw+ASd4NjXF36A6T1x3hiEzFvve/C9smWMkiAAfErvYp6YkGJWsKWoF6zu0RQ+w63SBaUEgeeh8gI0dOlSBgbhBXsUslqwk2KRHhfCEU7E/nt83d7/ayZUmrwAAAABJRU5ErkJggg==" alt=""/><picture><source type="image/webp" data-srcset="/static/4bf9740d7e164613c3a78050b1daaf96/5b094/mcp-tools-resources-prompts-differences.webp 225w,/static/4bf9740d7e164613c3a78050b1daaf96/7df26/mcp-tools-resources-prompts-differences.webp 450w,/static/4bf9740d7e164613c3a78050b1daaf96/93a22/mcp-tools-resources-prompts-differences.webp 900w" sizes="(min-width: 900px) 900px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 900px) 900px, 100vw" decoding="async" loading="lazy" data-src="/static/4bf9740d7e164613c3a78050b1daaf96/e4b18/mcp-tools-resources-prompts-differences.png" data-srcset="/static/4bf9740d7e164613c3a78050b1daaf96/4dbfa/mcp-tools-resources-prompts-differences.png 225w,/static/4bf9740d7e164613c3a78050b1daaf96/7e7d1/mcp-tools-resources-prompts-differences.png 450w,/static/4bf9740d7e164613c3a78050b1daaf96/e4b18/mcp-tools-resources-prompts-differences.png 900w" alt=""/></picture><noscript><picture><source type="image/webp" srcSet="/static/4bf9740d7e164613c3a78050b1daaf96/5b094/mcp-tools-resources-prompts-differences.webp 225w,/static/4bf9740d7e164613c3a78050b1daaf96/7df26/mcp-tools-resources-prompts-differences.webp 450w,/static/4bf9740d7e164613c3a78050b1daaf96/93a22/mcp-tools-resources-prompts-differences.webp 900w" sizes="(min-width: 900px) 900px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 900px) 900px, 100vw" decoding="async" loading="lazy" src="/static/4bf9740d7e164613c3a78050b1daaf96/e4b18/mcp-tools-resources-prompts-differences.png" srcSet="/static/4bf9740d7e164613c3a78050b1daaf96/4dbfa/mcp-tools-resources-prompts-differences.png 225w,/static/4bf9740d7e164613c3a78050b1daaf96/7e7d1/mcp-tools-resources-prompts-differences.png 450w,/static/4bf9740d7e164613c3a78050b1daaf96/e4b18/mcp-tools-resources-prompts-differences.png 900w" alt=""/></picture></noscript><script type="module">const t="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;if(t){const t=document.querySelectorAll("img[data-main-image]");for(let e of t){e.dataset.src&&(e.setAttribute("src",e.dataset.src),e.removeAttribute("data-src")),e.dataset.srcset&&(e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset"));const t=e.parentNode.querySelectorAll("source[data-srcset]");for(let e of t)e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset");e.complete&&(e.style.opacity=1,e.parentNode.parentNode.querySelector("[data-placeholder-image]").style.opacity=0)}}</script></div></div><div class="css-j7aebd e1eg5kak1"><h3 class="css-1b4e0so e1eg5kak5"><span>MCP의 세 기둥: 도구, 리소스, 프롬프트는 어떻게 다를까</span></h3><p class="css-amtu2r e1eg5kak4">AI에게 행동, 읽을거리, 지침을 나눠 주는 법</p><small class="css-ew12mc e1eg5kak3">AI, MCP<!-- --> · <!-- -->2026.12.14</small></div></a><a data-variant="card" class="css-bf34al e1eg5kak0" href="/harness-checkpoint-and-progress-logging/"><div class="css-s9u4g0 e1eg5kak2"><div data-gatsby-image-wrapper="" class="gatsby-image-wrapper gatsby-image-wrapper-constrained"><div style="max-width:900px;display:block"><img alt="" role="presentation" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,%3Csvg%20height=&#x27;600&#x27;%20width=&#x27;900&#x27;%20xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%20version=&#x27;1.1&#x27;%3E%3C/svg%3E" style="max-width:100%;display:block;position:static"/></div><img aria-hidden="true" data-placeholder-image="" style="opacity:1;transition:opacity 500ms linear" decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAANCAIAAAAmMtkJAAAACXBIWXMAAAsTAAALEwEAmpwYAAACBklEQVR42mP4Twj8+ffvz7+/WKUYcGr692/DrVNb7l+AGvH3Lxj9AYpj0fwPbMPvfyBFQO6rd28VFxYx1PtHLu28+fYZSMHffyBF/3FoBon/A1ry59fPn0/evt5y9LCosSZDlSfH4oyWfSvTzyyfdGnX/19As/8hNEOYf37/mXntQPqppfefPLr14L7e0iqblmyDSfkMU+OUJ2Vzz0lnSLaUsNV78vwZ1CagZgj1/fv3wO2TGKbGMJhLTpw44cHL57rLatgirOYc3KbrZJVckKu+qlrMXFusKNB2ZdOrFy+BWv7++8cA8f+P7z+XHNrNJS+hIihRPrFTcWMtQ6Uvl6u+WJaXEBdvbmON25w6q+iAfTcvcavLHj54COTSP3+gfv79+8+pE2cLcvIuXrz47N27yOZSBnkRWRkZJX5RAVdD7bV1HlGh9qYWddU1nCys586dQ9EMBG/evXv09PmN23fv33+0adsOqZlZvHPSYqc0rN2327EkmYGFgZWFVVFZafGSJX/B0QH0L0o8//r169nzl5eu3bx2886ZK1cTts3giLE9dPBoSnwSBzt7a1vbhw8f4KGFHlUQ0Z8/f91/+PjWnQdnj56REZPo6Ors7O6+dOkSNC38+YMzhUH0A8nvP38eO3UmIDBo586dEA1A8h9S8sKZPCGKfv/+/ePHD1CsgAFm2gYA4eNn1pl5xq0AAAAASUVORK5CYII=" alt=""/><picture><source type="image/webp" data-srcset="/static/b9c143aff78256b791b76710286afb6e/5b094/harness-checkpoint-and-progress-logging.webp 225w,/static/b9c143aff78256b791b76710286afb6e/7df26/harness-checkpoint-and-progress-logging.webp 450w,/static/b9c143aff78256b791b76710286afb6e/93a22/harness-checkpoint-and-progress-logging.webp 900w" sizes="(min-width: 900px) 900px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 900px) 900px, 100vw" decoding="async" loading="lazy" data-src="/static/b9c143aff78256b791b76710286afb6e/e4b18/harness-checkpoint-and-progress-logging.png" data-srcset="/static/b9c143aff78256b791b76710286afb6e/4dbfa/harness-checkpoint-and-progress-logging.png 225w,/static/b9c143aff78256b791b76710286afb6e/7e7d1/harness-checkpoint-and-progress-logging.png 450w,/static/b9c143aff78256b791b76710286afb6e/e4b18/harness-checkpoint-and-progress-logging.png 900w" alt=""/></picture><noscript><picture><source type="image/webp" srcSet="/static/b9c143aff78256b791b76710286afb6e/5b094/harness-checkpoint-and-progress-logging.webp 225w,/static/b9c143aff78256b791b76710286afb6e/7df26/harness-checkpoint-and-progress-logging.webp 450w,/static/b9c143aff78256b791b76710286afb6e/93a22/harness-checkpoint-and-progress-logging.webp 900w" sizes="(min-width: 900px) 900px, 100vw"/><img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="(min-width: 900px) 900px, 100vw" decoding="async" loading="lazy" src="/static/b9c143aff78256b791b76710286afb6e/e4b18/harness-checkpoint-and-progress-logging.png" srcSet="/static/b9c143aff78256b791b76710286afb6e/4dbfa/harness-checkpoint-and-progress-logging.png 225w,/static/b9c143aff78256b791b76710286afb6e/7e7d1/harness-checkpoint-and-progress-logging.png 450w,/static/b9c143aff78256b791b76710286afb6e/e4b18/harness-checkpoint-and-progress-logging.png 900w" alt=""/></picture></noscript><script type="module">const t="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;if(t){const t=document.querySelectorAll("img[data-main-image]");for(let e of t){e.dataset.src&&(e.setAttribute("src",e.dataset.src),e.removeAttribute("data-src")),e.dataset.srcset&&(e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset"));const t=e.parentNode.querySelectorAll("source[data-srcset]");for(let e of t)e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset");e.complete&&(e.style.opacity=1,e.parentNode.parentNode.querySelector("[data-placeholder-image]").style.opacity=0)}}</script></div></div><div class="css-j7aebd e1eg5kak1"><h3 class="css-1b4e0so e1eg5kak5"><span>AI 에이전트가 긴 작업 도중 멈춰도 처음부터 다시 하지 않으려면 어떻게 해야 할까</span></h3><p class="css-amtu2r e1eg5kak4">중단된 에이전트 작업을 상태 복원으로 이어받는 하네스 설계</p><small class="css-ew12mc e1eg5kak3">AI, Harness<!-- --> · <!-- -->2026.12.24</small></div></a></div></section><style data-emotion="css 15pkia5">.css-15pkia5{width:100%;max-width:808px;margin:0 auto;padding:0 20px 80px;}</style><div class="css-15pkia5 e1gqsjds0"></div><style data-emotion="css 14arwrj">.css-14arwrj{position:fixed;right:28px;bottom:28px;z-index:10;width:48px;height:48px;border:0;background:var(--marker);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;visibility:hidden;-webkit-transform:rotate(-4deg) translateY(12px);-moz-transform:rotate(-4deg) translateY(12px);-ms-transform:rotate(-4deg) translateY(12px);transform:rotate(-4deg) translateY(12px);-webkit-transition:opacity 0.2s,-webkit-transform 0.2s;transition:opacity 0.2s,transform 0.2s;}.css-14arwrj.visible{opacity:1;visibility:visible;-webkit-transform:rotate(-4deg);-moz-transform:rotate(-4deg);-ms-transform:rotate(-4deg);transform:rotate(-4deg);}.css-14arwrj:hover{-webkit-transform:rotate(0);-moz-transform:rotate(0);-ms-transform:rotate(0);transform:rotate(0);}@media (max-width: 768px){.css-14arwrj{right:18px;bottom:18px;}}</style><button class="css-14arwrj e14t44do0" aria-label="맨 위로 이동">↑</button><style data-emotion="css ztevdj">.css-ztevdj{width:100%;margin-top:auto;background:var(--ink);color:#ffffff;}</style><footer class="css-ztevdj e1oae0v83"><style data-emotion="css 3fjzy5">.css-3fjzy5{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-flex-wrap:wrap;-webkit-flex-wrap:wrap;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:flex-end;-webkit-box-align:flex-end;-ms-flex-align:flex-end;align-items:flex-end;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;gap:36px;max-width:var(--wrap);margin:0 auto;padding:64px var(--gutter) 40px;}</style><div class="css-3fjzy5 e1oae0v82"><style data-emotion="css dvdiza">.css-dvdiza{font-size:clamp(26px, 3.4vw, 42px);font-weight:800;line-height:1.25;letter-spacing:-0.035em;}</style><p class="css-dvdiza e1oae0v81">오늘 몰랐던 말 하나,<br/>알고 가면 됐습니다.</p><style data-emotion="css 16kahqf">.css-16kahqf{max-width:340px;font-size:14px;line-height:1.7;color:#b4b7bc;}.css-16kahqf nav{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;gap:18px;margin:14px 0;color:#ffffff;}.css-16kahqf nav a:hover{-webkit-text-decoration:underline;text-decoration:underline;text-underline-offset:4px;}</style><div class="css-16kahqf e1oae0v80"><p>휴대폰 브라우저 메뉴에서 ‘홈 화면에 추가’를 누르면 앱처럼 열 수 있어요.</p><nav aria-label="블로그 바로가기"><a href="/stats/">블로그 통계</a><a href="/rss.xml" type="application/rss+xml">RSS 구독</a></nav><p>© 2024 Developer LIM.</p></div></div></footer></div></div><div id="gatsby-announcer" style="position:absolute;top:0;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0" aria-live="assertive" aria-atomic="true"></div></div><script id="gatsby-script-loader">/*<![CDATA[*/window.pagePath="/rag-document-chunking-strategies-comparison/";/*]]>*/</script><!-- slice-start id="_gatsby-scripts-1" -->
+          <script
+            id="gatsby-chunk-mapping"
+          >
+            window.___chunkMapping="{\"app\":[\"/app-e4e066c55edc0866b651.js\"],\"component---cache-caches-gatsby-plugin-offline-app-shell-js\":[\"/component---cache-caches-gatsby-plugin-offline-app-shell-js-27e0e967a98f3dffdf9e.js\"],\"component---src-pages-404-tsx\":[\"/component---src-pages-404-tsx-4c75c7a13c9f7922d2b0.js\"],\"component---src-pages-index-tsx\":[\"/component---src-pages-index-tsx-a6f174a2e5c346613ea6.js\"],\"component---src-pages-info-tsx\":[\"/component---src-pages-info-tsx-91ad86a40368117a0a55.js\"],\"component---src-pages-stats-tsx\":[\"/component---src-pages-stats-tsx-65b5ff22b52a481a7600.js\"],\"component---src-templates-post-template-tsx\":[\"/component---src-templates-post-template-tsx-92ce7ea6cc7d68333df2.js\"]}";
+          </script>
+        <script>window.___webpackCompilationHash="adbe0bb7792ac7f4645f";</script><script src="/webpack-runtime-9cabc761430d5e1f0633.js" async></script><script src="/framework-9d608f77b5c9a88afabd.js" async></script><script src="/app-e4e066c55edc0866b651.js" async></script><!-- slice-end id="_gatsby-scripts-1" --></body></html>
