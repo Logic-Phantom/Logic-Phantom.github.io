@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-27T17:43:20Z",
-  "source": "goatcounter-counter",
+  "generatedAt": "2026-12-28T03:57:48Z",
+  "source": "goatcounter",
   "metric": "visitors",
-  "rangeStart": null,
-  "rangeEnd": "2026-12-27T17:00:00Z",
-  "totalViews": 187,
+  "rangeStart": "2026-10-01T00:00:00Z",
+  "rangeEnd": "2026-12-28T03:00:00Z",
+  "totalViews": 191,
   "posts": [
     {
       "path": "/navigation-api-spa-routing-guide/",
@@ -72,6 +72,10 @@
     },
     {
       "path": "/badging-api-guide/",
+      "views": 1
+    },
+    {
+      "path": "/building-ai-agent-evals-with-scores/",
       "views": 1
     },
     {
