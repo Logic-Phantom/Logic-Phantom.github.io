@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-30T08:19:06Z",
+  "generatedAt": "2026-12-30T15:32:27Z",
   "source": "goatcounter",
   "metric": "visitors",
   "rangeStart": "2026-10-01T00:00:00Z",
-  "rangeEnd": "2026-12-30T08:00:00Z",
-  "totalViews": 192,
+  "rangeEnd": "2026-12-30T15:00:00Z",
+  "totalViews": 195,
   "posts": [
     {
       "path": "/navigation-api-spa-routing-guide/",
@@ -87,6 +87,10 @@
       "views": 1
     },
     {
+      "path": "/figma-to-code-pipeline/",
+      "views": 1
+    },
+    {
       "path": "/frontend-observability-opentelemetry-rum/",
       "views": 1
     },
@@ -144,6 +148,10 @@
     },
     {
       "path": "/supabase_guide/",
+      "views": 1
+    },
+    {
+      "path": "/unexpected-bug-story/",
       "views": 1
     },
     {
