@@ -325,9 +325,9 @@ src/
 <h3>2. Cursor IDE 전용 규칙 연동 (<code class="language-text">.cursor/rules/</code>)</h3>
 <p>Cursor는 최신 버전에서 디렉터리 기반 규칙 구조(<code class="language-text">.cursor/rules/*.mdc</code>)를 채택하고 있습니다. 전체 공통 규칙은 <code class="language-text">AGENTS.md</code>에 두고, Cursor가 이를 글로벌하게 읽도록 프롬프트 가이드 파일을 작성합니다.</p>
 <div class="gatsby-highlight" data-language="markdown"><pre class="language-markdown"><code class="language-markdown"><span class="token front-matter-block"><span class="token punctuation">---</span>
-<span class="token front-matter yaml language-yaml"><span class="token key atrule">description</span><span class="token punctuation">:</span> 프로젝트 공통 규칙 및 AGENTS.md 동기화 가이드
-<span class="token key atrule">globs</span><span class="token punctuation">:</span> *
-<span class="token key atrule">alwaysApply</span><span class="token punctuation">:</span> <span class="token boolean important">true</span></span>
+<span class="token front-matter yaml language-yaml">description: 프로젝트 공통 규칙 및 AGENTS.md 동기화 가이드
+globs: *
+alwaysApply: true</span>
 <span class="token punctuation">---</span></span>
 
 <span class="token title important"><span class="token punctuation">#</span> 프로젝트 기본 규칙 가이드</span>
